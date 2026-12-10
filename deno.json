@@ -11,6 +11,9 @@
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true
   },
+  "iswc": {
+    "host": "https://jeff-aporta.github.io/iswc-docs-kit/"
+  },
   "nodeModulesDir": "auto",
   "unstable": [
     "sloppy-imports"

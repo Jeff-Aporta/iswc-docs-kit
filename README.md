@@ -1,4 +1,6 @@
-# iswc-docs
+# iswc-docs-kit
+
+> Repo `Jeff-Aporta/iswc-docs-kit` (antes `Jeff-Aporta/iswc-docs`, consolidación de dic-2026). Prefijo de tags `docs-*`; los tags no cambiaron de nombre.
 
 Visor de APIs de InSoft en web components. Remake de
 [`../is-swagger`](../is-swagger) sin React, sin MUI y sin Babel.
@@ -32,7 +34,7 @@ deno task serve     # http://localhost:4190
 
 `deno task dev` deja el build en watch. `deno task test` compila y corre `deno test`.
 
-CDN (cuando `dist/` está en GitHub): `https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@main/dist/cdn/`.
+CDN (cuando `dist/` está en GitHub): `https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/`.
 Agentes: [`dist/cdn/LLM.md`](src/cdn/LLM.md). Tests Deno de piezas JSON: `dist/cdn/js/iss-docs-piezas.ts`.
 
 ## Cómo se le dice qué documentar

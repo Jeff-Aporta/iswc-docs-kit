@@ -1,4 +1,4 @@
-# LLM.md — iswc-docs
+# LLM.md — iswc-docs-kit (antes iswc-docs)
 
 Contrato del proyecto. **Léelo antes de tocar código.** Lo que rompe esto se revierte.
 
@@ -220,7 +220,7 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
   import { ISWebComponentsLoader as L } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c722aca9579cb2f764c026c6385685c1603e789/dist/cdn/loader.min.js';
   import { DOCS_KIT_TAGS } from
-    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@main/dist/cdn/js/kit-tags.js';
+    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/js/kit-tags.js';
   await L.load(...DOCS_KIT_TAGS);
 </script>
 ```

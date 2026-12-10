@@ -1,4 +1,4 @@
-# iswc-docs — contexto rápido para agentes
+# iswc-docs-kit — contexto rápido para agentes
 
 Visor de APIs InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
 
@@ -7,7 +7,7 @@ Este archivo es el contrato **público** (CDN). El `LLM.md` de la raíz del repo
 CDN (siempre por SHA de 40 hex publicado; nunca `@main`):
 
 ```
-https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@<sha40>/dist/cdn/
+https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/
 ```
 
 | Recurso | URL relativa al CDN |
@@ -49,7 +49,7 @@ import {
   type IssDocsPathsFile,
   type IssDocsCatalogFile,
   type IssDocsGeneralFile,
-} from "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@<sha40>/dist/cdn/js/iss-docs-piezas.ts";
+} from "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/js/iss-docs-piezas.ts";
 
 const errs = assertIssDocsPiezas({ meta, paths, config, general });
 if (errs.length) throw new Error(errs.join("\n"));
@@ -65,7 +65,7 @@ No sirvas un `.md` escrito a mano. Genera:
 
 ```ts
 import { issDocsToMarkdown, buildIssDocsLlmViewHtml } from
-  "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@<sha40>/dist/cdn/js/iss-docs-md.min.js";
+  "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/js/iss-docs-md.min.js";
 
 const md = issDocsToMarkdown({ meta, paths, config, general });
 ```
@@ -79,10 +79,10 @@ const md = issDocsToMarkdown({ meta, paths, config, general });
   import { ISWebComponentsLoader as L } from
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/loader.min.js";
   import { DOCS_KIT_TAGS } from
-    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@<sha40>/dist/cdn/js/kit-tags.js";
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/js/kit-tags.js";
   await L.load(...DOCS_KIT_TAGS);
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs@<sha40>/dist/cdn/all.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/all.min.js"></script>
 ```
 
 Lista de tags: solo `js/kit-tags.js`. No duplicarla en el host (sin el tag, el custom element no hace upgrade y no hay error en consola).
