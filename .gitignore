@@ -8,7 +8,7 @@ Thumbs.db
 *.local
 .vscode/
 .idea/
-tests/*.tmp
+agents/tests/*.tmp
 tests/coverage/
 tests/.cache/
 

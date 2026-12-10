@@ -14,7 +14,7 @@ Esta página son las leyes y la historia de errores. El detalle por capa vive en
 | [`src/js/components/docs/LLM.md`](src/js/components/docs/LLM.md) | Necesitas props/eventos de un `docs-*` |
 | [`docs/LLM.md`](docs/LLM.md) | Vas a tocar el sitio documental |
 
-Guardián de que esas páginas no mienten: `tests/docs.test.ts`.
+Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 
 ## Carta de leyes
 
@@ -41,7 +41,7 @@ Guardián de que esas páginas no mienten: `tests/docs.test.ts`.
 | Reload documento: `clearJsonCache` + `loadViewerDocument(..., { force: true })` | Esperar 24 h o pedir al usuario vaciar localStorage a mano |
 | Selector Documento/Clásico: control compacto (~2 rem de alto) | `iswc-select` a altura de campo de formulario grande |
 | Registrar el componente en `index.html`, `all.ts` y `docs/manifest.js` | Dejarlo en uno solo (parcial = bug mudo) |
-| Tests en `tests/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
+| Tests en `agents/tests/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
 | `?conn=` → `kind: "config"` InSoft pasa por `parseInsoftConfig` | Asumir OpenAPI: el spec sintetizado no lleva `openapi:` en la salida |
 | `auth.loginUrl` por defecto = `DEFAULT_AUTH_LOGIN_URL` (main-orchestrator) | Dejar `auth.enabled: false` cuando el visor trae `viewer.auth.enabled: true` |
 | `index.html` decide `data-modo` (hero vs app) **en `<head>`**, antes del primer pintado | Decidir el modo desde un módulo: el visor parpadea como hero antes de cambiar |
@@ -93,7 +93,7 @@ estado entre sí. Reglas para que sigan sin pisarse:
 - Montar los dos a la vez funciona; solo duplica la carga del documento. `docs-viewer`
   mantiene uno solo vivo: al cambiar, reemplaza el nodo entero.
 
-Guardián: `tests/minidoc.test.ts`.
+Guardián: `agents/tests/minidoc.test.ts`.
 
 ## Estado persistido y caducidad por build
 
@@ -104,7 +104,7 @@ El visor guarda dos cosas en `localStorage`, y se tratan distinto **a propósito
 | Ancho de los paneles (geometría) | `is-components` → `iswc-split-panel` → `docs:split:*` | **Sí** |
 | Driver elegido | `docs:driver` | No |
 
-Cada build lleva un sello de fecha y hora (`__DOCS_BUILD__`, lo inyecta `scripts/build.ts` y lo
+Cada build lleva un sello de fecha y hora (`__DOCS_BUILD__`, lo inyecta `agents/scripts/build.ts` y lo
 expone `js/version.ts`). Al cargar `docs-layout` se compara con el sello que escribió la geometría
 guardada; si no coinciden, la geometría se descarta.
 
@@ -118,7 +118,7 @@ descartarla no cuesta nada. El driver **no** caduca: es una elección deliberada
 cambiar de versión no debe cambiarle la vista. Por eso `js/prefs.ts` enumera las claves de
 geometría en vez de vaciar el almacén — también respeta lo que guarden otros componentes del kit.
 
-Al tocar el layout, añadir aquí la clave nueva. Guardián: `tests/minidoc.test.ts`.
+Al tocar el layout, añadir aquí la clave nueva. Guardián: `agents/tests/minidoc.test.ts`.
 
 ## Arquitectura en tres frases
 
@@ -126,7 +126,7 @@ Al tocar el layout, añadir aquí la clave nueva. Guardián: `tests/minidoc.test
    prueba sin navegador y lo que decide qué se ve.
 2. `src/js/components/docs/` traduce esos datos a `is-*`. Cada componente es un
    `.ts` + un `.css` hermano y nada más.
-3. `scripts/build.ts` transpila (no empaqueta) a `dist/cdn/`, un directorio
+3. `agents/scripts/build.ts` transpila (no empaqueta) a `dist/cdn/`, un directorio
    **plano** donde todo módulo es hermano de todos. Los imports relativos se
    reescriben; los `.css` se copian al lado de su `.js`.
 
@@ -191,8 +191,8 @@ tal cual: ningún componente puede quedarse sin estilos por esa capa. Publica el
 caché en `globalThis.__docsHojas` y `_shared.ts` lo reusa — una sola descarga por
 hoja para todo el visor.
 
-Guardianes: `tests/hojas.test.ts` (el parche del kit y el caché compartido) y
-`tests/css-adopcion.test.ts` (adopción síncrona, sin `<link>`, sin segunda
+Guardianes: `agents/tests/hojas.test.ts` (el parche del kit y el caché compartido) y
+`agents/tests/css-adopcion.test.ts` (adopción síncrona, sin `<link>`, sin segunda
 descarga, y que repintar no se lleve la hoja).
 
 ## Coste diferido
@@ -330,7 +330,7 @@ viewer, paths, catalog, docs, tags}`). OpenAPI nunca debe salir a UI:
 - `parseInsoftConfig` no emite `spec.openapi` (sería un campo residual sin
   significado).
 
-Test: `tests/invariantes.test.ts :: "la spec del InSoft no expone openapi"`
+Test: `agents/tests/invariantes.test.ts :: "la spec del InSoft no expone openapi"`
 y `:: "index.html no menciona OpenAPI"`.
 
 ## `?conn=` (autoconexión ISS)
@@ -395,7 +395,7 @@ es el contrato del backend. Documentarlo en UI es parte del contrato.
 
 1. **CSS embebido en el `.ts`** — heredado de is-tkts, donde estaba justificado
    por el HTML descargable autocontenido. Aquí no aplica. Guardián:
-   `tests/estructura.test.ts`.
+   `agents/tests/estructura.test.ts`.
 
 2. **Imports con carpetas en `dist/`** — el aplanado cubría `from"…"` pero no
    `import"…"` (import por efecto secundario). Un `import '../../js/x.js'`
@@ -522,7 +522,7 @@ parte del contrato.
 
 ## Testing
 
-`deno task test` compila y corre `deno test tests/`. La suite entera puede
+`deno task test` compila y corre `deno test agents/tests/`. La suite entera puede
 colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo.
 
 | Archivo | Caza |
@@ -555,18 +555,18 @@ llega, o el evento no salta, o el componente no está en la galería. Antes de
 escribir un test nuevo, la pregunta útil es: *¿qué par de cosas puede
 desincronizarse aquí sin que nada se rompa?*
 
-## Gitignore y `tests/`
+## Gitignore y `agents/tests/`
 
-`tests/` no está ignorado por `.gitignore`: solo `tests/*.tmp`,
+`agents/tests/` no está ignorado por `.gitignore`: solo `agents/tests/*.tmp`,
 `tests/coverage/` y `tests/.cache/`. El fixture real del ISS
-(`tests/fixtures/insoft-config.sample.json`, 76 KB) vive dentro del repo
+(`agents/tests/fixtures/insoft-config.sample.json`, 76 KB) vive dentro del repo
 deliberadamente — `insoft-config.test.ts` lo usa para cazar regresiones sin
 necesidad de red.
 
 Si en algún momento se mete el repo a git y el fixture resulta pesado, mover
-solo el fixture a `.gitignore` con `!tests/fixtures/insoft-config.sample.json`
-si se quiere commitear o `tests/fixtures/*.sample.json` si se regenera en CI.
-No ignorar `tests/*.test.ts`: son contrato ejecutable.
+solo el fixture a `.gitignore` con `!agents/tests/fixtures/insoft-config.sample.json`
+si se quiere commitear o `agents/tests/fixtures/*.sample.json` si se regenera en CI.
+No ignorar `agents/tests/*.test.ts`: son contrato ejecutable.
 
 ## Windows
 

@@ -15,8 +15,8 @@ import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
 
-const ROOT = join(import.meta.dirname!, '..', '..');
-const DOC = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
+const ROOT = join(import.meta.dirname!, '..', '..', '..');
+const DOC = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
 const KIT = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
 
 /** La misma plantilla que debe servir un host (contrato `src/cdn/LLM.md`), con el visor local. */

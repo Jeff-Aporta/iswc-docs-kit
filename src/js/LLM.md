@@ -54,7 +54,7 @@ módulo. Están al final de esta página.
 
 ## Qué hacer
 
-- Escribir el caso nuevo como función pura y probarlo en `tests/*.test.ts`
+- Escribir el caso nuevo como función pura y probarlo en `agents/tests/*.test.ts`
   contra `dist/cdn/`.
 - Mantener el documento InSoft como entrada **no confiable**: nada de asumir
   que un campo existe o tiene el tipo declarado.
@@ -73,8 +73,8 @@ módulo. Están al final de esta página.
 
 1. **`?conn=` ignorado por el `specUrl` del `<script>`** — el visor caía al demo
    local y el usuario veía otra API. Fix: `resolveBootConfig` hace
-   `delete config.specUrl` cuando hay conn. Guardián: `tests/conn.test.ts`,
-   `tests/invariantes.test.ts`.
+   `delete config.specUrl` cuando hay conn. Guardián: `agents/tests/conn.test.ts`,
+   `agents/tests/invariantes.test.ts`.
 2. **`auth.enabled: false` con `viewer.auth.enabled: true`** — sin `loginUrl`,
    `resolveAuthConfig` desactivaba la sesión y no había forma de entrar. Fix:
    `DEFAULT_AUTH_LOGIN_URL` en `insoft-config.ts`.
@@ -103,7 +103,7 @@ aparición de cada href se deja pasar tal cual —así ningún componente puede
 quedarse sin estilos por esa capa— y a partir de la segunda adopta la hoja ya
 construida. Publica el caché en `globalThis.__docsHojas`, que `_shared.ts` reusa.
 
-Guardián: `tests/hojas.test.ts`.
+Guardián: `agents/tests/hojas.test.ts`.
 
 ## Navegación
 

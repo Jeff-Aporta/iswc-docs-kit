@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { BASE_COMPONENTE, COMPONENTES, fuente, publicado } from './_lib/rutas.ts';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const DIST = join(ROOT, 'dist', 'cdn');
 
 /* ── OpenAPI no debe filtrarse a la UI ──────────────────────── */
@@ -45,8 +45,8 @@ test('el shell de docs no se anuncia como visor de OpenAPI', () => {
 });
 
 test('la spec del InSoft no expone `openapi:` en el spec sintetizado', async () => {
-  const { parseInsoftConfig } = await import('../dist/cdn/js/dominio/insoft-config.js');
-  const fixture = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
+  const { parseInsoftConfig } = await import('../../dist/cdn/js/dominio/insoft-config.js');
+  const fixture = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
   const { spec } = parseInsoftConfig(fixture, 'https://h/api');
   assert.equal(spec.openapi, undefined, 'el spec interno del visor no lleva campo openapi');
 });
@@ -118,7 +118,7 @@ test('resolveBootConfig con conn.spec no hereda specUrl del script ni inventa co
   );
   for (const k of ['window', 'document', 'URL', 'URLSearchParams']) globalThis[k] = dom.window[k];
   globalThis.location = dom.window.location;
-  const { resolveBootConfig } = await import('../dist/cdn/js/core/config.js');
+  const { resolveBootConfig } = await import('../../dist/cdn/js/core/config.js');
   const cfg = resolveBootConfig();
   assert.equal(cfg.specUrl, undefined, 'spec quemado: sin specUrl ni config.json');
   assert.equal(cfg.apiBase, 'https://x/api');
@@ -128,7 +128,7 @@ test('resolveBootConfig con conn.spec no hereda specUrl del script ni inventa co
 /* ── La búsqueda debe ser cross-tab ──────────────────────────── */
 
 test('filterGroupsByQuery no exige tab activa cuando hay query', async () => {
-  const { filterGroupsByQuery } = await import('../dist/cdn/js/dominio/nav.js');
+  const { filterGroupsByQuery } = await import('../../dist/cdn/js/dominio/nav.js');
   const grupos: any[] = [
     {
       name: 'Terceros',
@@ -144,8 +144,8 @@ test('filterGroupsByQuery no exige tab activa cuando hay query', async () => {
 /* ── Insoft: el visor no debe quedarse sin auth por defecto ──── */
 
 test('parseInsoftConfig fija loginUrl por defecto para que auth no quede off', async () => {
-  const { parseInsoftConfig } = await import('../dist/cdn/js/dominio/insoft-config.js');
-  const fixture = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
+  const { parseInsoftConfig } = await import('../../dist/cdn/js/dominio/insoft-config.js');
+  const fixture = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
   const { config } = parseInsoftConfig(fixture, 'https://h/api');
   assert.ok(typeof config.auth?.loginUrl === 'string' && config.auth.loginUrl.length > 0);
   assert.equal(config.auth.enabled, true);

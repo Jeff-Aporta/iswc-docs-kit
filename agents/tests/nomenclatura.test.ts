@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 
-const RAIZ = join(import.meta.dirname!, '..');
+const RAIZ = join(import.meta.dirname!, '../..');
 const RAICES = ['src', 'docs', 'tests', 'scripts', 'index.html', 'LLM.md'];
 const SALTAR = new Set(['vendor', 'fixtures', 'node_modules', '.git']);
 const EXT = /\.(ts|js|mjs|css|scss|html|md|json)$/;

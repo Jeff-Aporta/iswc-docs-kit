@@ -74,7 +74,7 @@ visor *es*: la palabra no sale a la interfaz.
 ```
 index.html                    SPA autosuficiente (carga dist/cdn por <script type="module">)
 demo/openapi.sample.json      documento de muestra: subgrupos, enum, JWT, obsoleta
-scripts/build.ts             esbuild -> dist/cdn plano
+agents/scripts/build.ts             esbuild -> dist/cdn plano
 src/
   css/app.css                 canvas y light DOM (lo que no cabe en un shadow)
   js/                         dominio puro, sin DOM
@@ -87,7 +87,7 @@ docs/                         sitio documental (no se compila)
   video/                      (reservado; hero → YouTube unlisted)
 dist/cdn/                     artefacto publicado: todo plano y hermano
   LLM.md, js/*.d.ts, types/     contrato para agentes y tests Deno
-tests/                        deno test contra dist/cdn
+agents/tests/                        deno test contra dist/cdn
 ```
 
 Las carpetas están separadas a propósito, igual que en
@@ -112,7 +112,7 @@ de rellenar el shadow, porque vaciarlo se lleva el `<link>`.
 
 Esto corrige el error de `is-tkts`, donde el CSS vivía en constantes del `.ts`:
 así no se puede minificar aparte, no se cachea aparte y ninguna herramienta de
-CSS lo ve. `tests/estructura.test.ts` falla si vuelve a aparecer.
+CSS lo ve. `agents/tests/estructura.test.ts` falla si vuelve a aparecer.
 
 ## Componentes
 

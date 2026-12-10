@@ -15,7 +15,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { BASE_COMPONENTE, COMPONENTES, fuente } from './_lib/rutas.ts';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const SRC = join(ROOT, 'src');
 const SW = join(SRC, 'js', 'components', 'docs');
 
@@ -136,7 +136,7 @@ test('la deuda documentada frente al kit sigue siendo la que dice el MD', () => 
 
 test('la tabla de testing de LLM.md nombra cada archivo de tests', () => {
   const tabla = leer('LLM.md');
-  const archivos = readdirSync(join(ROOT, 'tests')).filter((f) => f.endsWith('.test.ts'));
+  const archivos = readdirSync(join(ROOT, 'agents', 'tests')).filter((f) => f.endsWith('.test.ts'));
   const sinFila = archivos.filter((f) => !tabla.includes(f));
   assert.deepEqual(sinFila, [], `tests sin fila en la tabla de LLM.md: ${sinFila.join(', ')}`);
 });
@@ -147,9 +147,9 @@ test('los tests corren contra dist/cdn, no contra el fuente', () => {
   // (Hasta el 1-sep-2026 este guardian exigia ademas que los tests fueran
   // `.mjs`, porque no habia forma de ejecutar TypeScript. Node 22 borra los
   // tipos al cargar, asi que esa parte dejo de tener sentido.)
-  const archivos = readdirSync(join(ROOT, 'tests')).filter((f) => /\.test\.ts$/.test(f));
-  assert.notDeepEqual(archivos, [], 'no se encontro ningun tests/*.test.ts');
+  const archivos = readdirSync(join(ROOT, 'agents', 'tests')).filter((f) => /\.test\.ts$/.test(f));
+  assert.notDeepEqual(archivos, [], 'no se encontro ningun agents/tests/*.test.ts');
 
-  const desdeSrc = archivos.filter((f) => /from '\.\.\/src\//.test(leer(`tests/${f}`)));
+  const desdeSrc = archivos.filter((f) => /from '\.\.\/src\//.test(leer(`agents/tests/${f}`)));
   assert.deepEqual(desdeSrc, [], `tests que importan del fuente en vez de dist/cdn: ${desdeSrc.join(', ')}`);
 });

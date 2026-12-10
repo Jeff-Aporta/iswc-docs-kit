@@ -48,7 +48,7 @@ armazón `docs-layout`, y los tres del driver de vistas — `docs-minidoc`,
 - `adoptCss(this.#root, import.meta.url)` al final de **cada** salida del render;
 - `precargarCss(import.meta.url)` junto al `define(...)`.
 
-Guardián: `tests/invariantes.test.ts`.
+Guardián: `agents/tests/invariantes.test.ts`.
 
 ### Cuándo NO repintar entero
 
@@ -94,7 +94,7 @@ construibles.
 > `<link>`, sino que aplicarlo jamás es síncrono. Si vuelves a ver ese patrón en
 > el código, es una regresión.
 
-Guardianes: `tests/css-adopcion.test.ts`, `tests/hojas.test.ts`.
+Guardianes: `agents/tests/css-adopcion.test.ts`, `agents/tests/hojas.test.ts`.
 
 ## Composición y relaciones
 
@@ -159,7 +159,7 @@ números. El kit ya los trae y entran con `all.min.js`.
 
 ## Errores conocidos y prevención
 
-1. **CSS embebido en el `.ts`** — guardián: `tests/estructura.test.ts`.
+1. **CSS embebido en el `.ts`** — guardián: `agents/tests/estructura.test.ts`.
 2. **Flicker por `<link>` en el shadow** — arriba, con el intento fallido.
    Guardianes: `css-adopcion.test.ts`, `hojas.test.ts`.
 3. **Diálogo montado en `document.body` con CSS en el shadow** — el diálogo de

@@ -47,8 +47,8 @@ let peticiones = [];
 };
 
 // Orden real: `hojas.js` corre en <head>, los módulos `docs-*` después.
-await import('../dist/cdn/hojas.js');
-const { adoptCss } = await import('../dist/cdn/js/base/componente.js');
+await import('../../dist/cdn/hojas.js');
+const { adoptCss } = await import('../../dist/cdn/js/base/componente.js');
 
 const nuevoShadow = () => {
   const host = dom.window.document.createElement('div');

@@ -7,10 +7,10 @@
   },
   "include": [
     "src/types/**/*.d.ts",
-    "tests/**/*.ts"
+    "agents/tests/**/*.ts"
   ],
   "exclude": [
-    "tests/e2e/**"
+    "agents/tests/e2e/**"
   ],
-  "//": "tests/e2e corre bajo Deno (Deno.serve, Stagehand): lo revisa `deno check tests/e2e/` en la task check."
+  "//": "agents/tests/e2e corre bajo Deno (Deno.serve, Stagehand): lo revisa `deno check agents/tests/e2e/` en la task check."
 }

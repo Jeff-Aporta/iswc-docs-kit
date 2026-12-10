@@ -12,7 +12,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const spec = JSON.parse(readFileSync(join(ROOT, 'demo', 'openapi.sample.json'), 'utf8'));
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {
@@ -57,7 +57,7 @@ cfg.textContent = JSON.stringify({
 });
 dom.window.document.head.append(cfg);
 
-await import('../dist/cdn/all.min.js');
+await import('../../dist/cdn/all.min.js');
 
 const app = dom.window.document.createElement('docs-app');
 dom.window.document.body.append(app);

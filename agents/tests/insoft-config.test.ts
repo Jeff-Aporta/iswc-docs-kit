@@ -6,7 +6,7 @@
  * del visor lo consuma sin saber que el origen no era OpenAPI.
  *
  * El test principal carga el fixture real capturado del staging:
- *   `tests/fixtures/insoft-config.sample.json`
+ *   `agents/tests/fixtures/insoft-config.sample.json`
  * para no depender de la red en CI.
  */
 import test from 'node:test';
@@ -15,10 +15,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const SAMPLE = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
+const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const SAMPLE = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
 
-const { parseInsoftConfig, isInsoftConfig } = await import('../dist/cdn/js/dominio/insoft-config.js');
+const { parseInsoftConfig, isInsoftConfig } = await import('../../dist/cdn/js/dominio/insoft-config.js');
 
 test('isInsoftConfig detecta el documento del ISS por kind+paths', () => {
   assert.equal(isInsoftConfig({ kind: 'config', version: 1, paths: {} }), true);
@@ -149,7 +149,7 @@ test('el viewer del ISS se traduce a DocsConfig del visor', () => {
 
 test('la spec sintetizada es válida para los módulos puros del visor', async () => {
   const { config, spec } = parseInsoftConfig(SAMPLE, 'https://h/api');
-  const { groupOperationsByTag } = await import('../dist/cdn/js/dominio/openapi.js');
+  const { groupOperationsByTag } = await import('../../dist/cdn/js/dominio/openapi.js');
   const grupos = groupOperationsByTag(spec);
   // El fixture real tiene ~30 paths; el cálculo real varía, pero los grupos
   // deben existir y contener operaciones.
@@ -168,7 +168,7 @@ test('la spec sintetizada es válida para los módulos puros del visor', async (
 test('conn.spec InSoft del fixture termina con un spec listo (sin red a config.json)', async () => {
   const { readFileSync } = await import('node:fs');
   const sample = JSON.parse(readFileSync(new URL('./fixtures/insoft-config.sample.json', import.meta.url), 'utf8'));
-  const cfgMod = await import('../dist/cdn/js/core/config.js');
+  const cfgMod = await import('../../dist/cdn/js/core/config.js');
 
   (globalThis as any).fetch = async () => {
     throw new Error('no debe haber fetch a /system/swagger/config.json');
@@ -212,7 +212,7 @@ test('el template raw sigue traduciendo items (SSE y HTML)', () => {
 
 /* ── validarDocumento: el contrato Zod del consumidor ───────────────────── */
 
-const { validarDocumento } = await import('../dist/cdn/js/dominio/documento.schema.js');
+const { validarDocumento } = await import('../../dist/cdn/js/dominio/documento.schema.js');
 
 test('validarDocumento acepta el documento vigente', () => {
   assert.deepEqual(validarDocumento(SAMPLE), { ok: true, errores: [] });
@@ -249,7 +249,7 @@ test('validarDocumento cruza las referencias al catálogo', () => {
 });
 
 test('un documento InSoft sin paths no se traga: el error trae la ruta', async () => {
-  const cfgMod = await import('../dist/cdn/js/core/config.js');
+  const cfgMod = await import('../../dist/cdn/js/core/config.js');
   await assert.rejects(
     cfgMod.loadViewerDocument({ apiBase: 'https://h/api', spec: { kind: 'config', version: 1, info: { title: 'X' } } }),
     /no es válido:[\s\S]*paths/,

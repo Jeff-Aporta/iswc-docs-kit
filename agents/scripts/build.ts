@@ -16,7 +16,7 @@
  *   - `js/base/zod.ts`: se empaqueta con zod dentro (el navegador no resuelve `import "zod"`).
  *   - `js/components/docs/all.ts`: barril → `dist/cdn/all.min.js` (bundle de compatibilidad).
  *   - `js/dominio/iss-docs-md.ts`: además, `iss-docs-md.min.js` en un solo ESM para hosts Deno/Workers.
- *   - Las vistas importan `../../../src/js/...` en fuente; en `dist` esa ruta es `../../../js/...`.
+ *   - Las vistas importan `../../src/js/...` en fuente; en `dist` esa ruta es `../../../js/...`.
  *     Y al revés: el shell (`src/js/...`) llega a `view/` con un `../` más que en `dist`.
  *
  * `.d.ts` de todo lo publicado (tsc a `.tmp-dts/` y se espeja igual que los `.js`).
@@ -26,7 +26,7 @@ import { basename, dirname, join, relative, sep } from 'node:path';
 import esbuild from 'esbuild';
 import * as sass from 'sass';
 
-const ROOT = join(import.meta.dirname!, '..');
+const ROOT = join(import.meta.dirname!, '../..');
 const SRC = join(ROOT, 'src');
 const JS = join(SRC, 'js');
 const VIEW = join(ROOT, 'view');
@@ -60,9 +60,9 @@ function destino(fuente: string, ext?: string): string {
   return salida;
 }
 
-/** En una vista, `../../../src/js/` (fuente) es `../../../js/` (publicado). */
+/** En una vista, `../../src/js/` (fuente) es `../../../js/` (publicado). */
 const reescribirVista = (codigo: string): string => codigo.replace(/(['"`])((?:\.\.\/)+)src\/js\//g, '$1$2js/');
-/** Desde `src/js/`, la raíz del repo está un nivel más arriba que `dist/cdn/` desde `js/`: `../../../../view/` → `../../../view/`. */
+/** Desde `src/js/`, la raíz del repo está un nivel más arriba que `dist/cdn/` desde `js/`: `../../view/` → `../../view/`. */
 const reescribirSrc = (codigo: string): string => codigo.replace(/(['"`])\.\.\/((?:\.\.\/)+)view\//g, '$1$2view/');
 const reescribir = (fuente: string, codigo: string): string => (fuente.startsWith(VIEW) ? reescribirVista(codigo) : reescribirSrc(codigo));
 

@@ -29,14 +29,14 @@
     "zod": "npm:zod@4.4.3"
   },
   "tasks": {
-    "build": "deno run -A scripts/build.ts",
-    "dev": "deno run -A scripts/build.ts --watch",
+    "build": "deno run -A agents/scripts/build.ts",
+    "dev": "deno run -A agents/scripts/build.ts --watch",
     "serve": "deno run -A jsr:@std/http@1/file-server -p 4190 --host 127.0.0.1",
-    "check": "deno check scripts/ tests/e2e/ && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.json && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.tests.json",
-    "test": "deno task build && deno test -A --no-check --ignore=tests/e2e tests/",
-    "test:all": "deno test -A --no-check tests/pines.test.ts && deno task test && deno task test:e2e",
+    "check": "deno check agents/scripts/ agents/tests/e2e/ && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.json && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.tests.json",
+    "test": "deno task build && deno test -A --no-check --ignore=agents/tests/e2e agents/tests/",
+    "test:all": "deno test -A --no-check agents/tests/pines.test.ts && deno task test && deno task test:e2e",
     "pin": "deno run -A src/vendor/is-webcomponents/tools/pin-update.mjs --raices=index.html,src,docs,demo,view",
-    "vendor:iswc": "deno run -A scripts/vendor-iswc-tools.mjs",
-    "test:e2e": "deno test -A --no-check tests/e2e/"
+    "vendor:iswc": "deno run -A agents/scripts/vendor-iswc-tools.mjs",
+    "test:e2e": "deno test -A --no-check agents/tests/e2e/"
   }
 }

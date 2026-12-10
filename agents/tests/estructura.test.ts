@@ -11,7 +11,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, basename, dirname, relative } from 'node:path';
 import { BARRIL, BASE_COMPONENTE, COMPONENTES, fuente, publicado } from './_lib/rutas.ts';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const DIST = join(ROOT, 'dist', 'cdn');
 const DOCS = join(ROOT, 'docs');
 const componentes = COMPONENTES;
@@ -109,7 +109,7 @@ test('el barril all.ts incluye todos los componentes', () => {
 });
 
 test('cada componente tiene entrada en el manifest y su página en disco', async () => {
-  const { default: manifest, componentes: enManifest, paginas } = await import('../docs/manifest.js');
+  const { default: manifest, componentes: enManifest, paginas } = await import('../../docs/manifest.js');
   const tags = new Set(enManifest.map((m) => m.tag));
 
   for (const c of componentes) {
