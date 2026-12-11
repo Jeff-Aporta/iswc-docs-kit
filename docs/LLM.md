@@ -1,3 +1,8 @@
+---
+title: docs para LLM
+description: Contexto del sitio documental en docs/: qué páginas hay y cómo se relacionan con el visor y con el CDN.
+---
+
 # `docs` para LLM — sitio documental
 
 ## Propósito

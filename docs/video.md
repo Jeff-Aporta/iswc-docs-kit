@@ -1,3 +1,8 @@
+---
+title: video
+description: Dónde vive el vídeo de presentación del visor y cómo se embebe en el hero y en la portada.
+---
+
 # video/
 
 El hero ya no hospeda MP4 aquí. La presentación vive como vídeo **unlisted** en

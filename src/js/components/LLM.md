@@ -1,3 +1,8 @@
+---
+title: components para LLM
+description: Contexto de la capa de pintado: cómo se pinta lo que produce el dominio.
+---
+
 # `components` para LLM
 
 ## Propósito

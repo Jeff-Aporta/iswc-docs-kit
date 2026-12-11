@@ -1,3 +1,8 @@
+---
+title: LLM.md — iswc-docs-kit
+description: Contrato del repo: las leyes y la historia de errores que hay que leer antes de tocar código.
+---
+
 # LLM.md — iswc-docs-kit (antes iswc-docs)
 
 Contrato del proyecto. **Léelo antes de tocar código.** Lo que rompe esto se revierte.

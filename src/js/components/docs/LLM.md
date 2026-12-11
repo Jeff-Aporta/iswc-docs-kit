@@ -1,3 +1,8 @@
+---
+title: catálogo docs para LLM
+description: Catálogo de los componentes docs-*: qué concepto del documento traduce cada uno.
+---
+
 # `sw` para LLM — catálogo
 
 ## Propósito

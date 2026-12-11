@@ -1,3 +1,8 @@
+---
+title: README — iswc-docs-kit
+description: Qué es el visor de APIs de InSoft en web components, cómo se instala, cómo se usa y cómo se prueba.
+---
+
 # iswc-docs-kit
 
 > Repo `Jeff-Aporta/iswc-docs-kit` (antes `Jeff-Aporta/iswc-docs`, consolidación de dic-2026). Prefijo de tags `docs-*`; los tags no cambiaron de nombre.

@@ -1,7 +1,7 @@
 [
   "docs/doc-kit.ts::<anonima>::e",
   "docs/preview-kit.ts::<anonima>::e",
-  "scripts/build.ts::<anonima>::e",
+  "agents/scripts/build.ts::<anonima>::e",
   "tests/minidoc.test.ts::<anonima>::e",
   "tests/render.test.ts::<anonima>::e"
 ]

@@ -1,3 +1,8 @@
+---
+title: Plan del refactor a iswc-docs
+description: Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
+---
+
 # Refactor isc-swagger → iswc-docs — auditoría, destilado y plan
 
 Fecha: 2026-10-08. Estado: **plan, sin código tocado**. Referencias: `ISW-TestPatyIA` (estructura objetivo),

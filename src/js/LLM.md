@@ -1,3 +1,8 @@
+---
+title: js para LLM
+description: Contexto del dominio del visor: qué se prueba sin navegador y qué decide el qué se ve.
+---
+
 # `js` para LLM
 
 ## Propósito

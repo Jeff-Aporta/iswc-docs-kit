@@ -1,3 +1,8 @@
+---
+title: src para LLM
+description: Índice de las fuentes del visor: qué hay en src/ y qué reglas rigen cada capa.
+---
+
 # `src` para LLM — iswc-docs
 
 Índice de las fuentes del visor. **Punto de entrada para cualquier agente que
