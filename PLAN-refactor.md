@@ -236,7 +236,7 @@ Reglas de Jeff (2026-10-09):
   `exportar.{openapi,postman,markdown,docs}`. Los e2e de dominio usan solo esa fachada, contra un mock de API.
 - **E2E con UI → Stagehand** (determinista en el gate).
 - **Cobertura → método deep-test-proposals**: `.audit/discovery.json` (inventario de testables) →
-  `.audit/groups.json` → `.audit/proposals/g*.md` (propuestas WHAT por grupo) → matriz en `specs/testing.md`
+  `.audit/groups.json` → `.audit/proposals/g*.md` (propuestas WHAT por grupo) → matriz en `agents/specs/testing.md`
   que liga cada testable a su `S-*` y a su test. Nada testeable queda sin fila.
 - **Gate**: `deno task test:all` completo y en verde; nada en rojo al cerrar cada fase.
 
