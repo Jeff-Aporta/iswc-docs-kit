@@ -154,10 +154,17 @@ test('parseInsoftConfig fija loginUrl por defecto para que auth no quede off', a
 /* ── default spec apunta a API pública, no a un demo local ───── */
 
 test('la raíz no apunta a un demo local como specUrl por defecto', () => {
-  // La raíz del repo redirige al playground: no monta el visor y, por tanto, no declara
-  // ninguna spec. El visor, en el playground, usa la muestra de `demo/` a propósito.
+  // La raíz es la portada del sitio: su spec por defecto tiene que ser pública (un visor
+  // que abre con un archivo local no sirve de nada en un host ajeno). El playground, en
+  // cambio, usa la muestra de `demo/` a propósito: es una demo, no un despliegue.
   const html = textoUsuario('index.html');
-  assert.ok(!/"specUrl"\s*:/.test(html), 'la raíz no debe declarar specUrl: solo redirige al playground');
+  const m = html.match(/"specUrl"\s*:\s*"([^"]+)"/);
+  assert.ok(m, 'specUrl debe estar en el <script id="docs-config">');
+  const url = m[1];
+  assert.ok(
+    /^https?:\/\//.test(url),
+    `specUrl por defecto debe ser absoluto y público, no local: ${url}`,
+  );
   for (const vista of ['app', 'minidoc']) {
     const pagina = textoUsuario(`demo/${vista}/index.html`);
     const m = pagina.match(/"specUrl"\s*:\s*"([^"]+)"/);

@@ -89,8 +89,8 @@ test('todo import relativo de dist/cdn resuelve a un archivo real', () => {
   assert.deepEqual(rotos, [], `imports rotos en dist/cdn: ${rotos.join(', ')}`);
 });
 
-test('el playground carga el bundle que trae todos los componentes', () => {
-  // La raíz del repo redirige a `demo/`: el playground es la página que carga el bundle.
+test('la portada y el playground cargan el bundle que trae todos los componentes', () => {
+  // La raíz es la portada (hero + visor) y `demo/` es el playground: las dos cargan el bundle.
   const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
   // Un custom element que no se importa no hace upgrade: el tag queda en el DOM sin shadow y
   // la vista sale vacía, sin ningún error en consola. Antes se listaban los 16 módulos aquí;
@@ -100,6 +100,10 @@ test('el playground carga el bundle que trae todos los componentes', () => {
     !/dist\/cdn\/docs-[a-z-]+\.js/.test(html),
     'el playground vuelve a listar módulos sueltos: con el bundle sobran y se cargarían dos veces',
   );
+
+  // La portada carga el mismo bundle: el visor entero cabe en un módulo.
+  const portada = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  assert.ok(portada.includes('dist/cdn/all.min.js'), 'index.html no carga dist/cdn/all.min.js');
 });
 
 test('el barril all.ts incluye todos los componentes', () => {

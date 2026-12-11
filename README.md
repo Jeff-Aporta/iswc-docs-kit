@@ -72,7 +72,7 @@ visor *es*: la palabra no sale a la interfaz.
 ## Estructura
 
 ```
-index.html                    redirección al playground (conserva `?s=` y el ancla)
+index.html                    la portada del sitio: hero + el visor completo
 demo/                         EL PLAYGROUND (regla del autor, 10-dic-2026)
   index.html                  galería: una ficha por componente + las vistas
   manifest.json               catálogo iswc-preview/v1 (una entrada por tag)
@@ -101,6 +101,9 @@ En `view/` **no hay componentes**: cada carpeta es una vista y tiene su
 `index.html`. Los módulos viven en `src/js/components/docs/` y el build publica
 solo `dist/cdn/js/` (nada en `dist/cdn/view/`). El guardián de esta regla es
 `agents/tests/vistas/vistas-y-demo.test.ts` (W-VD-01..07).
+
+La raíz del repo es la **portada** (hero + el visor) y `demo/` es el
+**playground**: conviven. Desde el hero se llega a la galería.
 
 Las carpetas están separadas a propósito, igual que en
 [`is-tkts/app`](../is-tkts/app): `js/` es lo que se puede probar sin navegador,

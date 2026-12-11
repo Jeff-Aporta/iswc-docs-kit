@@ -10,7 +10,7 @@
 <meta name="description" content="Visor de documentación InSoft en web components: explora, documenta y prueba los endpoints de cualquier API documentada, sin salir del navegador.">
 <meta name="author" content="Jeff-Aporta">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://jeff-aporta.github.io/iswc-docs-kit/demo/">
+<link rel="canonical" href="https://jeff-aporta.github.io/iswc-docs-kit/">
 
 <!--
   Icono de pestaña. El SVG lo entienden todos los navegadores vigentes y escala a cualquier
@@ -21,13 +21,13 @@
 <link rel="apple-touch-icon" href="https://i.ytimg.com/vi/k0XcnhHQlzc/hqdefault.jpg">
 
 <!--
-  Miniatura para redes. Las URL de og:image y og:url deben ser **absolutas**: Facebook,
+  Miniatura para redes. Las URL de og:image e og:url deben ser **absolutas**: Facebook,
   LinkedIn, WhatsApp y Slack no resuelven rutas relativas y la tarjeta sale sin imagen.
 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ISWC Docs">
 <meta property="og:locale" content="es_ES">
-<meta property="og:url" content="https://jeff-aporta.github.io/iswc-docs-kit/demo/">
+<meta property="og:url" content="https://jeff-aporta.github.io/iswc-docs-kit/">
 <meta property="og:title" content="ISWC Docs · Visor de documentación de APIs">
 <meta property="og:description" content="Visor de documentación InSoft en web components: explora, documenta y prueba los endpoints de cualquier API documentada, sin salir del navegador.">
 <meta property="og:image" content="https://i.ytimg.com/vi/k0XcnhHQlzc/maxresdefault.jpg">
@@ -49,7 +49,7 @@
   "name": "ISWC Docs",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Cualquiera con navegador moderno",
-  "url": "https://jeff-aporta.github.io/iswc-docs-kit/demo/",
+  "url": "https://jeff-aporta.github.io/iswc-docs-kit/",
   "image": "https://i.ytimg.com/vi/k0XcnhHQlzc/maxresdefault.jpg",
   "description": "Visor de documentación de APIs en web components: explora, documenta y prueba los endpoints de tu API desde el navegador.",
   "author": { "@type": "Person", "name": "Jeff-Aporta" },
@@ -58,23 +58,199 @@
 </script>
 
 <!--
-  El PLAYGROUND vive en `demo/` (regla del autor, 10-dic-2026): la galería de fichas de los
-  componentes (`demo/manifest.json` → `src/js/components/docs/<tag>.json`, esquema `iswc-preview/v1`)
-  y las VISTAS, cada una con su página aislada en `demo/<vista>/index.html`.
+  Kit is-* por CDN, cargado con el loader y **solo los tags que el visor usa**.
 
-  Esta raíz **redirige** al playground conservando la selección (`?s=`) y el ancla: es el patrón
-  que ya usaban los plugins hermanos. El visor completo se alcanza desde el playground, en las
-  páginas de sus vistas (`demo/app/index.html` y `demo/minidoc/index.html`).
+  Antes se traía `all.min.js`, que arrastra el kit entero (12 categorías) para usar 22 tags.
+  El loader pide fichero a fichero y lleva registro anti-redundancia, así que el navegador
+  descarga ~215 KB en vez de todo el catálogo. El inventario y de dónde sale está en LLM.md.
+
+  Por defecto se sigue `@main` (sin `L.pin`). El pin por SHA es la excepción: solo cuando
+  un host necesita reproducibilidad explícita (p. ej. staging ISS); en apps no se pincha
+  salvo que se indique a propósito. Sin pin, el loader resuelve el tip de `main`.
 -->
-<meta http-equiv="refresh" content="0; url=demo/">
-<script>location.replace(new URL('./demo/' + location.search + location.hash, location.href).href);</script>
+<!--
+  Tipografía. `is-base.min.css` no declara `font-family`, así que sin esto el navegador cae a
+  su serif por defecto (Times New Roman) y la documentación parece un documento de Word.
+  IBM Plex Sans + IBM Plex Mono: una superfamilia diseñada para producto técnico, donde la
+  prosa y el código conviven en la misma pantalla. Importa que sean pareja de verdad —misma
+  altura de x, mismo ritmo— porque media vista es descripción y la otra media es JSON; con dos
+  familias sin relación el ojo nota el salto en cada bloque de código.
 
-<!-- El kit `is-*` por CDN (pin por SHA): el playground lo carga con el loader. -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/is-base.min.css">
+  Dos pesos de cada una, no la familia entera: cada peso extra es una descarga que nadie mira.
+
+  `preconnect` a los dos hosts: la hoja la sirve fonts.googleapis.com pero los .woff2 salen de
+  fonts.gstatic.com, y sin el segundo el handshake se paga cuando ya es tarde.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --iswc-font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --iswc-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --iswc-font-family: var(--iswc-font-sans);
+  }
+  html, body { font-family: var(--iswc-font-sans); }
+</style>
+
+<script type="module">
+  // Todo el kit (CSS base + tags) sale del loader ISWC: el loader aplica host + mirrors +
+  // sheet-cache. El consumer fija origen/bust y solo espera assets; así el CSS
+  // resuelve la ruta correcta (raíz o core/) y se invalidan caches viejos al cambiar el `v`.
+  const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn';
+  const { ISWebComponentsLoader: L } = await import(`${KIT}/core/loader.min.js`);
+  const { DOCS_KIT_TAGS } = await import('./dist/cdn/js/kit-tags.js');
+  // host + mirrors por el loader; los overrides de test (host/v/mirrors/ref) van en ?iswc=<b64url-json>.
+
+  await L.loadCSSBase();
+  await L.loadCSSPalettesDefault();
+  // Sin L.pin → tip de main. Pin solo si el host lo pide de forma explícita.
+  await L.load(...DOCS_KIT_TAGS);
+</script>
+
+<!--
+  Los dos scripts planos del proyecto. Van síncronos y antes que cualquier
+  módulo: si llegaran después, el trabajo que hacen ya no serviría de nada.
+-->
+<!-- Tema antes del primer pintado: sin esto, un flash claro en cada carga. -->
+<script src="./dist/cdn/boot.js"></script>
+<!--
+  Caché de hojas compartida entre shadow roots. Sin esto, cada componente que
+  se recrea al cambiar de sección se pinta un frame sin estilos y la vista
+  entera se desordena y vuelve a su sitio.
+-->
+<script src="./dist/cdn/hojas.js"></script>
+
+<link rel="stylesheet" href="./dist/cdn/styles/app.css">
+<link rel="stylesheet" href="./dist/cdn/styles/hero.css">
+
+<!--
+  Modo de entrada. Sin `?conn=`, `?spec=` ni `?api=`, se enseña el hero
+  con el vídeo promocional. Si llega alguno de esos, se monta el visor.
+  Se decide en <head> para evitar el flash de un modo antes del otro.
+-->
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var tiene = q.has('conn') || q.has('spec') || q.has('api');
+    document.documentElement.dataset.modo = tiene ? 'app' : 'hero';
+  })();
+</script>
+
+<!--
+  Configuración del visor. Se puede sustituir por `window.__DOCS_CONFIG__`
+  desde el host, o pisar con `?spec=<url>` / `?api=<base>` / `?conn=<b64>` en la URL.
+
+  Por defecto carga la spec pública de httpbin para que el visor funcione al
+  abrirlo sin configuración: cualquier endpoint se puede probar contra el
+  servidor real de httpbin.
+-->
+<script type="application/json" id="docs-config">
+{
+  "ns": "ISA",
+  "specUrl": "https://httpbin.org/spec.json",
+  "brand": { "title": "ISWC Docs", "subtitle": "Visor de documentación", "icon": "mdi:api" },
+  "auth": { "enabled": false },
+  "serverSelect": true
+}
+</script>
 </head>
 
 <body>
-  <p>El playground de ISWC Docs está en <a href="./demo/">demo/</a>.</p>
+
+  <!--
+    Hero. Solo se enseña cuando no llega config por URL. En cuanto el visitante
+    comparte un enlace con `?conn=` (o variantes), este bloque desaparece y el
+    visor toma el control. El vídeo es la presentación del proyecto: si el
+    visitante aún no sabe qué es ISWC Docs, este es su primer contacto.
+  -->
+  <section class="hero" hidden>
+    <div class="hero__texto">
+      <p class="hero__kicker">Visor de APIs · InSoft</p>
+      <h1 class="hero__titulo">
+        Tu API ya está documentada.<br>
+        <span class="hero__acento">Solo no lo sabías.</span>
+      </h1>
+      <p class="hero__lede">
+        ISWC Docs lee la configuración que tu backend ya publica y la convierte
+        en documentación navegable y probable. Sin instalar nada, sin exportar
+        colecciones, sin mantener un segundo catálogo en paralelo.
+      </p>
+      <div class="hero__acciones">
+        <a class="hero__cta hero__cta--principal" href="./docs/">Ver la documentación</a>
+        <a class="hero__cta" href="./docs/?s=eyJwYWdlIjoiY29tcGFyYXRpdmEifQ">Frente a Postman</a>
+        <!--
+          El playground (la galería de los componentes y de las vistas) vive en `demo/`
+          (regla del autor, 10-dic-2026). Esta portada y el playground conviven: la raíz
+          es la portada del sitio y `demo/` es donde se prueban los componentes.
+        -->
+        <a class="hero__cta" href="./demo/">Playground de componentes</a>
+      </div>
+    </div>
+    <figure class="hero__video">
+      <!--
+        Vídeo unlisted en YouTube (no archivo local). El iframe evita hospedar
+        ~25 MB en Pages; el id es público en el embed aunque el listado esté oculto.
+      -->
+      <iframe
+        class="hero__video-frame"
+        src="https://www.youtube-nocookie.com/embed/k0XcnhHQlzc"
+        title="Vídeo de presentación de ISWC Docs"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+      <figcaption>
+        Presentación ·
+        <a href="https://youtu.be/k0XcnhHQlzc" rel="noopener noreferrer" target="_blank">YouTube</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!--
+    `docs-viewer` en vez de `docs-app` a secas: envuelve los dos drivers y saca el selector de
+    vista, para que el lector cambie de presentación sin recargar. Recuerda la elección en
+    `?driver=` y en localStorage.
+  -->
+  <docs-viewer hidden></docs-viewer>
+  <iswc-toast placement="bottom-end"></iswc-toast>
+
+  <noscript>
+    <div class="docs-sin-js">
+      <strong>El visor necesita JavaScript.</strong>
+      Es una aplicación de una sola página: sin JS no hay nada que mostrar.
+    </div>
+  </noscript>
+
+  <!--
+    Un solo módulo: `dist/cdn/all.min.js` empaqueta los `docs-*` y su dominio. Antes se listaban
+    los 16 componentes uno a uno, lo que eran 16 peticiones y un orden que había que mantener
+    a mano. El CSS no va dentro del bundle: cada componente lo sigue pidiendo de
+    `dist/cdn/js/components/docs/<tag>.css`, y el barril fija esa base al arrancar.
+
+    Para incrustar solo una parte en otra página siguen estando los módulos sueltos en
+    `dist/cdn/js/components/docs/`. `deno task build` genera ambas cosas; `deno task dev`, en watch.
+  -->
+  <script type="module" src="./dist/cdn/all.min.js"></script>
+
+  <!--
+    Quita el `hidden` del bloque que toca según `data-modo`. Se hace en un
+    módulo aparte para que el modo ya esté decidido cuando el visor registre
+    sus custom elements: si se mostrara el visor antes de que existan los
+    componentes, se vería el tag vacío hasta que carguen.
+  -->
+  <script>
+    (function () {
+      var modo = document.documentElement.dataset.modo || 'app';
+      var hero = document.querySelector('.hero');
+      var app = document.querySelector('docs-viewer');
+      if (modo === 'hero') {
+        hero.hidden = false;
+      } else {
+        app.hidden = false;
+      }
+    })();
+  </script>
 </body>
 </html>

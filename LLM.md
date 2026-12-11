@@ -44,8 +44,9 @@ Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 | Tests en `agents/tests/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
 | `?conn=` → `kind: "config"` InSoft pasa por `parseInsoftConfig` | Asumir OpenAPI: el spec sintetizado no lleva `openapi:` en la salida |
 | `auth.loginUrl` por defecto = `DEFAULT_AUTH_LOGIN_URL` (main-orchestrator) | Dejar `auth.enabled: false` cuando el visor trae `viewer.auth.enabled: true` |
+| `index.html` decide `data-modo` (hero vs app) **en `<head>`**, antes del primer pintado | Decidir el modo desde un módulo: el visor parpadea como hero antes de cambiar |
 | `view/` contiene SOLO vistas (una carpeta = una vista, con su `index.html`) | Definir un componente (`.ts`/`.scss`) o una carpeta `components/` dentro de `view/` |
-| El playground vive en `demo/` (raíz): `index.html` + `manifest.json` + `<vista>/index.html` | Dejar la galería en la raíz o esconder una vista sin página en el playground |
+| El playground vive en `demo/` (raíz): `index.html` + `manifest.json` + `<vista>/index.html` | Dejar la galería en la raíz (ahí va la portada) o esconder una vista sin página en el playground |
 | Título del índice (`.op-nombre`): **1 línea** + `ellipsis` | `-webkit-line-clamp: 2` u otro wrap (rompe el panel estrecho) |
 | `DOCS_KIT_TAGS` en `src/js/kit-tags.ts` (CDN); hosts ISS lo importan | Lista de tags `is-*` hardcodeada en el host (PatyIA ya la erradicó) |
 | Tras cambiar CSS/JS del visor: `deno task build` + push `main` + avisar al host que bumpee el pin SHA | Solo editar `src/` sin rebuild/push: jsDelivr sigue el commit viejo |

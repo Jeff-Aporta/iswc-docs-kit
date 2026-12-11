@@ -165,22 +165,27 @@ test('abrir una operación la escribe en la URL y monta su cuerpo', () => {
   assert.ok(abierta.shadowRoot!.querySelector('docs-try'), 'la pestaña por defecto debe ser Probar');
 });
 
-test('el playground referencia solo assets que el build produce', () => {
-  // La raíz del repo redirige al playground (`demo/`): es la página que carga los assets.
-  const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
-  // Solo las rutas LOCALES: las del kit llegan por CDN y no las produce este build.
-  for (const m of html.matchAll(/(?:\.\.\/|\.\/)dist\/cdn\/([\w./-]+)/g)) {
-    assert.ok(
-      existsSync(join(ROOT, 'dist', 'cdn', m[1]!)),
-      `demo/index.html pide dist/cdn/${m[1]}, que el build no genera`,
-    );
+test('la portada y el playground referencian solo assets que el build produce', () => {
+  // La raíz es la portada del sitio (hero + visor) y `demo/` es el playground: las dos
+  // cargan assets de `dist/cdn/`, y los dos tienen que existir después del build.
+  for (const pagina of ['index.html', 'demo/index.html']) {
+    const html = readFileSync(join(ROOT, pagina), 'utf8');
+    // Solo las rutas LOCALES: las del kit llegan por CDN y no las produce este build.
+    for (const m of html.matchAll(/(?:\.\.\/|\.\/)dist\/cdn\/([\w./-]+)/g)) {
+      assert.ok(
+        existsSync(join(ROOT, 'dist', 'cdn', m[1]!)),
+        `${pagina} pide dist/cdn/${m[1]}, que el build no genera`,
+      );
+    }
   }
 });
 
-test('el playground carga el kit vía DOCS_KIT_TAGS (kit-tags.js)', () => {
-  const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
-  assert.match(html, /DOCS_KIT_TAGS/, 'el playground debe usar DOCS_KIT_TAGS del CDN');
-  assert.match(html, /kit-tags\.js/, 'el playground debe importar dist/cdn/js/kit-tags.js');
+test('la portada y el playground cargan el kit vía DOCS_KIT_TAGS (kit-tags.js)', () => {
+  for (const pagina of ['index.html', 'demo/index.html']) {
+    const html = readFileSync(join(ROOT, pagina), 'utf8');
+    assert.match(html, /DOCS_KIT_TAGS/, `${pagina} debe usar DOCS_KIT_TAGS del CDN`);
+    assert.match(html, /kit-tags\.js/, `${pagina} debe importar dist/cdn/js/kit-tags.js`);
+  }
   const kit = readFileSync(join(ROOT, 'src', 'js', 'kit-tags.ts'), 'utf8');
   for (const tag of ['iswc-code', 'iswc-md-render', 'iswc-flowchart', 'iswc-sequence-diagram', 'iswc-er-diagram', 'iswc-diagram-lightbox']) {
     assert.match(kit, new RegExp(`['"]${tag}['"]`), `falta ${tag} en src/js/kit-tags.ts`);
