@@ -40,11 +40,12 @@ Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 | Botón descargar / reload: `variant="plain"` solo icono + `aria-label` | Texto «Descargar» u otro label en la cabecera |
 | Reload documento: `clearJsonCache` + `loadViewerDocument(..., { force: true })` | Esperar 24 h o pedir al usuario vaciar localStorage a mano |
 | Selector Documento/Clásico: control compacto (~2 rem de alto) | `iswc-select` a altura de campo de formulario grande |
-| Registrar el componente en `index.html`, `all.ts` y `docs/manifest.js` | Dejarlo en uno solo (parcial = bug mudo) |
+| Registrar el componente en `all.ts`, `docs/manifest.js` y `demo/manifest.json` (con su ficha) | Dejarlo en uno solo (parcial = bug mudo) |
 | Tests en `agents/tests/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
 | `?conn=` → `kind: "config"` InSoft pasa por `parseInsoftConfig` | Asumir OpenAPI: el spec sintetizado no lleva `openapi:` en la salida |
 | `auth.loginUrl` por defecto = `DEFAULT_AUTH_LOGIN_URL` (main-orchestrator) | Dejar `auth.enabled: false` cuando el visor trae `viewer.auth.enabled: true` |
-| `index.html` decide `data-modo` (hero vs app) **en `<head>`**, antes del primer pintado | Decidir el modo desde un módulo: el visor parpadea como hero antes de cambiar |
+| `view/` contiene SOLO vistas (una carpeta = una vista, con su `index.html`) | Definir un componente (`.ts`/`.scss`) o una carpeta `components/` dentro de `view/` |
+| El playground vive en `demo/` (raíz): `index.html` + `manifest.json` + `<vista>/index.html` | Dejar la galería en la raíz o esconder una vista sin página en el playground |
 | Título del índice (`.op-nombre`): **1 línea** + `ellipsis` | `-webkit-line-clamp: 2` u otro wrap (rompe el panel estrecho) |
 | `DOCS_KIT_TAGS` en `src/js/kit-tags.ts` (CDN); hosts ISS lo importan | Lista de tags `is-*` hardcodeada en el host (PatyIA ya la erradicó) |
 | Tras cambiar CSS/JS del visor: `deno task build` + push `main` + avisar al host que bumpee el pin SHA | Solo editar `src/` sin rebuild/push: jsDelivr sigue el commit viejo |
@@ -509,11 +510,11 @@ parte del contrato.
 ## Añadir un componente `docs-*`
 
 1. `src/js/components/docs/docs-x.ts` + `src/js/components/docs/docs-x.css`.
-2. `<script type="module">` en `index.html` (orden importa: el shell
-   `docs-app` y los componentes que usa van al final del grupo de scripts).
-3. Import en `src/js/components/docs/all.ts` (el build genera `sw.all.js`).
-4. Entrada en `docs/manifest.js` + `docs/previews/docs-x.html` (la galería
-   nueva vive en `docs/`, no en `src/components/demo/`).
+2. Import en `src/js/components/docs/all.ts` (el build genera `all.min.js`).
+3. Entrada en `docs/manifest.js` + `docs/previews/docs-x.html` (la página del
+   sitio documental) + ficha `src/js/components/docs/docs-x.json` (esquema
+   `iswc-preview/v1`) y su línea en `demo/manifest.json` (el playground).
+4. Nada de esto va en `view/`: ahí solo hay vistas (páginas).
 5. Si `#render()` es manual: `adoptCss(this.#root, import.meta.url)` al final
    de cada salida del render, y `precargarCss(import.meta.url)` junto al
    `define(...)`. Con `crearComponente` no hay que hacer nada.
@@ -581,7 +582,7 @@ por CDN (`@sha40`; hosts RAG = GitHub Pages, ISS = jsDelivr) y su «galería» r
 es el sitio documental (`docs/previews/*.html` + `docs/manifest.js`, HTML plano
 que consume `dist/cdn/`). **No** existe suite e2e con Stagehand
 (`src/utils/health/e2e` ausente), ni harness de tests separado, ni demos JSON
-`is-preview/v1` con controles; `demo/` solo trae `openapi.sample.json`.
+`is-preview/v1` con controles; el playground de `demo/` es propio (no el del kit).
 
 Cuando se ejecute, aplicar el estándar de apps iswc (piloto en PatyIA/app):
 harness separado de la app, demos JSON-driven con controles (JSON → prop/attr),

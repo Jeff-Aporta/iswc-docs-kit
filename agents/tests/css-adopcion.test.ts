@@ -51,8 +51,8 @@ let peticiones = [];
 
 const { adoptCss } = await import('../../dist/cdn/js/base/componente.js');
 
-const MODULO = 'http://localhost/dist/cdn/components/docs/docs-falso.js';
-const HOJA = 'http://localhost/dist/cdn/components/docs/docs-falso.css';
+const MODULO = 'http://localhost/dist/cdn/js/components/docs/docs-falso.js';
+const HOJA = 'http://localhost/dist/cdn/js/components/docs/docs-falso.css';
 
 const nuevoShadow = () => {
   const host = dom.window.document.createElement('div');
@@ -116,7 +116,7 @@ test('repintar el shadow no se lleva la hoja', () => {
 
 test('N shadow roots en paralelo comparten una sola descarga', async () => {
   peticiones = [];
-  const otro = 'http://localhost/dist/cdn/components/docs/docs-otro.js';
+  const otro = 'http://localhost/dist/cdn/js/components/docs/docs-otro.js';
   const shadows = [nuevoShadow(), nuevoShadow(), nuevoShadow()];
   for (const s of shadows) adoptCss(s, otro);
 

@@ -1,0 +1,33 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-json",
+  "category": "atomos",
+  "title": "JSON",
+  "description": "Bloque JSON con resaltado y botón de copiar.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-json></docs-json>",
+          "props": {
+            "value": "{\n  \"ok\": true,\n  \"total\": 7\n}",
+            "maxHeight": "12rem"
+          },
+          "target": "#j1"
+        },
+        {
+          "kind": "demo",
+          "html": "<docs-json></docs-json>",
+          "props": {
+            "value": "{\n  \"error\": \"invalid_request\",\n  \"detalle\": \"Falta el campo <itercero>\"\n}",
+            "maxHeight": "12rem"
+          },
+          "target": "#j2"
+        }
+      ]
+    }
+  ]
+}

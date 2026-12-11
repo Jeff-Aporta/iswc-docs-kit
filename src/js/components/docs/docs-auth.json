@@ -1,0 +1,30 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-auth",
+  "category": "shell",
+  "title": "Sesión",
+  "description": "Sesión JWT: chip de estado, diálogo de login y pegado de token.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-auth></docs-auth>",
+          "props": {
+            "authEnabled": true,
+            "auth": {
+              "enabled": true,
+              "loginUrl": "https://main-orchestrator.example/api",
+              "loginPath": "/auth/login",
+              "loginKind": "portal"
+            },
+            "session": null
+          },
+          "target": "#a1"
+        }
+      ]
+    }
+  ]
+}

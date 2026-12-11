@@ -7,8 +7,11 @@ La capa de pintado. Traduce los datos que produce
 
 | Carpeta | Qué es |
 | --- | --- |
-| `sw/` | Los componentes del visor. [Catálogo](sw/LLM.md) |
-| `demo/` | Galería de previews, uno por componente. [Detalle](demo/LLM.md) |
+| `docs/` | Los componentes del visor: `<tag>.ts` + `<tag>.css` + `<tag>.json` (la ficha). [Catálogo](docs/LLM.md) |
+
+El playground de TODO (componentes y vistas) vive en `demo/`, en la raíz del repo:
+`demo/index.html` (la galería), `demo/manifest.json` (el catálogo `iswc-preview/v1`)
+y `demo/<vista>/index.html` (la página aislada de cada vista).
 
 ## Qué componente elegir
 
@@ -26,8 +29,8 @@ Confirmar props y eventos en el `.md` del módulo, nunca por el nombre del tag.
 Un `.ts` y un `.css` **hermano**. Nada más, y en ese orden:
 
 ```
-src/components/docs/docs-x.ts     ← estructura y eventos
-src/components/docs/docs-x.css    ← estilo, siempre aparte
+src/js/components/docs/docs-x.ts     ← estructura y eventos
+src/js/components/docs/docs-x.css    ← estilo, siempre aparte
 ```
 
 El build los copia planos y hermanos a `dist/cdn/`, y ese es todo el contrato
@@ -143,7 +146,8 @@ números. El kit ya los trae y entran con `all.min.js`.
 - CSS en el `.css` hermano.
 - Adoptar el CSS **después** de rellenar el shadow.
 - Registrar el componente nuevo en los **cuatro** sitios: `index.html`,
-  `sw/all.ts`, `demo/manifest.js` y `demo/previews/docs-x.html`.
+  `src/js/components/docs/all.ts`, `demo/manifest.json` (con la ficha `docs-x.json`) y
+  `docs/previews/docs-x.html`.
 
 ## Qué no hacer
 
@@ -184,6 +188,6 @@ desincronizarse aquí sin que nada se rompa?*
 
 - Índice de `src`: [`../../LLM.md`](../../LLM.md)
 - Catálogo `docs-*`: [`sw/LLM.md`](sw/LLM.md)
-- Galería: [`demo/LLM.md`](demo/LLM.md)
+- Galería: `demo/` (el playground, con las fichas de todos los componentes y las vistas)
 - Dominio: [`../LLM.md`](../LLM.md)
 - Leyes del repo: [`../../../LLM.md`](../../../LLM.md)

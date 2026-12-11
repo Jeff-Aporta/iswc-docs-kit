@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es" class="theme-dark" data-theme="dark" data-palette="contapyme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground · ISWC Docs</title>
+<meta name="description" content="Playground de los componentes del visor de documentación (docs-*) y de sus vistas.">
+<meta name="robots" content="index, follow">
+
+<!--
+  El PLAYGROUND de TODO (regla del autor, 10-dic-2026): la galería de fichas de los
+  componentes (`demo/manifest.json` → `src/js/components/docs/<tag>.json`, esquema
+  `iswc-preview/v1`) y las VISTAS, cada una con su página aislada en `demo/<vista>/index.html`.
+
+  La raíz del repo (`index.html`) redirige aquí conservando `?s=` y el ancla.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/is-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/palettes.min.css">
+<link rel="stylesheet" href="../dist/cdn/styles/app.css">
+
+<style>
+  body { background: var(--iswc-bg); color: var(--iswc-text); }
+  .pg-cabecera {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .75rem;
+    align-items: center; padding: .85rem 1.25rem; background: var(--iswc-bg-elev, #131a24);
+    border-bottom: 1px solid var(--iswc-border, rgba(127,127,127,.3));
+  }
+  .pg-cabecera h1 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+  .pg-cabecera input[type="search"] {
+    flex: 1 1 16rem; min-inline-size: 12rem; padding: .45rem .65rem; font: inherit;
+    color: inherit; background: var(--iswc-bg, #0d1117);
+    border: 1px solid var(--iswc-border, rgba(127,127,127,.4)); border-radius: .5rem;
+  }
+  #pg-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+  #pg-nav a {
+    color: inherit; font-size: .8rem; text-decoration: none; padding: .2rem .5rem;
+    border: 1px solid var(--iswc-border, rgba(127,127,127,.4)); border-radius: 999px;
+  }
+  #pg-nav a:hover { background: var(--iswc-bg-elev, #131a24); }
+  main { padding: 1.25rem; max-inline-size: 96rem; margin-inline: auto; }
+  .pg-vistas { padding: .85rem 1.25rem; border-bottom: 1px solid var(--iswc-border, rgba(127,127,127,.3)); }
+  .pg-vistas h2 { margin: 0 0 .4rem; font-size: .95rem; }
+  .pg-vistas ul { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 0; padding: 0; font-size: .875rem; }
+  .pg-vistas a { color: inherit; }
+  .pg-grupo h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+  .pg-ficha {
+    padding: 1rem 1.1rem; margin-block: 1rem; background: var(--iswc-bg-elev, #131a24);
+    border: 1px solid var(--iswc-border, rgba(127,127,127,.3)); border-radius: .6rem;
+  }
+  .pg-ficha__titulo { margin: 0 0 .35rem; font-size: 1rem; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+  .pg-ficha__tag { font-size: .8rem; opacity: .75; }
+  .pg-ficha__desc { margin: 0 0 .6rem; opacity: .8; font-size: .9rem; }
+  .pg-seccion { margin-block-start: .9rem; }
+  .pg-seccion__titulo { margin: 0 0 .4rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; opacity: .65; }
+  .pg-demo {
+    padding: .8rem; border: 1px dashed var(--iswc-border, rgba(127,127,127,.35)); border-radius: .5rem;
+    display: grid; gap: .6rem; justify-items: start;
+  }
+  .pg-demo__titulo { margin: 0; font-size: .8rem; opacity: .7; }
+  .pg-callout {
+    margin-block: .5rem; padding: .6rem .8rem; border-inline-start: 3px solid var(--iswc-brand, #4c8dff);
+    background: var(--iswc-bg, #0d1117); border-radius: .35rem; font-size: .9rem;
+  }
+  .pg-code { margin-block: .5rem; padding: .7rem; overflow-x: auto; background: var(--iswc-bg, #0d1117); border-radius: .4rem; font-size: .85rem; }
+  .pg-tabla { border-collapse: collapse; margin-block: .5rem; font-size: .875rem; }
+  .pg-tabla th, .pg-tabla td { border: 1px solid var(--iswc-border, rgba(127,127,127,.3)); padding: .3rem .5rem; text-align: start; }
+  .pg-marco { inline-size: 100%; block-size: 34rem; border: 1px solid var(--iswc-border, rgba(127,127,127,.3)); border-radius: .5rem; background: var(--iswc-bg, #0d1117); }
+</style>
+</head>
+<body>
+  <header class="pg-cabecera">
+    <h1>ISWC Docs · playground</h1>
+    <input id="pg-buscar" type="search" placeholder="Buscar componente…" aria-label="Buscar componente">
+    <nav id="pg-nav" aria-label="Categorías"></nav>
+  </header>
+
+  <!--
+    Las vistas, a mano: el enlace va a su página aislada del playground. La lista sale del
+    registro (`VIEW_TAGS`), pero se escribe aquí para que se vea sin JavaScript y para que la
+    URL de cada vista sea un hecho, no una construcción.
+  -->
+  <section id="vistas" aria-labelledby="vistas-titulo" class="pg-vistas">
+    <h2 id="vistas-titulo">Vistas</h2>
+    <ul>
+      <li data-vista="app">
+        <a href="app/index.html">Visor app</a>
+        <span> — la vista en <code>view/app/</code>, su página en el playground en <code>demo/app/index.html</code></span>
+      </li>
+      <li data-vista="minidoc">
+        <a href="minidoc/index.html">Visor minidoc</a>
+        <span> — la vista en <code>view/minidoc/</code>, su página en el playground en <code>demo/minidoc/index.html</code></span>
+      </li>
+    </ul>
+  </section>
+
+  <main id="pg-raiz"></main>
+
+  <iswc-toast placement="bottom-end"></iswc-toast>
+
+  <script type="module">
+    // 1. Los tags `is-*` del kit: los necesitan los componentes `docs-*` (chips, inputs, tablas).
+    const { ISWebComponentsLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/core/loader.min.js');
+    const { DOCS_KIT_TAGS } = await import('../dist/cdn/js/kit-tags.js');
+    await L.load(...DOCS_KIT_TAGS);
+    // 2. Los componentes propios: el bundle trae los 25 (los transversales y los de cada vista).
+    await import('../dist/cdn/all.min.js');
+    // 3. El playground: lee `demo/manifest.json` y monta las fichas y las vistas.
+    await import('./playground.js');
+  </script>
+</body>
+</html>

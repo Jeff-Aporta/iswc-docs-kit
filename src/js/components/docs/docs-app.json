@@ -1,0 +1,19 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-app",
+  "category": "shell",
+  "title": "Visor (driver app)",
+  "description": "Shell del visor en modo acordeón: tags, operaciones desplegables y pruebas. Se presenta con la vista completa.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iframe src=\"app/index.html\" title=\"Visor app\" style=\"width:100%;height:32rem;border:1px solid var(--iswc-border);border-radius:.5rem\"></iframe>"
+        }
+      ]
+    }
+  ]
+}

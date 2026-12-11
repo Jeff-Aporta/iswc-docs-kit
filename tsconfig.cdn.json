@@ -11,11 +11,9 @@
     "outDir": ".tmp-dts",
     "rootDir": "."
   },
-  "//": "Emite un .d.ts por cada .js publicado (src/js y view). El build los espeja a dist/cdn como los .js, para que los tests —que prueban dist/cdn como caja negra— no vean `any`.",
+  "//": "Emite un .d.ts por cada .js publicado (solo src/js: en view/ no hay componentes). El build los espeja a dist/cdn como los .js, para que los tests —que prueban dist/cdn como caja negra— no vean `any`.",
   "include": [
     "src/js/**/*.ts",
-    "view/*/components/**/*.ts",
-    "view/*/utils/**/*.ts",
     "src/types/**/*.d.ts"
   ]
 }

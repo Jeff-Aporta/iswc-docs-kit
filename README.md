@@ -72,13 +72,20 @@ visor *es*: la palabra no sale a la interfaz.
 ## Estructura
 
 ```
-index.html                    SPA autosuficiente (carga dist/cdn por <script type="module">)
-demo/openapi.sample.json      documento de muestra: subgrupos, enum, JWT, obsoleta
+index.html                    redirección al playground (conserva `?s=` y el ancla)
+demo/                         EL PLAYGROUND (regla del autor, 10-dic-2026)
+  index.html                  galería: una ficha por componente + las vistas
+  manifest.json               catálogo iswc-preview/v1 (una entrada por tag)
+  playground.js               el motor que monta las fichas y las vistas
+  <vista>/index.html          la vista aislada, con datos de muestra
+  openapi.sample.json         documento de muestra: subgrupos, enum, JWT, obsoleta
+view/                         SOLO vistas (páginas): ni un componente, ni un .ts
+  <vista>/index.html
 agents/scripts/build.ts             esbuild -> dist/cdn plano
 src/
   css/app.css                 canvas y light DOM (lo que no cabe en un shadow)
   js/                         dominio puro, sin DOM
-  components/docs/              componentes del visor: <tag>.ts + <tag>.css
+  components/docs/              componentes del visor: <tag>.ts + <tag>.css + <tag>.json
   types/docs.d.ts          tipos ambiente
 docs/                         sitio documental (no se compila)
   index.html                  shell: barra + índice + iframe
@@ -89,6 +96,11 @@ dist/cdn/                     artefacto publicado: todo plano y hermano
   LLM.md, js/*.d.ts, types/     contrato para agentes y tests Deno
 agents/tests/                        deno test contra dist/cdn
 ```
+
+En `view/` **no hay componentes**: cada carpeta es una vista y tiene su
+`index.html`. Los módulos viven en `src/js/components/docs/` y el build publica
+solo `dist/cdn/js/` (nada en `dist/cdn/view/`). El guardián de esta regla es
+`agents/tests/vistas/vistas-y-demo.test.ts` (W-VD-01..07).
 
 Las carpetas están separadas a propósito, igual que en
 [`is-tkts/app`](../is-tkts/app): `js/` es lo que se puede probar sin navegador,
@@ -102,8 +114,8 @@ Cada componente tiene su `.css` **hermano**, nunca CSS dentro del `.ts`:
 src/js/components/docs/docs-operation.ts
 src/js/components/docs/docs-operation.css
         ↓ build
-dist/cdn/docs-operation.js
-dist/cdn/docs-operation.css
+dist/cdn/js/components/docs/docs-operation.js
+dist/cdn/js/components/docs/docs-operation.css
 ```
 
 `adoptCss(shadow, import.meta.url)` deriva la hoja del módulo y la enlaza en el

@@ -1,0 +1,23 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-driver-switch",
+  "category": "shell",
+  "title": "Selector de vista",
+  "description": "Selector de presentación (app / minidoc). No monta nada: emite docs-driver-change.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-driver-switch></docs-driver-switch>",
+          "props": {
+            "value": "app"
+          },
+          "target": "#ds1"
+        }
+      ]
+    }
+  ]
+}

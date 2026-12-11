@@ -1,0 +1,77 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-tag-group",
+  "category": "shell",
+  "title": "Grupo de tag",
+  "description": "Un tag con sus operaciones. Si declara x-isa-subgroups se reparten en subcarpetas con su orden.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-tag-group></docs-tag-group>",
+          "props": {
+            "group": {
+              "name": "Terceros",
+              "description": "Consulta y mantenimiento del maestro.",
+              "meta": {},
+              "operations": [
+                {
+                  "path": "/get",
+                  "method": "get",
+                  "operationId": "listarTerceros",
+                  "summary": "Listar terceros",
+                  "responses": {
+                    "200": {
+                      "description": "OK."
+                    }
+                  }
+                },
+                {
+                  "path": "/post",
+                  "method": "post",
+                  "operationId": "crearTercero",
+                  "summary": "Crear tercero",
+                  "responses": {
+                    "200": {
+                      "description": "OK."
+                    }
+                  }
+                }
+              ],
+              "subgroups": []
+            },
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "serverBase": "https://httpbin.org",
+            "authEnabled": false,
+            "docIndex": {},
+            "opAbierta": "",
+            "opTab": "try"
+          },
+          "target": "#g1"
+        }
+      ]
+    }
+  ]
+}

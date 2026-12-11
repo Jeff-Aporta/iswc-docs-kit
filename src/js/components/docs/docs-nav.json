@@ -1,0 +1,65 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-nav",
+  "category": "shell",
+  "title": "Barra superior",
+  "description": "Marca, secciones, búsqueda y acciones de la barra del visor.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-nav></docs-nav>",
+          "props": {
+            "brand": {
+              "title": "ISWC Docs",
+              "subtitle": "Visor de documentación",
+              "icon": "mdi:api"
+            },
+            "tabs": [
+              {
+                "id": "publica",
+                "label": "Pública",
+                "icon": "mdi:earth"
+              },
+              {
+                "id": "interna",
+                "label": "Interna",
+                "icon": "mdi:shield-lock-outline"
+              }
+            ],
+            "activeTab": "publica",
+            "query": "",
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "config": {},
+            "authEnabled": false,
+            "auth": {},
+            "session": null
+          },
+          "target": "#n1"
+        }
+      ]
+    }
+  ]
+}

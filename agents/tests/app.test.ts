@@ -165,18 +165,22 @@ test('abrir una operación la escribe en la URL y monta su cuerpo', () => {
   assert.ok(abierta.shadowRoot!.querySelector('docs-try'), 'la pestaña por defecto debe ser Probar');
 });
 
-test('index.html referencia solo assets que el build produce', () => {
-  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  const generados = new Set(readdirSync(join(ROOT, 'dist', 'cdn')));
-  for (const m of html.matchAll(/\.\/dist\/cdn\/([\w.-]+)/g)) {
-    assert.ok(generados.has(m[1]), `index.html pide dist/cdn/${m[1]}, que el build no genera`);
+test('el playground referencia solo assets que el build produce', () => {
+  // La raíz del repo redirige al playground (`demo/`): es la página que carga los assets.
+  const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
+  // Solo las rutas LOCALES: las del kit llegan por CDN y no las produce este build.
+  for (const m of html.matchAll(/(?:\.\.\/|\.\/)dist\/cdn\/([\w./-]+)/g)) {
+    assert.ok(
+      existsSync(join(ROOT, 'dist', 'cdn', m[1]!)),
+      `demo/index.html pide dist/cdn/${m[1]}, que el build no genera`,
+    );
   }
 });
 
-test('index.html carga el kit vía DOCS_KIT_TAGS (kit-tags.js)', () => {
-  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-  assert.match(html, /DOCS_KIT_TAGS/, 'index.html debe usar DOCS_KIT_TAGS del CDN');
-  assert.match(html, /kit-tags\.js/, 'index.html debe importar dist/cdn/js/kit-tags.js');
+test('el playground carga el kit vía DOCS_KIT_TAGS (kit-tags.js)', () => {
+  const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
+  assert.match(html, /DOCS_KIT_TAGS/, 'el playground debe usar DOCS_KIT_TAGS del CDN');
+  assert.match(html, /kit-tags\.js/, 'el playground debe importar dist/cdn/js/kit-tags.js');
   const kit = readFileSync(join(ROOT, 'src', 'js', 'kit-tags.ts'), 'utf8');
   for (const tag of ['iswc-code', 'iswc-md-render', 'iswc-flowchart', 'iswc-sequence-diagram', 'iswc-er-diagram', 'iswc-diagram-lightbox']) {
     assert.match(kit, new RegExp(`['"]${tag}['"]`), `falta ${tag} en src/js/kit-tags.ts`);

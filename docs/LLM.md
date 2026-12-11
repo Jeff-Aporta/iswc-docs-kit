@@ -7,6 +7,10 @@ se compila: es HTML plano que consume `dist/cdn/` como cualquier otro
 consumidor. Se publica tal cual (GitHub Pages) y se abre con `deno task serve` →
 `docs/index.html`.
 
+La **galería** (el playground con la ficha de cada componente y de cada vista)
+vive en `demo/`, en la raíz del repo: `demo/index.html` + `demo/manifest.json`.
+Las páginas de aquí son las que se leen; las de allí son las que se prueban.
+
 Dos clases de página, y la distinción importa:
 
 | Clase | Dónde | Para qué |

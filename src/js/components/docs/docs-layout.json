@@ -1,0 +1,24 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-layout",
+  "category": "shell",
+  "title": "Armazón de 3 zonas",
+  "description": "Armazón de tres zonas: splits arrastrables y colapso a cajón.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>Es un armazón de slots: el driver lo monta y decide qué va en cada zona.</p>"
+        },
+        {
+          "kind": "code",
+          "code": "import './docs-layout.js';\n\n<docs-layout>\n  <div slot=\"cabecera\"></div>\n  <div slot=\"cuerpo\"></div>\n  <div slot=\"panel\"></div>\n</docs-layout>",
+          "lang": "ts"
+        }
+      ]
+    }
+  ]
+}

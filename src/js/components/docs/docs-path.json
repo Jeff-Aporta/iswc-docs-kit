@@ -1,0 +1,31 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-path",
+  "category": "atomos",
+  "title": "Ruta",
+  "description": "Ruta con los {parámetros} resaltados.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-path></docs-path>",
+          "props": {
+            "path": "/tercero/{itercero}"
+          },
+          "target": "#p1"
+        },
+        {
+          "kind": "demo",
+          "html": "<docs-path></docs-path>",
+          "props": {
+            "path": "/empresa/{iempresa}/tercero/{itercero}/documento/{idocumento}"
+          },
+          "target": "#p2"
+        }
+      ]
+    }
+  ]
+}

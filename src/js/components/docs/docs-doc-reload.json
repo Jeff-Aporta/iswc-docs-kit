@@ -1,0 +1,31 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-doc-reload",
+  "category": "shell",
+  "title": "Actualizar documento",
+  "description": "Actualiza el JSON del documento desde la API. Solo icono; invalida el caché local de 24 h.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-doc-reload></docs-doc-reload>",
+          "props": {},
+          "target": "#dr1"
+        }
+      ]
+    },
+    {
+      "id": "nota",
+      "title": "Nota",
+      "blocks": [
+        {
+          "kind": "callout",
+          "html": "Emite <code>docs-doc-reload</code> (composed). Quien carga el documento es el driver."
+        }
+      ]
+    }
+  ]
+}

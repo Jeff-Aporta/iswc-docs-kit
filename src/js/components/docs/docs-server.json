@@ -1,0 +1,28 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-server",
+  "category": "shell",
+  "title": "Servidor",
+  "description": "Selector del host contra el que se prueba. El campo es libre.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-server></docs-server>",
+          "props": {
+            "value": "https://httpbin.org",
+            "options": [
+              "https://httpbin.org",
+              "http://localhost:5502/api",
+              "https://api.contapyme.com/api"
+            ]
+          },
+          "target": "#s1"
+        }
+      ]
+    }
+  ]
+}

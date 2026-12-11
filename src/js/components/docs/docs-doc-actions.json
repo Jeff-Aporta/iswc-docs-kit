@@ -1,0 +1,48 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-doc-actions",
+  "category": "shell",
+  "title": "Documento (pastilla)",
+  "description": "Pastilla de la cabecera: descarga + recarga.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-doc-actions></docs-doc-actions>",
+          "props": {
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "config": {
+              "ns": "ISA",
+              "brand": {
+                "title": "ISWC Docs"
+              }
+            }
+          },
+          "target": "#da1"
+        }
+      ]
+    }
+  ]
+}

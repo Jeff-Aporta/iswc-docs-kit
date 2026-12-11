@@ -29,10 +29,10 @@ await import('../../dist/cdn/js/components/docs/docs-path.js');
 await import('../../dist/cdn/js/components/docs/docs-json.js');
 await import('../../dist/cdn/js/components/docs/docs-doc.js');
 await import('../../dist/cdn/js/components/docs/docs-params.js');
-await import('../../dist/cdn/view/app/components/docs-responses.js');
-await import('../../dist/cdn/view/app/components/docs-operation.js');
-await import('../../dist/cdn/view/app/components/docs-tag-group.js');
-await import('../../dist/cdn/view/app/components/docs-info.js');
+await import('../../dist/cdn/js/components/docs/docs-responses.js');
+await import('../../dist/cdn/js/components/docs/docs-operation.js');
+await import('../../dist/cdn/js/components/docs/docs-tag-group.js');
+await import('../../dist/cdn/js/components/docs/docs-info.js');
 
 /** Monta un componente con props y devuelve su shadowRoot ya pintado. */
 /**

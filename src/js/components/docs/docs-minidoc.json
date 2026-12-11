@@ -1,0 +1,19 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-minidoc",
+  "category": "minidoc",
+  "title": "Visor por vistas",
+  "description": "Driver 2: shell de vistas (índice, operación, código). Se presenta con la vista completa.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<iframe src=\"minidoc/index.html\" title=\"Visor minidoc\" style=\"width:100%;height:32rem;border:1px solid var(--iswc-border);border-radius:.5rem\"></iframe>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-home",
+  "category": "shell",
+  "title": "Portada",
+  "description": "Home del visor: info.description completa vía docs-doc.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-home></docs-home>",
+          "props": {
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            }
+          },
+          "target": "#h1"
+        }
+      ]
+    }
+  ]
+}

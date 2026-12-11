@@ -1,0 +1,31 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-doc",
+  "category": "atomos",
+  "title": "Markdown",
+  "description": "Prosa Markdown vía iswc-md-render (con HTML embebido del kit).",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-doc></docs-doc>",
+          "props": {
+            "markdown": "## Título\n\nTexto **en negrita** y `código`.\n\n- uno\n- dos"
+          },
+          "target": "#d1"
+        },
+        {
+          "kind": "demo",
+          "html": "<docs-doc></docs-doc>",
+          "props": {
+            "markdown": ""
+          },
+          "target": "#d2"
+        }
+      ]
+    }
+  ]
+}

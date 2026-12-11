@@ -25,11 +25,11 @@ for (const k of ['window', 'document', 'HTMLElement', 'customElements', 'CustomE
 globalThis.performance = dom.window.performance;
 globalThis.location = dom.window.location;
 
-await import('../../dist/cdn/view/minidoc/components/docs-minidoc-view.js');
-await import('../../dist/cdn/view/minidoc/components/docs-minidoc-code.js');
+await import('../../dist/cdn/js/components/docs/docs-minidoc-view.js');
+await import('../../dist/cdn/js/components/docs/docs-minidoc-code.js');
 await import('../../dist/cdn/js/components/docs/docs-home.js');
-await import('../../dist/cdn/view/app/components/docs-app.js');
-await import('../../dist/cdn/view/minidoc/components/docs-minidoc.js');
+await import('../../dist/cdn/js/components/docs/docs-app.js');
+await import('../../dist/cdn/js/components/docs/docs-minidoc.js');
 await import('../../dist/cdn/js/components/docs/docs-driver-switch.js');
 await import('../../dist/cdn/js/components/docs/docs-layout.js');
 await import('../../dist/cdn/js/components/docs/docs-viewer.js');

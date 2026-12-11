@@ -8,8 +8,8 @@
 import { adoptCss, precargarCss, define, html } from '../../base/componente.js';
 import type { DocsConn } from '../../core/conn.js';
 import { driverMeta, readDriver, writeDriver, type DocsDriver } from '../../core/driver.js';
-import '../../../../view/app/components/docs-app.js';
-import '../../../../view/minidoc/components/docs-minidoc.js';
+import './docs-app.js';
+import './docs-minidoc.js';
 
 type DriverHost = HTMLElement & { conn?: DocsConn | null; doc?: unknown };
 

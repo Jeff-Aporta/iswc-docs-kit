@@ -1,0 +1,116 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-operation",
+  "category": "operacion",
+  "title": "Operación",
+  "description": "Tarjeta desplegable de una operación. El cuerpo se monta al abrir, no al pintar la lista.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-operation></docs-operation>",
+          "props": {
+            "op": {
+              "path": "/get",
+              "method": "get",
+              "operationId": "listar",
+              "summary": "Listar terceros",
+              "responses": {
+                "200": {
+                  "description": "OK."
+                }
+              },
+              "description": "Devuelve la página solicitada del maestro de terceros.",
+              "parameters": [
+                {
+                  "name": "search",
+                  "in": "query",
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "serverBase": "https://httpbin.org",
+            "authEnabled": false,
+            "abierto": false,
+            "tab": "try",
+            "docMd": "## Notas\n\nEste endpoint pagina de 50 en 50."
+          },
+          "target": "#o1"
+        },
+        {
+          "kind": "demo",
+          "html": "<docs-operation></docs-operation>",
+          "props": {
+            "op": {
+              "path": "/delete",
+              "method": "delete",
+              "operationId": "borrar",
+              "summary": "Eliminar tercero",
+              "responses": {
+                "200": {
+                  "description": "OK."
+                }
+              },
+              "security": [
+                {
+                  "Bearer": []
+                }
+              ]
+            },
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "serverBase": "https://httpbin.org",
+            "authEnabled": true,
+            "abierto": false,
+            "tab": "try",
+            "docMd": ""
+          },
+          "target": "#o2"
+        }
+      ]
+    }
+  ]
+}

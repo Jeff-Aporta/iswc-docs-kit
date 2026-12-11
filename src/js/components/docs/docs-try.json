@@ -1,0 +1,84 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-try",
+  "category": "operacion",
+  "title": "Probar",
+  "description": "Arma la petición, la ejecuta y enseña la respuesta.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-try></docs-try>",
+          "props": {
+            "op": {
+              "path": "/get",
+              "method": "get",
+              "operationId": "listar",
+              "summary": "Listar",
+              "responses": {
+                "200": {
+                  "description": "OK."
+                }
+              },
+              "parameters": [
+                {
+                  "name": "search",
+                  "in": "query",
+                  "description": "Texto libre.",
+                  "schema": {
+                    "type": "string"
+                  },
+                  "example": "insoft"
+                },
+                {
+                  "name": "limit",
+                  "in": "query",
+                  "schema": {
+                    "type": "integer",
+                    "default": 25
+                  }
+                }
+              ]
+            },
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "serverBase": "https://httpbin.org",
+            "authEnabled": false
+          },
+          "target": "#t1"
+        }
+      ]
+    },
+    {
+      "id": "nota",
+      "title": "Nota",
+      "blocks": [
+        {
+          "kind": "callout",
+          "html": "Los métodos que escriben piden confirmación antes de dispararse. Sin sesión, el componente emite <code>docs-need-login</code> en vez de lanzar una petición condenada a 401."
+        }
+      ]
+    }
+  ]
+}

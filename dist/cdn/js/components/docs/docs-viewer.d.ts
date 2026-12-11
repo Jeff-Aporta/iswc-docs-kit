@@ -6,8 +6,8 @@
  */
 import type { DocsConn } from '../../core/conn.js';
 import { type DocsDriver } from '../../core/driver.js';
-import '../../../view/app/components/docs-app.js';
-import '../../../view/minidoc/components/docs-minidoc.js';
+import './docs-app.js';
+import './docs-minidoc.js';
 declare class DocsViewer extends HTMLElement {
     #private;
     constructor();

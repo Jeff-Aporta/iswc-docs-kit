@@ -118,7 +118,8 @@ Dependencia interna: `_shared.ts` y nada más.
 
 - Delegar en el `is-*` que ya existe y confirmar su API en el `.md` del módulo.
 - Registrar el componente nuevo en los **cuatro** sitios: `index.html`,
-  `all.ts`, `demo/manifest.js`, `demo/previews/docs-x.html`.
+  `src/js/components/docs/all.ts`, `demo/manifest.json` (con la ficha `docs-x.json`) y
+  `docs/previews/docs-x.html`.
 - Escapar toda entrada del documento.
 
 ## Qué no hacer

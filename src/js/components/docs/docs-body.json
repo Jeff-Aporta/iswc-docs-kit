@@ -1,0 +1,44 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-body",
+  "category": "operacion",
+  "title": "Cuerpo",
+  "description": "Editor del cuerpo JSON de la petición.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-body></docs-body>",
+          "props": {
+            "op": {
+              "path": "/tercero",
+              "method": "post",
+              "operationId": "crear",
+              "summary": "Crear tercero",
+              "responses": {
+                "200": {
+                  "description": "OK."
+                }
+              },
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "example": {
+                      "nombre": "InSoft S.A.S."
+                    }
+                  }
+                }
+              }
+            },
+            "value": "{\n  \"nombre\": \"InSoft S.A.S.\"\n}"
+          },
+          "target": "#b1"
+        }
+      ]
+    }
+  ]
+}

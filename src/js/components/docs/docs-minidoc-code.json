@@ -1,0 +1,55 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-minidoc-code",
+  "category": "minidoc",
+  "title": "Petición y respuesta",
+  "description": "La petición y la respuesta, como bloques copiables.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-minidoc-code></docs-minidoc-code>",
+          "props": {
+            "op": {
+              "path": "/get",
+              "method": "get",
+              "operationId": "listar",
+              "summary": "Listar terceros",
+              "responses": {
+                "200": {
+                  "description": "OK."
+                }
+              }
+            },
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "serverBase": "https://httpbin.org",
+            "requiereBearer": true
+          },
+          "target": "#mc1"
+        }
+      ]
+    }
+  ]
+}

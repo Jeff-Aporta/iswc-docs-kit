@@ -1,0 +1,33 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-responses",
+  "category": "operacion",
+  "title": "Respuestas",
+  "description": "Respuestas DECLARADAS (documentación, no el resultado de una llamada).",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-responses></docs-responses>",
+          "props": {
+            "responses": {
+              "200": {
+                "description": "Operación completada."
+              },
+              "400": {
+                "description": "Parámetros inválidos."
+              },
+              "404": {
+                "description": "No encontrado."
+              }
+            }
+          },
+          "target": "#r1"
+        }
+      ]
+    }
+  ]
+}

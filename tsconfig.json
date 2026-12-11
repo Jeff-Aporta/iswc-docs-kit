@@ -21,7 +21,6 @@
   "include": [
     "src/types/**/*.d.ts",
     "src/js/**/*.ts",
-    "view/**/*.ts",
     "docs/**/*.ts"
   ]
 }

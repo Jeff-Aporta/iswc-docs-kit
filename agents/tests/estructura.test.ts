@@ -89,15 +89,16 @@ test('todo import relativo de dist/cdn resuelve a un archivo real', () => {
   assert.deepEqual(rotos, [], `imports rotos en dist/cdn: ${rotos.join(', ')}`);
 });
 
-test('index.html carga el bundle que trae todos los componentes del shell', () => {
-  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+test('el playground carga el bundle que trae todos los componentes', () => {
+  // La raíz del repo redirige a `demo/`: el playground es la página que carga el bundle.
+  const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
   // Un custom element que no se importa no hace upgrade: el tag queda en el DOM sin shadow y
   // la vista sale vacía, sin ningún error en consola. Antes se listaban los 16 módulos aquí;
   // ahora entra el bundle, y de que el bundle los traiga todos se encarga el test del barril.
-  assert.ok(html.includes('dist/cdn/all.min.js'), 'index.html no carga dist/cdn/all.min.js');
+  assert.ok(html.includes('dist/cdn/all.min.js'), 'el playground no carga dist/cdn/all.min.js');
   assert.ok(
     !/dist\/cdn\/docs-[a-z-]+\.js/.test(html),
-    'index.html vuelve a listar módulos sueltos: con el bundle sobran y se cargarían dos veces',
+    'el playground vuelve a listar módulos sueltos: con el bundle sobran y se cargarían dos veces',
   );
 });
 

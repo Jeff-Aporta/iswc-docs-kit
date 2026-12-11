@@ -74,8 +74,9 @@ const SOPORTA_HOJAS = (() => {
 /**
  * Directorio del que salen las hojas cuando el módulo no está donde está su CSS.
  *
- * `dist/cdn` es folderizado: cada hoja vive junto a su componente (`js/components/docs/` o
- * `view/<vista>/components/`). Los módulos sueltos la encuentran por `import.meta.url`, pero
+ * `dist/cdn` es folderizado: cada hoja vive junto a su componente, en
+ * `js/components/docs/` (en `view/` solo hay vistas: ningún componente). Los módulos sueltos la
+ * encuentran por `import.meta.url`, pero
  * `all.min.js` está en la raíz del CDN: el barril fija esa raíz y `rutaComponente` (kit-tags)
  * dice la carpeta de cada tag. Sin fijar, se conserva el comportamiento de hermano.
  */

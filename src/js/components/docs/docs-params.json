@@ -1,0 +1,67 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-params",
+  "category": "operacion",
+  "title": "Parámetros",
+  "description": "Campos de parámetros. Es controlado: no guarda los valores, los emite en docs-param-change.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-params></docs-params>",
+          "props": {
+            "params": [
+              {
+                "name": "itercero",
+                "in": "path",
+                "required": true,
+                "description": "Identificador interno.",
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 810000630
+              },
+              {
+                "name": "search",
+                "in": "query",
+                "description": "Texto libre.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "estado",
+                "in": "query",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "todos",
+                    "activos",
+                    "inactivos"
+                  ],
+                  "default": "activos"
+                }
+              },
+              {
+                "name": "X-Request-Id",
+                "in": "header",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "values": {
+              "itercero": "810000630",
+              "estado": "activos"
+            },
+            "titulo": "Parámetros"
+          },
+          "target": "#pa1"
+        }
+      ]
+    }
+  ]
+}

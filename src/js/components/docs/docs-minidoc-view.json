@@ -1,0 +1,58 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-minidoc-view",
+  "category": "minidoc",
+  "title": "Ficha de operación",
+  "description": "La operación entera como página de manual.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-minidoc-view></docs-minidoc-view>",
+          "props": {
+            "op": {
+              "path": "/get",
+              "method": "get",
+              "operationId": "listar",
+              "summary": "Listar terceros",
+              "responses": {
+                "200": {
+                  "description": "OK."
+                }
+              },
+              "description": "Devuelve la página solicitada del maestro de terceros."
+            },
+            "spec": {
+              "servers": [
+                {
+                  "url": "https://httpbin.org"
+                }
+              ],
+              "components": {
+                "securitySchemes": {
+                  "Bearer": {
+                    "type": "http",
+                    "scheme": "bearer"
+                  }
+                }
+              },
+              "info": {
+                "title": "API de ejemplo",
+                "version": "1.4.0",
+                "description": "Documento de muestra del visor."
+              }
+            },
+            "grupo": "Terceros",
+            "serverBase": "https://httpbin.org",
+            "authEnabled": false,
+            "docMd": "## Límites\n\nMáximo **100** elementos por página."
+          },
+          "target": "#mv1"
+        }
+      ]
+    }
+  ]
+}

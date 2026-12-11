@@ -127,8 +127,8 @@ test('prepend sigue funcionando para nodos que no son hojas', () => {
 
 test('los docs-* comparten el caché: una sola descarga por hoja', async () => {
   peticiones = [];
-  const modulo = 'http://localhost/dist/cdn/components/docs/docs-falso.js';
-  const hoja = 'http://localhost/dist/cdn/components/docs/docs-falso.css';
+  const modulo = 'http://localhost/dist/cdn/js/components/docs/docs-falso.js';
+  const hoja = 'http://localhost/dist/cdn/js/components/docs/docs-falso.css';
 
   // `adoptCss` enlaza como respaldo, y ese `prepend` pasa por el parche: si
   // cada capa tuviera su caché, este href se pediría dos veces.

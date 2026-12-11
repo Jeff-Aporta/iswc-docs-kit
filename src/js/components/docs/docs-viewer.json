@@ -1,0 +1,19 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-viewer",
+  "category": "shell",
+  "title": "Envoltura de drivers",
+  "description": "Envoltura que monta el driver elegido (app o minidoc) y escucha docs-driver-change.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>Es el driver del visor: se presenta en las páginas de las <strong>vistas</strong> (abajo).</p>"
+        }
+      ]
+    }
+  ]
+}

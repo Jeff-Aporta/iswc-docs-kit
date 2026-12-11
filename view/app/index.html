@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" class="theme-dark" data-theme="dark" data-palette="contapyme">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor app · ISWC Docs</title>
+<meta name="robots" content="noindex">
+
+<!--
+  Vista «app»: el driver del visor en modo acordeón (tags → operaciones desplegables).
+
+  Es una PÁGINA: aquí no vive ningún componente. Los módulos se cargan de
+  `dist/cdn/js/components/docs/` (donde los define el kit del plugin) y la
+  muestra de datos es `demo/openapi.sample.json`.
+
+  En el playground (la galería de `demo/`) esta vista se presenta en
+  `demo/app/index.html`.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/is-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/palettes.min.css">
+<script type="module">
+  const { ISWebComponentsLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/core/loader.min.js');
+  const { DOCS_KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.js');
+  await L.load(...DOCS_KIT_TAGS);
+</script>
+<link rel="stylesheet" href="../../dist/cdn/styles/app.css">
+
+<script type="application/json" id="docs-config">
+{
+  "ns": "ISA",
+  "specUrl": "../../demo/openapi.sample.json",
+  "brand": { "title": "ISWC Docs", "subtitle": "vista app", "icon": "mdi:api" },
+  "auth": { "enabled": false },
+  "serverSelect": true
+}
+</script>
+</head>
+<body>
+  <docs-app></docs-app>
+  <iswc-toast placement="bottom-end"></iswc-toast>
+
+  <script type="module">
+    import '../../dist/cdn/js/components/docs/docs-app.js';
+  </script>
+</body>
+</html>

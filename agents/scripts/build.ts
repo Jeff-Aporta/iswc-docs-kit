@@ -1,14 +1,17 @@
 /**
- * build.ts — compila `src/js/**` y `view/**` a JavaScript plano en `dist/cdn/` (patrón ISW).
+ * build.ts — compila `src/js/**` a JavaScript plano en `dist/cdn/` (patrón ISW).
  *
  * Sin bundler en runtime: cada `.ts` se transpila por separado (esbuild quita tipos y minifica) y
  * el árbol se espeja:
  *
  *   src/js/<ruta>.ts            → dist/cdn/js/<ruta>.js
- *   view/<vista>/<ruta>.ts      → dist/cdn/view/<vista>/<ruta>.js
  *   <ruta>.scss  (sass)         → dist/cdn/<misma ruta>.css   (staging en `.tmp-scss/`, como ISW)
  *
  * Las hojas quedan hermanas de su módulo: es el contrato de `adoptCss(shadow, import.meta.url)`.
+ *
+ * `view/` NO se compila: desde la regla del autor (10-dic-2026) en `view/` solo hay
+ * vistas (páginas HTML), ningún componente. Todo lo publicado vive bajo `dist/cdn/js/`;
+ * el build **no deja nada** en `dist/cdn/view/`.
  *
  * Excepciones, todas explícitas:
  *   - `boot.ts`, `hojas.ts`: scripts planos (IIFE) en la raíz de `dist/cdn/`; corren síncronos en
@@ -16,8 +19,6 @@
  *   - `js/base/zod.ts`: se empaqueta con zod dentro (el navegador no resuelve `import "zod"`).
  *   - `js/components/docs/all.ts`: barril → `dist/cdn/all.min.js` (bundle de compatibilidad).
  *   - `js/dominio/iss-docs-md.ts`: además, `iss-docs-md.min.js` en un solo ESM para hosts Deno/Workers.
- *   - Las vistas importan `../../src/js/...` en fuente; en `dist` esa ruta es `../../../js/...`.
- *     Y al revés: el shell (`src/js/...`) llega a `view/` con un `../` más que en `dist`.
  *
  * `.d.ts` de todo lo publicado (tsc a `.tmp-dts/` y se espeja igual que los `.js`).
  */
@@ -29,7 +30,6 @@ import * as sass from 'sass';
 const ROOT = join(import.meta.dirname!, '../..');
 const SRC = join(ROOT, 'src');
 const JS = join(SRC, 'js');
-const VIEW = join(ROOT, 'view');
 const OUT = join(ROOT, 'dist', 'cdn');
 const STAGING = join(ROOT, '.tmp-scss');
 const DTS = join(ROOT, '.tmp-dts');
@@ -52,29 +52,23 @@ const listar = (dir: string, ext: string): string[] =>
     return e.name.endsWith(ext) ? [p] : [];
   });
 
-/** Ruta publicada de una fuente (`src/js/x.ts` → `dist/cdn/js/x.js`, `view/a/x.ts` → `dist/cdn/view/a/x.js`). */
+/** Ruta publicada de una fuente (`src/js/x.ts` → `dist/cdn/js/x.js`). */
 function destino(fuente: string, ext?: string): string {
-  const rel = fuente.startsWith(VIEW) ? join('view', relative(VIEW, fuente)) : relative(SRC, fuente);
+  const rel = relative(SRC, fuente);
   const salida = join(OUT, ext ? rel.replace(/\.[^.]+$/, ext) : rel);
   mkdirSync(dirname(salida), { recursive: true });
   return salida;
 }
 
-/** En una vista, `../../src/js/` (fuente) es `../../../js/` (publicado). */
-const reescribirVista = (codigo: string): string => codigo.replace(/(['"`])((?:\.\.\/)+)src\/js\//g, '$1$2js/');
-/** Desde `src/js/`, la raíz del repo está un nivel más arriba que `dist/cdn/` desde `js/`: `../../view/` → `../../view/`. */
-const reescribirSrc = (codigo: string): string => codigo.replace(/(['"`])\.\.\/((?:\.\.\/)+)view\//g, '$1$2view/');
-const reescribir = (fuente: string, codigo: string): string => (fuente.startsWith(VIEW) ? reescribirVista(codigo) : reescribirSrc(codigo));
-
 /** SCSS → `.tmp-scss/<ruta>.css` (expandido; esbuild minifica después). */
 function compilarScss(): string[] {
   rmSync(STAGING, { recursive: true, force: true });
   const salidas: string[] = [];
-  for (const scss of [...listar(SRC, '.scss'), ...listar(VIEW, '.scss')]) {
+  for (const scss of listar(SRC, '.scss')) {
     if (basename(scss).startsWith('_')) continue; // parciales: solo se importan
     const css = sass.compile(scss, {
       style: 'expanded',
-      loadPaths: [dirname(scss), join(SRC, 'styles'), SRC, VIEW],
+      loadPaths: [dirname(scss), join(SRC, 'styles'), SRC],
     }).css;
     const staged = join(STAGING, relative(ROOT, scss)).replace(/\.scss$/, '.css');
     mkdirSync(dirname(staged), { recursive: true });
@@ -91,7 +85,7 @@ async function compilar() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
-  const ts = [...listar(JS, '.ts'), ...listar(VIEW, '.ts')].filter((f) => !NO_MODULO(f));
+  const ts = listar(JS, '.ts').filter((f) => !NO_MODULO(f));
   const planos = ts.filter((f) => dirname(f) === JS && PLANOS.has(basename(f)));
   const modulos = ts.filter((f) => !planos.includes(f));
 
@@ -107,7 +101,7 @@ async function compilar() {
       loader: { '.ts': 'ts' },
     });
     const codigo = r.outputFiles![0]!.text;
-    writeFileSync(destino(f, '.js'), reescribir(f, codigo));
+    writeFileSync(destino(f, '.js'), codigo);
   }
 
   for (const f of planos) {
@@ -117,7 +111,7 @@ async function compilar() {
 
   // Hojas: SCSS compilado + `.css` que aún no se haya migrado (los hermanos de componentes y estilos).
   const scss = compilarScss();
-  const cssSueltos = [...listar(join(JS, 'components'), '.css'), ...listar(VIEW, '.css')];
+  const cssSueltos = listar(join(JS, 'components'), '.css');
   for (const [entrada, fuente] of [...scss.map((s) => [s, fuenteDeStaging(s)] as const), ...cssSueltos.map((c) => [c, c] as const)]) {
     const r = await esbuild.build({ entryPoints: [entrada], bundle: false, write: false, minify: true, loader: { '.css': 'css' } });
     writeFileSync(destino(fuente.replace(/\.scss$/, '.css')), r.outputFiles![0]!.text);
@@ -154,10 +148,9 @@ async function declaraciones() {
   for (const d of listar(DTS, '.d.ts')) {
     const rel = relative(DTS, d);
     const fuente = join(ROOT, rel.replace(/\.d\.ts$/, '.ts'));
-    if (!rel.startsWith(`src${sep}js`) && !rel.startsWith('view')) continue;
+    if (!rel.startsWith(`src${sep}js`)) continue;
     const salida = destino(fuente, '.d.ts');
-    const texto = readFileSync(d, 'utf8');
-    writeFileSync(salida, reescribir(fuente, texto));
+    writeFileSync(salida, readFileSync(d, 'utf8'));
   }
   rmSync(DTS, { recursive: true, force: true });
 }
@@ -189,7 +182,7 @@ if (!Deno.args.includes('--watch')) await esbuild.stop();
 else {
   const { watch } = await import('node:fs');
   let pendiente: ReturnType<typeof setTimeout> | undefined;
-  for (const dir of [SRC, VIEW]) {
+  for (const dir of [SRC]) {
     watch(dir, { recursive: true }, (_e, archivo) => {
       if (!archivo || !/\.(ts|scss|css|md)$/.test(archivo)) return;
       clearTimeout(pendiente);
@@ -203,5 +196,5 @@ else {
       }, 80);
     });
   }
-  console.log('[watch] esperando cambios en src/ y view/…');
+  console.log('[watch] esperando cambios en src/…');
 }

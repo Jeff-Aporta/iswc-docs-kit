@@ -24,24 +24,24 @@ await import('./docs-doc.js');
 await import('./docs-home.js');
 await import('./docs-params.js');
 await import('./docs-body.js');
-await import('../../../../view/app/components/docs-responses.js');
+await import('./docs-responses.js');
 await import('./docs-try.js');
-await import('../../../../view/app/components/docs-operation.js');
-await import('../../../../view/app/components/docs-tag-group.js');
-await import('../../../../view/app/components/docs-info.js');
-await import('../../../../view/app/components/docs-server.js');
+await import('./docs-operation.js');
+await import('./docs-tag-group.js');
+await import('./docs-info.js');
+await import('./docs-server.js');
 await import('./docs-auth.js');
 await import('./docs-export.js');
 await import('./docs-doc-reload.js');
 await import('./docs-doc-actions.js');
-await import('../../../../view/app/components/docs-nav.js');
-await import('../../../../view/app/components/docs-app.js');
+await import('./docs-nav.js');
+await import('./docs-app.js');
 
 // Segundo driver: mismo documento, presentación por vistas. Se registra junto al de acordeones
 // para que una página pueda montar cualquiera de los dos sin pedir otro bundle.
-await import('../../../../view/minidoc/components/docs-minidoc-code.js');
-await import('../../../../view/minidoc/components/docs-minidoc-view.js');
-await import('../../../../view/minidoc/components/docs-minidoc.js');
+await import('./docs-minidoc-code.js');
+await import('./docs-minidoc-view.js');
+await import('./docs-minidoc.js');
 
 // Armazon de tres zonas y selector de presentacion, compartidos por los dos drivers.
 await import('./docs-layout.js');

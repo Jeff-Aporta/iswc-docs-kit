@@ -50,9 +50,12 @@ export type DocsKitTag = (typeof DOCS_KIT_TAGS)[number];
  * el bundle de compatibilidad (`all.min.js`), la galería de demos y el guardián de registro
  * salen de aquí. Un componente nuevo se declara UNA vez, en la lista que le toca.
  *
- * - `DOCS_TAGS`: transversales (los usan los dos drivers) → `js/components/docs/<tag>.js`.
- * - `VIEW_TAGS`: exclusivos de una vista → `view/<vista>/components/<tag>.js`.
- *   Una vista no importa componentes de otra; lo compartido sube a `DOCS_TAGS`.
+ * - `DOCS_TAGS`: transversales (los usan los dos drivers).
+ * - `VIEW_TAGS`: exclusivos de una vista → `VIEW_TAGS.<vista>` sigue declarando de qué
+ *   vista es cada tag, aunque **el módulo vive en `src/js/components/docs/`**: en `view/`
+ *   solo hay vistas (páginas), nunca componentes.
+ * - `RUTAS`: tag → módulo publicado (relativo a `dist/cdn/`, sin extensión). Es el mapa
+ *   explícito: el build publica lo que dice aquí, y el guardián lo comprueba.
  */
 export const DOCS_TAGS = [
   'docs-method',
@@ -77,14 +80,31 @@ export const VIEW_TAGS = {
   minidoc: ['docs-minidoc-code', 'docs-minidoc-view', 'docs-minidoc'],
 } as const satisfies Record<string, readonly `docs-${string}`[]>;
 
+/** Alias del ecosistema: `APP_TAGS` son los componentes transversales de la app. */
+export const APP_TAGS: readonly string[] = DOCS_TAGS;
+
 export type DocsTag = (typeof DOCS_TAGS)[number] | (typeof VIEW_TAGS)[keyof typeof VIEW_TAGS][number];
 export type DocsVista = keyof typeof VIEW_TAGS;
 
+/**
+ * Ruta publicada de cada componente propio (relativa a `dist/cdn/`, SIN extensión).
+ *
+ * Todos los componentes —transversales y de vista— viven bajo `src/js/components/docs/`
+ * (la regla del autor: en `view/` solo hay vistas, nunca componentes). El mapa es
+ * explícito para que una ruta publicada nunca se deduzca de una fórmula.
+ */
+export const RUTAS: Record<string, string> = Object.fromEntries(
+  [...DOCS_TAGS, ...Object.values(VIEW_TAGS).flat()].map((tag) => [tag, `js/components/docs/${tag}`]),
+);
+
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es nuestro. */
 export function rutaComponente(tag: string): string | null {
-  if ((DOCS_TAGS as readonly string[]).includes(tag)) return 'js/components/docs/';
-  for (const [vista, tags] of Object.entries(VIEW_TAGS)) {
-    if ((tags as readonly string[]).includes(tag)) return `view/${vista}/components/`;
-  }
-  return null;
+  const ruta = RUTAS[tag];
+  if (!ruta) return null;
+  return `${ruta.slice(0, ruta.lastIndexOf('/') + 1)}`;
+}
+
+/** Todos los tags propios: transversales + los de cada vista. */
+export function tagsPropios(): string[] {
+  return [...DOCS_TAGS, ...Object.values(VIEW_TAGS).flat()];
 }

@@ -1,0 +1,49 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-method",
+  "category": "atomos",
+  "title": "Método",
+  "description": "Chip del verbo HTTP. El ancho es fijo para que las rutas de una lista queden alineadas.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<docs-method></docs-method>",
+          "props": {
+            "method": "get"
+          },
+          "target": "#m1"
+        },
+        {
+          "kind": "demo",
+          "html": "<docs-method></docs-method>",
+          "props": {
+            "method": "post"
+          },
+          "target": "#m2"
+        },
+        {
+          "kind": "demo",
+          "html": "<docs-method></docs-method>",
+          "props": {
+            "method": "delete"
+          },
+          "target": "#m3"
+        }
+      ]
+    },
+    {
+      "id": "nota",
+      "title": "Nota",
+      "blocks": [
+        {
+          "kind": "callout",
+          "html": "Un verbo fuera de la tabla (<code>METHOD_COLOR</code>) cae a <em>neutral</em> en vez de quedarse sin estilo."
+        }
+      ]
+    }
+  ]
+}
