@@ -14,9 +14,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
+import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../src/js/kit-tags.ts';
 
-const ROOT = new URL('../../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
 /** Las carpetas de `view/`: cada una es una vista. */
 const vistas = (): string[] => {

@@ -15,11 +15,11 @@ import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
 
-const ROOT = join(import.meta.dirname!, '..', '..', '..');
-const DOC = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
+const ROOT = join(import.meta.dirname!, '..', '..');
+const DOC = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'insoft-config.sample.json'), 'utf8'));
 const KIT = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
 
-/** La misma plantilla que debe servir un host (contrato `src/cdn/LLM.md`), con el visor local. */
+/** La misma plantilla que debe servir un host (contrato `LLM-CDN.md`), con el visor local. */
 function paginaHost(docs: string, doc: unknown): string {
   const json = JSON.stringify(doc).replace(/</g, '\\u003c').replaceAll(String.fromCharCode(0x2028), '\\u2028').replaceAll(String.fromCharCode(0x2029), '\\u2029');
   return `<!doctype html>

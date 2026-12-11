@@ -14,6 +14,6 @@
   "//": "Emite un .d.ts por cada .js publicado (solo src/js: en view/ no hay componentes). El build los espeja a dist/cdn como los .js, para que los tests —que prueban dist/cdn como caja negra— no vean `any`.",
   "include": [
     "src/js/**/*.ts",
-    "src/types/**/*.d.ts"
+    "src/*.d.ts"
   ]
 }

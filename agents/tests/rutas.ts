@@ -5,9 +5,9 @@
  * listar carpetas ni a adivinar dónde vive un componente.
  */
 import { join } from 'node:path';
-import { DOCS_TAGS, rutaComponente, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
+import { DOCS_TAGS, rutaComponente, VIEW_TAGS } from '../../src/js/kit-tags.ts';
 
-export const ROOT = join(import.meta.dirname!, '..', '..', '..');
+export const ROOT = join(import.meta.dirname!, '..', '..');
 export const DIST = join(ROOT, 'dist', 'cdn');
 export const BASE_COMPONENTE = join(ROOT, 'src', 'js', 'base', 'componente.ts');
 export const BARRIL = join(ROOT, 'src', 'js', 'components', 'docs', 'all.ts');

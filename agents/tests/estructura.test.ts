@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, basename, dirname, relative } from 'node:path';
-import { BARRIL, BASE_COMPONENTE, COMPONENTES, fuente, publicado } from './_lib/rutas.ts';
+import { BARRIL, BASE_COMPONENTE, COMPONENTES, fuente, publicado } from './rutas.ts';
 
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const DIST = join(ROOT, 'dist', 'cdn');

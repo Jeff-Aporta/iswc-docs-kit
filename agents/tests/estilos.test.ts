@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { ROOT } from './_lib/rutas.ts';
+import { ROOT } from './rutas.ts';
 
 function listar(dir: string, ext: string): string[] {
   if (!existsSync(dir)) return [];

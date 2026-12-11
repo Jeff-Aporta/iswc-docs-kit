@@ -8,7 +8,7 @@ Esta página son las leyes y la historia de errores. El detalle por capa vive en
 | Página | Cuándo |
 | --- | --- |
 | [`src/LLM.md`](src/LLM.md) | Siempre. Índice, regla de reuso del kit, deuda conocida |
-| [`src/cdn/LLM.md`](src/cdn/LLM.md) | Contrato **público** (se copia a `dist/cdn/LLM.md` para el CDN) |
+| [`LLM-CDN.md`](LLM-CDN.md) | Contrato **público** (se copia a `dist/cdn/LLM.md` para el CDN) |
 | [`src/js/LLM.md`](src/js/LLM.md) | Vas a tocar dominio, parsers, URL o auth |
 | [`src/js/components/LLM.md`](src/js/components/LLM.md) | Vas a tocar pintado, CSS o repintado |
 | [`src/js/components/docs/LLM.md`](src/js/components/docs/LLM.md) | Necesitas props/eventos de un `docs-*` |
@@ -547,6 +547,8 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `iss-docs-md.test.ts` | JSON → markdown / HTML de `GET /LLM.md` |
 | `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-piezas.ts`, convertidor `.min.js` |
 | `pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
+| `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `demo/` en la raíz con su catálogo |
+| `visor-embebido.test.ts` | El visor embebido en un host real (Stagehand; corre aparte: `deno task test:e2e`) |
 | `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `invariantes.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
@@ -561,12 +563,12 @@ desincronizarse aquí sin que nada se rompa?*
 
 `agents/tests/` no está ignorado por `.gitignore`: solo `agents/tests/*.tmp`,
 `tests/coverage/` y `tests/.cache/`. El fixture real del ISS
-(`agents/tests/fixtures/insoft-config.sample.json`, 76 KB) vive dentro del repo
+(`agents/tests/insoft-config.sample.json`, 76 KB) vive dentro del repo
 deliberadamente — `insoft-config.test.ts` lo usa para cazar regresiones sin
 necesidad de red.
 
 Si en algún momento se mete el repo a git y el fixture resulta pesado, mover
-solo el fixture a `.gitignore` con `!agents/tests/fixtures/insoft-config.sample.json`
+solo el fixture a `.gitignore` con `!agents/tests/insoft-config.sample.json`
 si se quiere commitear o `agents/tests/fixtures/*.sample.json` si se regenera en CI.
 No ignorar `agents/tests/*.test.ts`: son contrato ejecutable.
 

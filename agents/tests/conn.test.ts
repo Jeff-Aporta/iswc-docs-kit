@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { encodeConnParam } from '../../dist/cdn/js/core/conn.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const sample = JSON.parse(readFileSync(join(root, 'agents/tests/fixtures/insoft-config.sample.json'), 'utf8'));
+const sample = JSON.parse(readFileSync(join(root, 'agents/tests/insoft-config.sample.json'), 'utf8'));
 
 const buildUrl = (conn) => `http://localhost:4190/index.html?conn=${encodeConnParam(conn)}`;
 

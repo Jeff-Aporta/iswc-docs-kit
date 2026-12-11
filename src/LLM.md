@@ -22,7 +22,7 @@ No hay React, ni MUI, ni Babel, ni bundler. TypeScript → módulos ES planos.
 | `js/components/` | [components/LLM.md](js/components/LLM.md) | Pintado: traduce esos datos a `is-*`. El **cómo** se ve |
 | `js/components/docs/` | [components/docs/LLM.md](js/components/docs/LLM.md) | Catálogo de los tags `docs-*` |
 | `../docs/` | [../docs/LLM.md](../docs/LLM.md) | Sitio documental: prosa + una página por `docs-*` |
-| `cdn/` | [cdn/LLM.md](cdn/LLM.md) | Contrato **público** que el build copia a `dist/cdn/LLM.md` |
+| — | [../LLM-CDN.md](../LLM-CDN.md) | Contrato **público** que el build copia a `dist/cdn/LLM.md` |
 | `css/` | — | `app.css`: solo lo que vive en **light DOM** (el diálogo de confirmación) |
 | `types/` | — | `docs.d.ts`: tipos ambiente; el build los publica en `dist/cdn/types/` |
 

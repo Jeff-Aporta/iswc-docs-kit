@@ -19,7 +19,7 @@
     "useDefineForClassFields": true
   },
   "include": [
-    "src/types/**/*.d.ts",
+    "src/*.d.ts",
     "src/js/**/*.ts",
     "docs/**/*.ts"
   ]

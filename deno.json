@@ -32,11 +32,11 @@
     "build": "deno run -A agents/scripts/build.ts",
     "dev": "deno run -A agents/scripts/build.ts --watch",
     "serve": "deno run -A jsr:@std/http@1/file-server -p 4190 --host 127.0.0.1",
-    "check": "deno check agents/scripts/ agents/tests/e2e/ && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.json && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.tests.json",
-    "test": "deno task build && deno test -A --no-check --ignore=agents/tests/e2e agents/tests/",
+    "check": "deno check agents/scripts/ agents/tests/visor-embebido.test.ts && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.json && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.tests.json",
+    "test": "deno task build && deno test -A --no-check --ignore=agents/tests/visor-embebido.test.ts agents/tests/",
     "test:all": "deno test -A --no-check agents/tests/pines.test.ts && deno task test && deno task test:e2e",
     "pin": "deno run -A src/vendor/is-webcomponents/tools/pin-update.mjs --raices=index.html,src,docs,demo,view",
     "vendor:iswc": "deno run -A agents/scripts/vendor-iswc-tools.mjs",
-    "test:e2e": "deno test -A --no-check agents/tests/e2e/"
+    "test:e2e": "deno test -A --no-check agents/tests/visor-embebido.test.ts"
   }
 }

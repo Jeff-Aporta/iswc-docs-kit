@@ -6,11 +6,11 @@
     "allowImportingTsExtensions": true
   },
   "include": [
-    "src/types/**/*.d.ts",
+    "src/*.d.ts",
     "agents/tests/**/*.ts"
   ],
   "exclude": [
-    "agents/tests/e2e/**"
+    "agents/tests/visor-embebido.test.ts"
   ],
-  "//": "agents/tests/e2e corre bajo Deno (Deno.serve, Stagehand): lo revisa `deno check agents/tests/e2e/` en la task check."
+  "//": "agents/tests/visor-embebido.test.ts corre bajo Deno (Deno.serve, Stagehand): lo revisa `deno check agents/tests/` en la task check."
 }

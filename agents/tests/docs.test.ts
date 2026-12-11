@@ -13,7 +13,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { BASE_COMPONENTE, COMPONENTES, fuente } from './_lib/rutas.ts';
+import { BASE_COMPONENTE, COMPONENTES, fuente } from './rutas.ts';
 
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const SRC = join(ROOT, 'src');
@@ -32,7 +32,7 @@ const PAGINAS = [
   'src/js/LLM.md',
   'src/js/components/LLM.md',
   'src/js/components/docs/LLM.md',
-  'src/cdn/LLM.md',
+  'LLM-CDN.md',
   'docs/LLM.md',
 ];
 

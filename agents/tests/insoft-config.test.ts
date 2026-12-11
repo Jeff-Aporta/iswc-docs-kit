@@ -6,7 +6,7 @@
  * del visor lo consuma sin saber que el origen no era OpenAPI.
  *
  * El test principal carga el fixture real capturado del staging:
- *   `agents/tests/fixtures/insoft-config.sample.json`
+ *   `agents/tests/insoft-config.sample.json`
  * para no depender de la red en CI.
  */
 import test from 'node:test';
@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const SAMPLE = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'fixtures', 'insoft-config.sample.json'), 'utf8'));
+const SAMPLE = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'insoft-config.sample.json'), 'utf8'));
 
 const { parseInsoftConfig, isInsoftConfig } = await import('../../dist/cdn/js/dominio/insoft-config.js');
 
@@ -167,7 +167,7 @@ test('la spec sintetizada es válida para los módulos puros del visor', async (
 
 test('conn.spec InSoft del fixture termina con un spec listo (sin red a config.json)', async () => {
   const { readFileSync } = await import('node:fs');
-  const sample = JSON.parse(readFileSync(new URL('./fixtures/insoft-config.sample.json', import.meta.url), 'utf8'));
+  const sample = JSON.parse(readFileSync(new URL('./insoft-config.sample.json', import.meta.url), 'utf8'));
   const cfgMod = await import('../../dist/cdn/js/core/config.js');
 
   (globalThis as any).fetch = async () => {

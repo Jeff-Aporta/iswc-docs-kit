@@ -35,7 +35,7 @@ deno task serve     # http://localhost:4190
 `deno task dev` deja el build en watch. `deno task test` compila y corre `deno test`.
 
 CDN (cuando `dist/` está en GitHub): `https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/`.
-Agentes: [`dist/cdn/LLM.md`](src/cdn/LLM.md). Tests Deno de piezas JSON: `dist/cdn/js/iss-docs-piezas.ts`.
+Agentes: [`dist/cdn/LLM.md`](LLM-CDN.md). Tests Deno de piezas JSON: `dist/cdn/js/iss-docs-piezas.ts`.
 
 ## Cómo se le dice qué documentar
 
@@ -100,7 +100,7 @@ agents/tests/                        deno test contra dist/cdn
 En `view/` **no hay componentes**: cada carpeta es una vista y tiene su
 `index.html`. Los módulos viven en `src/js/components/docs/` y el build publica
 solo `dist/cdn/js/` (nada en `dist/cdn/view/`). El guardián de esta regla es
-`agents/tests/vistas/vistas-y-demo.test.ts` (W-VD-01..07).
+`agents/tests/vistas-y-demo.test.ts` (W-VD-01..07).
 
 La raíz del repo es la **portada** (hero + el visor) y `demo/` es el
 **playground**: conviven. Desde el hero se llega a la galería.
