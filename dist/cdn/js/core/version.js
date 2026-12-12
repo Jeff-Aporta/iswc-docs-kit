@@ -1,1 +1,1 @@
-const _="2026-12-11T06:38:41Z";export{_ as DOCS_VERSION};
+const _="2026-12-12T10:54:27Z";export{_ as DOCS_VERSION};

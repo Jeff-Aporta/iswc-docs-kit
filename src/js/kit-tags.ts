@@ -108,3 +108,27 @@ export function rutaComponente(tag: string): string | null {
 export function tagsPropios(): string[] {
   return [...DOCS_TAGS, ...Object.values(VIEW_TAGS).flat()];
 }
+
+/**
+ * Las VISTAS que publica el visor (el contrato `iswc-plugin/v1`): cada vista es una página del repo
+ * (`ruta`, relativa al repo) y el componente que la monta (`entrada`).
+ *
+ * Los tags de cada vista NO se escriben aquí: salen del cierre de imports del componente de entrada
+ * (el build los calcula), porque una lista escrita a mano se desincroniza en silencio.
+ */
+export const VISTAS = {
+  app: { titulo: 'Visor app', ruta: 'view/app/index.html', layout: 'app', entrada: 'docs-app' },
+  minidoc: { titulo: 'Visor minidoc', ruta: 'view/minidoc/index.html', layout: 'minidoc', entrada: 'docs-minidoc' },
+} as const satisfies Record<string, { titulo: string; ruta: string; layout: string; entrada: string }>;
+
+/** Los LAYOUTS (armazones) de cada driver: los tags con los que se monta la vista. */
+export const LAYOUTS = {
+  app: { titulo: 'Visor app', tags: ['docs-app', 'docs-nav'] },
+  minidoc: { titulo: 'Visor minidoc', tags: ['docs-minidoc', 'docs-minidoc-view', 'docs-layout'] },
+} as const satisfies Record<string, { titulo: string; tags: readonly string[] }>;
+
+/** Las RUTAS públicas que abre el visor (el gateway enruta por ruta): ruta → vista. */
+export const RUTAS_PUBLICAS = {
+  '/docs': 'app',
+  '/docs/minidoc': 'minidoc',
+} as const satisfies Record<string, string>;

@@ -59,6 +59,7 @@ Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 | Picker de adjuntos general, sin `accept=` | Filtrar MIME por endpoint o inventar un input nativo |
 | Host RAG = GitHub Pages; host ISS = jsDelivr `@sha40` | Asumir que un push actualiza los dos canales |
 | `dist/cdn/LLM.md` + `js/iss-docs-piezas.{js,d.ts,ts}` para agentes y tests Deno | Reescribir el shape de `docs__*.json` en cada host |
+| Publicar `dist/cdn/plugin.json` + `dist/cdn/docsLoader.min.mjs` en cada build (el visor es plugin) | Escribir la lista de tags a mano en el manifiesto (se desincroniza) |
 
 ## Dos drivers, un solo documento
 
@@ -262,6 +263,33 @@ El nombre del fichero va **sin** el prefijo `is-`: `iswc-copy-button` vive en
 Cargar por tag son ~215 KB de JS. Cargar las 6 categorías enteras traería componentes que el
 visor no monta (`is-data-grid`, `is-date-picker`, `is-rte`…), así que **no** se usa
 `L.load('forms')` aunque sea más corto de escribir.
+
+## El visor como plugin del ecosistema
+
+El visor no es solo una página: es un **plugin** del ecosistema (`iswc-docs-kit`, prefijo `docs-`).
+El kit (`iswc-base`) lo enruta desde el catálogo aglomerado (`dist/cdn/catalogo.json` del kit), así
+que el manifiesto es parte del contrato público:
+
+| Pieza | Qué es |
+|---|---|
+| `dist/cdn/plugin.json` | Contrato `iswc-plugin/v1`: app, repo, prefijo, loader, pin del kit, los 25 tags, `deps`, `hashes`, vistas, layouts y rutas. |
+| `dist/cdn/docsLoader.min.mjs` | El registrador: lo importa `iswcLoader.loadPlugin` y registra los 25 tags como módulos. |
+
+Los escribe `agents/scripts/plugin.ts` (llamado al final del build) y los vigila
+`agents/tests/plugin.test.ts`.
+
+Tres reglas que no se rompen:
+
+1. **Una sola fuente de los tags**: `src/js/kit-tags.ts` (`DOCS_TAGS`, `VIEW_TAGS`, `RUTAS`). El
+   manifiesto los toma de ahí; una lista escrita a mano en el manifiesto se desincroniza en silencio.
+2. **Los tags de una vista salen del cierre de imports** de su componente de entrada: si un driver
+   importa un `docs-*` nuevo, la vista lo declara sola.
+3. **El pin del kit se lee del repo**, no se escribe: lo mantienen los ficheros que lo cargan
+   (`deno task pin`). El manifiesto dice el mismo SHA que usan las páginas.
+
+Las vistas son las dos páginas del repo (`view/app/index.html` y `view/minidoc/index.html`); las
+rutas públicas son `/docs` y `/docs/minidoc`. Un host que quiera el visor por el gateway pide la
+ruta; el resto sigue usando `all.min.js` (el bundle de compatibilidad no se toca).
 
 ## Catálogo `is-*` (qué usar en cada sitio)
 

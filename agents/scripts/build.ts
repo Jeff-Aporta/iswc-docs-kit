@@ -20,12 +20,16 @@
  *   - `js/components/docs/all.ts`: barril → `dist/cdn/all.min.js` (bundle de compatibilidad).
  *   - `js/dominio/iss-docs-md.ts`: además, `iss-docs-md.min.js` en un solo ESM para hosts Deno/Workers.
  *
+ * El plugin del ecosistema: `dist/cdn/plugin.json` (contrato `iswc-plugin/v1`) y `dist/cdn/docsLoader.min.mjs`
+ * (el registrador que importa el enrutador del kit). Los escribe `agents/scripts/plugin.ts`.
+ *
  * `.d.ts` de todo lo publicado (tsc a `.tmp-dts/` y se espeja igual que los `.js`).
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import esbuild from 'esbuild';
 import * as sass from 'sass';
+import { publicarPlugin } from './plugin.ts';
 
 const ROOT = join(import.meta.dirname!, '../..');
 const SRC = join(ROOT, 'src');
@@ -132,7 +136,8 @@ async function compilar() {
 
   await declaraciones();
   const docs = await compilarDocs();
-  return { modulos: modulos.length, planos: planos.length, hojas: scss.length + cssSueltos.length, docs };
+  const plugin = publicarPlugin();
+  return { modulos: modulos.length, planos: planos.length, hojas: scss.length + cssSueltos.length, docs, plugin };
 }
 
 /** `.d.ts` de todo lo publicado: tsc a `.tmp-dts/` y se espeja como los `.js`. */
@@ -176,7 +181,7 @@ async function compilarDocs() {
 }
 
 const r = await compilar();
-console.log(`dist/cdn: ${r.modulos} módulos + ${r.hojas} hojas + ${r.planos} scripts planos + all.min.js · docs: ${r.docs} scripts · build ${SELLO}`);
+console.log(`dist/cdn: ${r.modulos} módulos + ${r.hojas} hojas + ${r.planos} scripts planos + all.min.js · docs: ${r.docs} scripts · plugin: ${r.plugin.tags} tags, ${r.plugin.vistas} vistas, ${r.plugin.rutas} rutas · build ${SELLO}`);
 
 if (!Deno.args.includes('--watch')) await esbuild.stop();
 else {

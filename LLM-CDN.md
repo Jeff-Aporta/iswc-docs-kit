@@ -15,6 +15,8 @@ https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/
 | Este markdown | `LLM.md` |
 | Visor (bundle) | `all.min.js` |
 | Tags `is-*` que carga el visor | `js/kit-tags.js` |
+| Manifiesto de plugin | `plugin.json` |
+| Registrador de plugin | `docsLoader.min.mjs` |
 | Tipos + asserts de piezas JSON | `js/iss-docs-piezas.js` · `.d.ts` · `.ts` |
 | JSON → markdown de una API | `js/iss-docs-md.js` (módulos hermanos) o `js/iss-docs-md.min.js` (un solo ESM) |
 | Tipos ambiente del visor | `types/docs.d.ts` |
@@ -89,7 +91,40 @@ Lista de tags: solo `js/kit-tags.js`. No duplicarla en el host (sin el tag, el c
 
 `conn.spec` (JSON quemado) gana sobre cualquier fetch. Sin `spec`, el visor pide `paths.docs` (default `/docs?v=json`). Documento InSoft (`kind:"config"`) pasa por `parseInsoftConfig`; no asumas OpenAPI en la UI.
 
-## 5. Leyes cortas
+## 5. El visor como plugin del ecosistema
+
+El visor es un plugin (`iswc-docs-kit`, prefijo `docs-`): el kit (`iswc-base`) lo enruta desde el
+catálogo aglomerado (`dist/cdn/catalogo.json` del kit). Para eso publica el contrato `iswc-plugin/v1`:
+
+| Campo | Qué |
+|---|---|
+| `schema` | `iswc-plugin/v1` |
+| `app` / `repo` | `iswc-docs-kit` / `Jeff-Aporta/iswc-docs-kit` |
+| `prefijo` | `docs-` |
+| `loader` | `docsLoader.min.mjs` (el registrador que importa el enrutador del kit) |
+| `kit` | Repo y SHA de 40 hex del kit con el que se construyó |
+| `tags` | Los 25 tags `docs-*` → su módulo publicado (con el sello `?v=`) |
+| `deps` / `hashes` | El cierre de cada tag y el hash de cada ruta publicada |
+| `vistas` / `layouts` | Las dos vistas (`app`, `minidoc`) con su ruta y sus tags, y su armazón |
+| `rutas` | Las rutas públicas: `/docs` y `/docs/minidoc` |
+
+Cargar el plugin desde una página:
+
+```ts
+const { ISWebComponentsLoader: L } = await import(
+  "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/core/loader.min.js"
+);
+await L.loadPlugin({
+  app: "iswc-docs-kit",
+  repo: "Jeff-Aporta/iswc-docs-kit",
+  sha: "<sha40>",
+  prefijo: "docs-",
+});
+```
+
+El `sha` es el commit que publica `plugin.json` (nunca `@main`, nunca un SHA corto).
+
+## 6. Leyes cortas
 
 - CSS del visor: hoja **hermana** del componente, no constantes en el `.ts`.
 - Reusar `is-*` del kit. Los `docs-*` solo traducen datos del documento al kit.

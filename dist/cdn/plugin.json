@@ -1,0 +1,165 @@
+{
+  "schema": "iswc-plugin/v1",
+  "app": "iswc-docs-kit",
+  "repo": "Jeff-Aporta/iswc-docs-kit",
+  "prefijo": "docs-",
+  "titulo": "Visor de APIs ISWC",
+  "version": "0.1.0",
+  "loader": "docsLoader.min.mjs",
+  "kit": {
+    "repo": "Jeff-Aporta/is-webcomponents",
+    "sha": "eab3227d6a0666bcb2c1f053901c14effb02ca13"
+  },
+  "tags": {
+    "docs-method": "js/components/docs/docs-method.js?v=cfe1ac",
+    "docs-path": "js/components/docs/docs-path.js?v=073a34",
+    "docs-json": "js/components/docs/docs-json.js?v=e24e8a",
+    "docs-doc": "js/components/docs/docs-doc.js?v=bc24a0",
+    "docs-home": "js/components/docs/docs-home.js?v=4efd4b",
+    "docs-params": "js/components/docs/docs-params.js?v=8b6226",
+    "docs-body": "js/components/docs/docs-body.js?v=963583",
+    "docs-try": "js/components/docs/docs-try.js?v=86d72d",
+    "docs-auth": "js/components/docs/docs-auth.js?v=5b129e",
+    "docs-export": "js/components/docs/docs-export.js?v=b8e1a6",
+    "docs-doc-reload": "js/components/docs/docs-doc-reload.js?v=b82420",
+    "docs-doc-actions": "js/components/docs/docs-doc-actions.js?v=f98481",
+    "docs-layout": "js/components/docs/docs-layout.js?v=0f3484",
+    "docs-driver-switch": "js/components/docs/docs-driver-switch.js?v=50c072",
+    "docs-viewer": "js/components/docs/docs-viewer.js?v=91a69b",
+    "docs-responses": "js/components/docs/docs-responses.js?v=5b268b",
+    "docs-operation": "js/components/docs/docs-operation.js?v=9b7a44",
+    "docs-tag-group": "js/components/docs/docs-tag-group.js?v=b661fc",
+    "docs-info": "js/components/docs/docs-info.js?v=0cd43e",
+    "docs-server": "js/components/docs/docs-server.js?v=1b03ea",
+    "docs-nav": "js/components/docs/docs-nav.js?v=718b51",
+    "docs-app": "js/components/docs/docs-app.js?v=58511c",
+    "docs-minidoc-code": "js/components/docs/docs-minidoc-code.js?v=baf108",
+    "docs-minidoc-view": "js/components/docs/docs-minidoc-view.js?v=a8b8c0",
+    "docs-minidoc": "js/components/docs/docs-minidoc.js?v=6d6d80"
+  },
+  "deps": {
+    "docs-method": [],
+    "docs-path": [],
+    "docs-json": [],
+    "docs-doc": [],
+    "docs-home": [],
+    "docs-params": [],
+    "docs-body": [],
+    "docs-try": [],
+    "docs-auth": [],
+    "docs-export": [],
+    "docs-doc-reload": [],
+    "docs-doc-actions": [],
+    "docs-layout": [],
+    "docs-driver-switch": [],
+    "docs-viewer": [],
+    "docs-responses": [],
+    "docs-operation": [],
+    "docs-tag-group": [],
+    "docs-info": [],
+    "docs-server": [],
+    "docs-nav": [],
+    "docs-app": [],
+    "docs-minidoc-code": [],
+    "docs-minidoc-view": [],
+    "docs-minidoc": []
+  },
+  "hashes": {
+    "js/components/docs/docs-method.js": "cfe1ac",
+    "js/components/docs/docs-path.js": "073a34",
+    "js/components/docs/docs-json.js": "e24e8a",
+    "js/components/docs/docs-doc.js": "bc24a0",
+    "js/components/docs/docs-home.js": "4efd4b",
+    "js/components/docs/docs-params.js": "8b6226",
+    "js/components/docs/docs-body.js": "963583",
+    "js/components/docs/docs-try.js": "86d72d",
+    "js/components/docs/docs-auth.js": "5b129e",
+    "js/components/docs/docs-export.js": "b8e1a6",
+    "js/components/docs/docs-doc-reload.js": "b82420",
+    "js/components/docs/docs-doc-actions.js": "f98481",
+    "js/components/docs/docs-layout.js": "0f3484",
+    "js/components/docs/docs-driver-switch.js": "50c072",
+    "js/components/docs/docs-viewer.js": "91a69b",
+    "js/components/docs/docs-responses.js": "5b268b",
+    "js/components/docs/docs-operation.js": "9b7a44",
+    "js/components/docs/docs-tag-group.js": "b661fc",
+    "js/components/docs/docs-info.js": "0cd43e",
+    "js/components/docs/docs-server.js": "1b03ea",
+    "js/components/docs/docs-nav.js": "718b51",
+    "js/components/docs/docs-app.js": "58511c",
+    "js/components/docs/docs-minidoc-code.js": "baf108",
+    "js/components/docs/docs-minidoc-view.js": "a8b8c0",
+    "js/components/docs/docs-minidoc.js": "6d6d80",
+    "docsLoader.min.mjs": "8693bd"
+  },
+  "vistas": {
+    "app": {
+      "titulo": "Visor app",
+      "ruta": "view/app/index.html",
+      "tags": [
+        "docs-app",
+        "docs-auth",
+        "docs-body",
+        "docs-doc",
+        "docs-doc-actions",
+        "docs-driver-switch",
+        "docs-info",
+        "docs-json",
+        "docs-method",
+        "docs-nav",
+        "docs-operation",
+        "docs-params",
+        "docs-path",
+        "docs-responses",
+        "docs-server",
+        "docs-tag-group",
+        "docs-try"
+      ],
+      "layout": "app"
+    },
+    "minidoc": {
+      "titulo": "Visor minidoc",
+      "ruta": "view/minidoc/index.html",
+      "tags": [
+        "docs-auth",
+        "docs-body",
+        "docs-doc",
+        "docs-doc-actions",
+        "docs-driver-switch",
+        "docs-home",
+        "docs-json",
+        "docs-layout",
+        "docs-method",
+        "docs-minidoc",
+        "docs-minidoc-code",
+        "docs-minidoc-view",
+        "docs-params",
+        "docs-path",
+        "docs-try"
+      ],
+      "layout": "minidoc"
+    }
+  },
+  "layouts": {
+    "app": {
+      "titulo": "Visor app",
+      "tags": [
+        "docs-app",
+        "docs-nav"
+      ]
+    },
+    "minidoc": {
+      "titulo": "Visor minidoc",
+      "tags": [
+        "docs-minidoc",
+        "docs-minidoc-view",
+        "docs-layout"
+      ]
+    }
+  },
+  "rutas": {
+    "/docs": "app",
+    "/docs/minidoc": "minidoc"
+  },
+  "build": "2026-12-12T10:54:31Z"
+}
