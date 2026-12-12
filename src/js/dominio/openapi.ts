@@ -10,6 +10,8 @@
  *   x-isa-subgroups   en el tag       → definición y orden de esos subgrupos
  *   x-iss-doc-md      en la operación → markdown de la pestaña «Doc»
  *   x-iss-lookup      en el parámetro → autocompletado remoto
+ *   x-iss-permission  en la operación → permiso SEG que exige el endpoint
+ *   x-iss-controller  en la operación → controller y método que lo atienden
  */
 
 /* `query` va en la lista o las operaciones que lo usan no existen para el visor: `listOperations`
@@ -22,6 +24,8 @@ const EXT_SUBGROUP = 'x-isa-subgroup';
 const EXT_SUBGROUPS = 'x-isa-subgroups';
 const EXT_DOC_MD = 'x-iss-doc-md';
 const EXT_LOOKUP = 'x-iss-lookup';
+const EXT_PERMISSION = 'x-iss-permission';
+const EXT_CONTROLLER = 'x-iss-controller';
 
 const subgroupDefs = (tagMeta: DocsTag | Record<string, unknown> | undefined): DocsSubgrupoDef[] => {
   const raw = (tagMeta as Record<string, unknown> | undefined)?.[EXT_SUBGROUPS];
@@ -236,6 +240,18 @@ export function operationRequiresBearer(op: DocsOperation | undefined, spec: Doc
     }
   }
   return false;
+}
+
+/** Permiso SEG que exige el endpoint (`GET:/x`), si el documento lo declara. */
+export function operationPermission(op: DocsOperation | undefined): string {
+  const raw = (op as Record<string, unknown> | undefined)?.[EXT_PERMISSION];
+  return typeof raw === 'string' ? raw : '';
+}
+
+/** Controller y método que atienden el endpoint (`TClaseController.metodo`), si el documento lo declara. */
+export function operationController(op: DocsOperation | undefined): string {
+  const raw = (op as Record<string, unknown> | undefined)?.[EXT_CONTROLLER];
+  return typeof raw === 'string' ? raw : '';
 }
 
 /** URL del servidor con las variables sustituidas por su `default`. */

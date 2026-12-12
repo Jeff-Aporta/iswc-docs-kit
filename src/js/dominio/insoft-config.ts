@@ -27,6 +27,8 @@ const ISS_DOC_MD = 'x-iss-doc-md';
 const ISS_SUBGROUP = 'x-isa-subgroup';
 const ISS_SUBGROUPS = 'x-isa-subgroups';
 const ISS_TRYIT_ATTACHMENTS = 'x-iss-tryit-attachments';
+const ISS_PERMISSION = 'x-iss-permission';
+const ISS_CONTROLLER = 'x-iss-controller';
 
 function inlineCatalogSchema(catalog: InsoftCatalog, schema: unknown): unknown {
   if (!schema || typeof schema !== 'object') return schema;
@@ -189,6 +191,8 @@ function buildOperation(catalog: InsoftCatalog, method: string, def: Record<stri
   if (typeof def.operationId === 'string') op.operationId = def.operationId;
   if (typeof def.subgroup === 'string') op[ISS_SUBGROUP] = def.subgroup;
   if (def.security === 'bearer' || def.security === 'Bearer') op.security = [{ Bearer: [] }];
+  if (typeof def.permission === 'string') op[ISS_PERMISSION] = def.permission;
+  if (typeof def.controller === 'string') op[ISS_CONTROLLER] = def.controller;
 
   if (typeof def.doc === 'string') {
     const md = catalog.docs?.[def.doc];

@@ -10,7 +10,8 @@
  */
 
 import { adoptCss, precargarCss, define, html, emitir } from '../../base/componente.js';
-import { operationRequiresBearer, jsonPretty } from '../../dominio/openapi.js';
+import { operationRequiresBearer, operationPermission, operationController, jsonPretty } from '../../dominio/openapi.js';
+import { buildOperationSequence } from '../../dominio/operacion-secuencia.js';
 import { OP_TAB_DEFAULT, type DocsOpTab } from '../../core/url-state.js';
 import './docs-method.js';
 import './docs-path.js';
@@ -136,6 +137,38 @@ class DocsOperation extends HTMLElement {
     this.#montado = true;
   }
 
+  /**
+   * El flujo de la operación, si el motor de diagramas está en la página.
+   * El diagrama es de otro plugin (`iswd-sequence-diagram`): si no está, la ficha sigue valiendo.
+   */
+  #nodoFlujo(op: DocsOp): HTMLElement | null {
+    if (typeof customElements === 'undefined') return null;
+    const tag = customElements.get('iswd-sequence-diagram')
+      ? 'iswd-sequence-diagram'
+      : customElements.get('iswc-sequence-diagram')
+        ? 'iswc-sequence-diagram'
+        : '';
+    if (!tag) return null;
+    const { spec } = this.#props;
+    const diagrama = buildOperationSequence({
+      method: op.method,
+      path: op.path,
+      summary: op.summary ?? '',
+      controller: operationController(op),
+      session: operationRequiresBearer(op, spec),
+      permission: operationPermission(op),
+      responses: op.responses ?? {},
+    });
+    const nodo = document.createElement(tag);
+    nodo.setAttribute('diagram-style', 'paradigm');
+    nodo.setAttribute('open-on-click', '');
+    const datos = document.createElement('script');
+    datos.type = 'application/json';
+    datos.textContent = JSON.stringify(diagrama).replace(/</g, '\\u003c');
+    nodo.append(datos);
+    return nodo;
+  }
+
   #render(): void {
     const { op, spec, abierto, authEnabled, tab } = this.#props;
     this.#root.replaceChildren();
@@ -147,6 +180,9 @@ class DocsOperation extends HTMLElement {
     }
 
     const requiereJwt = authEnabled && operationRequiresBearer(op, spec);
+    const permiso = operationPermission(op);
+    const controller = operationController(op);
+    const flujo = this.#nodoFlujo(op);
 
     const metodo = document.createElement('docs-method');
     (metodo as HTMLElement & { props: unknown }).props = { method: op.method };
@@ -181,6 +217,28 @@ class DocsOperation extends HTMLElement {
               <div class="cuerpo">
                 ${op.description && op.summary && op.description !== op.summary
                   ? html`<p class="descripcion">${op.description}</p>`
+                  : null}
+
+                <div class="acceso">
+                  <span class="dato">
+                    <span class="etiqueta">Sesión</span>
+                    ${requiereJwt ? 'Bearer JWT' : 'pública'}
+                  </span>
+                  ${permiso
+                    ? html`<span class="dato"><span class="etiqueta">Permiso</span>${permiso}</span>`
+                    : null}
+                  ${controller
+                    ? html`<span class="dato"><span class="etiqueta">Controller</span>${controller}</span>`
+                    : null}
+                </div>
+
+                ${flujo
+                  ? html`
+                      <section class="flujo">
+                        <h4 class="subtitulo">Flujo</h4>
+                        ${flujo}
+                      </section>
+                    `
                   : null}
 
                 <nav class="pestanas" role="tablist">

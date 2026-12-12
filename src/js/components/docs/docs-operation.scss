@@ -84,6 +84,33 @@
   opacity: 0.7;
 }
 
+/* ── Ficha de acceso y flujo ───────────────────────────────── */
+.acceso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  font-family: var(--iswc-font-sans);
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.dato {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.etiqueta {
+  color: var(--iswc-text);
+  opacity: 0.55;
+  @include m.rotulo;
+}
+
+.flujo {
+  min-width: 0;
+}
+
 /* ── Pestañas ───────────────────────────────────────────────── */
 .pestanas {
   display: flex;

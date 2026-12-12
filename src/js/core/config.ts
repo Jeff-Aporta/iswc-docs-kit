@@ -16,6 +16,7 @@ import type { DocsConn } from './conn.js';
 import { isInsoftConfig, parseInsoftConfig } from '../dominio/insoft-config.js';
 import { clearJsonCache, fetchJsonCached } from './json-cache.js';
 import { avisarLegado, GLOBAL_CONFIG_LEGADO, ID_CONFIG_LEGADO } from './legado.js';
+import { normalizeServerBase } from './server-base.js';
 
 export const DEFAULT_NS = 'ISA';
 
@@ -98,6 +99,27 @@ export function materializeEmbeddedSpec(config: DocsConfig, raw: unknown): { con
     return { config: viewer, spec: d };
   }
   return null;
+}
+
+/**
+ * Atributos heredados del visor de API que vivía en el plugin de interfaz (`iswc-server-api-docs`).
+ * Se aceptan como puente con fecha (se retiran el 11-ene-2027): `src` es la URL del documento y
+ * `api-base` la base contra la que «Probar» sale.
+ */
+export type DocsAtributosHeredados = { src?: string; apiBase?: string };
+
+/**
+ * Aplica los atributos heredados a la configuración de arranque.
+ * `src` no pisa un documento embebido (`spec`) ni una conexión (`conn`): solo el `specUrl` del host.
+ * `api-base` es la base tal cual la da el host (no se le añade `/api`).
+ */
+export function applyLegacyAttributes(config: DocsConfig, attrs: DocsAtributosHeredados): DocsConfig {
+  const out: DocsConfig = { ...config };
+  const src = String(attrs.src ?? '').trim();
+  if (src && !out.spec) out.specUrl = src;
+  const apiBase = String(attrs.apiBase ?? '').trim();
+  if (apiBase) out.apiBase = normalizeServerBase(apiBase);
+  return out;
 }
 
 /**

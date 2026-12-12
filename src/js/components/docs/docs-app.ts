@@ -11,7 +11,7 @@
  */
 
 import { adoptCss, precargarCss, define, html, avisar } from '../../base/componente.js';
-import { loadViewerDocument, resolveBootConfig } from '../../core/config.js';
+import { loadViewerDocument, resolveBootConfig, applyLegacyAttributes } from '../../core/config.js';
 import type { DocsConn } from '../../core/conn.js';
 import { buildDocIndex, groupOperationsByTag, sortGroupsBySpecOrder } from '../../dominio/openapi.js';
 import { contarOperaciones, filterGroupsByNavTab, filterGroupsByQuery, resolveActiveNavTab, resolveVisibleNavTabs } from '../../dominio/nav.js';
@@ -121,6 +121,17 @@ class DocsApp extends HTMLElement {
   }
 
   /**
+   * Atributos heredados del visor de API del plugin de interfaz (puente con fecha: 11-ene-2027).
+   * `src` es la URL del documento; `api-base`, la base contra la que «Probar» sale.
+   */
+  #atributosHeredados(): { src: string; apiBase: string } {
+    return {
+      src: (this.getAttribute('src') ?? '').trim(),
+      apiBase: (this.getAttribute('api-base') ?? '').trim(),
+    };
+  }
+
+  /**
    * Conn que le pasa el anfitrión, como objeto o como JSON en el atributo `conn`.
    * En ISS/PatyIA se prefiere `doc=`; `conn` queda para demos y `?conn=`.
    */
@@ -154,11 +165,11 @@ class DocsApp extends HTMLElement {
     try {
       const doc = this.#doc ?? this.#docDesdeAtributo();
       // Si hay `doc`, `conn` se ignora por completo.
-      const boot = resolveBootConfig(
-        doc != null ? null : (this.#conn ?? this.#connDesdeAtributo()),
-        doc,
-      );
-      const { config, spec } = await loadViewerDocument(boot, { force: opts.force });
+      const conn = doc != null ? null : (this.#conn ?? this.#connDesdeAtributo());
+      const boot = resolveBootConfig(conn, doc);
+      // Los atributos heredados no pisan ni el documento embebido ni la conexión.
+      const inicial = conn ? boot : applyLegacyAttributes(boot, this.#atributosHeredados());
+      const { config, spec } = await loadViewerDocument(inicial, { force: opts.force });
 
       this.#config = config;
       this.#auth = resolveAuthConfig(config);

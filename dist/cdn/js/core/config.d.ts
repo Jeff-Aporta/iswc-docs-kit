@@ -21,6 +21,21 @@ export declare function materializeEmbeddedSpec(config: DocsConfig, raw: unknown
     spec: DocsSpec;
 } | null;
 /**
+ * Atributos heredados del visor de API que vivía en el plugin de interfaz (`iswc-server-api-docs`).
+ * Se aceptan como puente con fecha (se retiran el 11-ene-2027): `src` es la URL del documento y
+ * `api-base` la base contra la que «Probar» sale.
+ */
+export type DocsAtributosHeredados = {
+    src?: string;
+    apiBase?: string;
+};
+/**
+ * Aplica los atributos heredados a la configuración de arranque.
+ * `src` no pisa un documento embebido (`spec`) ni una conexión (`conn`): solo el `specUrl` del host.
+ * `api-base` es la base tal cual la da el host (no se le añade `/api`).
+ */
+export declare function applyLegacyAttributes(config: DocsConfig, attrs: DocsAtributosHeredados): DocsConfig;
+/**
  * Config base, antes de consultar la red.
  *
  * @param connDirecto  Conn del anfitrión (`conn=` / propiedad). Opcional.

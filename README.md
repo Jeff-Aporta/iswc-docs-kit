@@ -74,6 +74,20 @@ expone (`/system/swagger/config.json`). Se acepta el **documento InSoft**
 OpenAPI 3 suelto — pero OpenAPI es un formato que el visor *acepta*, no lo que el
 visor *es*: la palabra no sale a la interfaz.
 
+## El visor de API tiene un dueño
+
+Este repo es **el único** visor de API del ecosistema (decisión del autor, 12-dic-2026):
+el que pinta los endpoints de un server, los valida con Zod y deja probarlos contra el server real.
+
+- El visor es `<docs-app>` (y su driver `<docs-minidoc>`), publicado como plugin (`docs-`).
+- El visor paralelo que vivía en el plugin de interfaz (`iswc-server-api-docs`) se eliminó:
+  lo que era único suyo (el contrato estricto del documento, el flujo por endpoint) vive aquí.
+- Un server monta el visor con el plugin `iswc-docs-kit` por CDN con pin SHA de 40 hex.
+
+Dos atributos son **puente con fecha** (se retiran el 11-ene-2027): `src` (URL del documento) y
+`api-base` (base de «Probar»). Son los del visor anterior, para que una página de server migre
+cambiando solo el nombre del tag.
+
 ## Estructura
 
 ```
@@ -168,6 +182,8 @@ segunda familia que vivía en el plugin de interfaz (`iswc-doc-layout`, `iswc-do
 | `x-iss-doc-md` | operación | Markdown de la pestaña «Doc» |
 | `x-iss-request-body` | operación | Ejemplo del cuerpo |
 | `x-iss-request-body-examples` | operación | Varios ejemplos con nombre |
+| `x-iss-permission` | operación | Permiso SEG que exige el endpoint |
+| `x-iss-controller` | operación | Controller y método que lo atienden |
 
 ## Estado en la URL
 

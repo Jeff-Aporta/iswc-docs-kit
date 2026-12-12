@@ -10,6 +10,8 @@
  *   x-isa-subgroups   en el tag       → definición y orden de esos subgrupos
  *   x-iss-doc-md      en la operación → markdown de la pestaña «Doc»
  *   x-iss-lookup      en el parámetro → autocompletado remoto
+ *   x-iss-permission  en la operación → permiso SEG que exige el endpoint
+ *   x-iss-controller  en la operación → controller y método que lo atienden
  */
 /** Id estable de la operación. Sin `operationId`, se deriva de método + ruta. */
 export declare function opIdFromOperation(op: DocsOperation | undefined, method: string, path: string): string;
@@ -36,6 +38,10 @@ export declare function resolveParams(op: DocsOp, spec: DocsSpec | null | undefi
  * además del array estándar de OpenAPI.
  */
 export declare function operationRequiresBearer(op: DocsOperation | undefined, spec: DocsSpec | null | undefined): boolean;
+/** Permiso SEG que exige el endpoint (`GET:/x`), si el documento lo declara. */
+export declare function operationPermission(op: DocsOperation | undefined): string;
+/** Controller y método que atienden el endpoint (`TClaseController.metodo`), si el documento lo declara. */
+export declare function operationController(op: DocsOperation | undefined): string;
 /** URL del servidor con las variables sustituidas por su `default`. */
 export declare function resolveServerUrl(spec: DocsSpec | null | undefined, serverIndex?: number): string;
 export declare function jsonPretty(v: unknown): string;

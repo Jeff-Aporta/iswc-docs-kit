@@ -22,6 +22,8 @@ módulo. Están al final de esta página.
 | `conn.ts` | `?conn=<base64url>` — autoconexión ISS |
 | `insoft-config.ts` | Traduce el formato InSoft (`kind:"config"`) a lo que el visor lee |
 | `openapi.ts` | Agrupa por tag, ordena, resuelve `$ref`, deduce seguridad. `METHOD_COLOR` |
+| `documento-estricto.schemas.ts` | Contrato ESTRICTO del documento InSoft v2 (`validateStrictDocument`) |
+| `operacion-secuencia.ts` | Flujo de cada endpoint como diagrama de secuencia |
 | `is-document.ts` | Forma normalizada del documento |
 | `nav.ts` | Pestañas visibles, filtro por tab y por query, conteo |
 | `url-state.ts` | Navegación `op`/`tab`/`opt` dentro de `?s=`. Suscripción al «atrás» |

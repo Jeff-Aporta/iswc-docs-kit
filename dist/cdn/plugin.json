@@ -27,12 +27,12 @@
     "docs-driver-switch": "js/components/docs/docs-driver-switch.js?v=50c072",
     "docs-viewer": "js/components/docs/docs-viewer.js?v=91a69b",
     "docs-responses": "js/components/docs/docs-responses.js?v=5b268b",
-    "docs-operation": "js/components/docs/docs-operation.js?v=9b7a44",
+    "docs-operation": "js/components/docs/docs-operation.js?v=db83b5",
     "docs-tag-group": "js/components/docs/docs-tag-group.js?v=b661fc",
     "docs-info": "js/components/docs/docs-info.js?v=0cd43e",
     "docs-server": "js/components/docs/docs-server.js?v=1b03ea",
     "docs-nav": "js/components/docs/docs-nav.js?v=718b51",
-    "docs-app": "js/components/docs/docs-app.js?v=58511c",
+    "docs-app": "js/components/docs/docs-app.js?v=fdda86",
     "docs-minidoc-code": "js/components/docs/docs-minidoc-code.js?v=baf108",
     "docs-minidoc-view": "js/components/docs/docs-minidoc-view.js?v=a8b8c0",
     "docs-minidoc": "js/components/docs/docs-minidoc.js?v=6d6d80"
@@ -81,16 +81,16 @@
     "js/components/docs/docs-driver-switch.js": "50c072",
     "js/components/docs/docs-viewer.js": "91a69b",
     "js/components/docs/docs-responses.js": "5b268b",
-    "js/components/docs/docs-operation.js": "9b7a44",
+    "js/components/docs/docs-operation.js": "db83b5",
     "js/components/docs/docs-tag-group.js": "b661fc",
     "js/components/docs/docs-info.js": "0cd43e",
     "js/components/docs/docs-server.js": "1b03ea",
     "js/components/docs/docs-nav.js": "718b51",
-    "js/components/docs/docs-app.js": "58511c",
+    "js/components/docs/docs-app.js": "fdda86",
     "js/components/docs/docs-minidoc-code.js": "baf108",
     "js/components/docs/docs-minidoc-view.js": "a8b8c0",
     "js/components/docs/docs-minidoc.js": "6d6d80",
-    "docsLoader.min.mjs": "8693bd"
+    "docsLoader.min.mjs": "73418f"
   },
   "vistas": {
     "app": {
@@ -161,5 +161,5 @@
     "/docs": "app",
     "/docs/minidoc": "minidoc"
   },
-  "build": "2026-12-12T13:47:15Z"
+  "build": "2026-12-12T14:55:44Z"
 }

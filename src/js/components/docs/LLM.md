@@ -24,13 +24,13 @@ Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
 
 | Tag | Props | Emite | Qué traduce |
 | --- | --- | --- | --- |
-| `<docs-app>` | — (lee config y URL) | — | Shell. Único dueño del estado |
+| `<docs-app>` | — (lee config y URL) | — | Shell. Único dueño del estado. Atributos heredados (puente con fecha, 11-ene-2027): `src` (URL del documento) y `api-base` (base de «Probar») |
 | `<docs-nav>` | `brand`, `tabs`, `activeTab`, `query`, `spec`, `config`, `authEnabled`, `auth`, `session` | `docs-nav-tab`, `docs-search`, `docs-reset`, `docs-session-change` | Barra superior: marca, secciones, búsqueda, acciones |
 | `<docs-info>` | `spec` | — | Cabecera del documento en `docs-app`: título, versión y `info.description` |
 | `<docs-home>` | `spec` | — | Portada del visor: `info.description` completa vía `docs-doc` (clic en logo en minidoc) |
 | `<docs-server>` | `value`, `options` | `docs-server-change` | Selector del host contra el que se prueba |
 | `<docs-tag-group>` | `group`, `spec`, `serverBase`, `authEnabled`, `docIndex`, `opAbierta`, `opTab` | reemite los de `docs-operation` | Un tag con sus operaciones (y subgrupos) |
-| `<docs-operation>` | `op`, `spec`, `serverBase`, `authEnabled`, `docMd`, `abierto`, `tab` | `docs-op-toggle`, `docs-op-tab`, `docs-need-login` | Tarjeta desplegable de una operación |
+| `<docs-operation>` | `op`, `spec`, `serverBase`, `authEnabled`, `docMd`, `abierto`, `tab` | `docs-op-toggle`, `docs-op-tab`, `docs-need-login` | Tarjeta desplegable de una operación: ficha de acceso (sesión, permiso, controller) y flujo (diagrama de secuencia, si el motor está en la página) |
 | `<docs-try>` | `op`, `spec`, `serverBase`, `authEnabled` | `docs-need-login` | «Probar»: cuerpo JSON, adjuntos si la op los admite, respuesta |
 | `<docs-params>` | `params`, `values`, `disabled`, `titulo` | `docs-param-change` | Campos de los parámetros |
 | `<docs-body>` | `op`, `value`, `disabled` | `docs-body-change` | Editor del cuerpo JSON |

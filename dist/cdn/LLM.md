@@ -20,6 +20,8 @@ https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/
 | Tipos + asserts de piezas JSON | `js/iss-docs-piezas.js` · `.d.ts` · `.ts` |
 | JSON → markdown de una API | `js/iss-docs-md.js` (módulos hermanos) o `js/iss-docs-md.min.js` (un solo ESM) |
 | Tipos ambiente del visor | `types/docs.d.ts` |
+| Contrato estricto del documento (InSoft v2) | `js/dominio/documento-estricto.schemas.js` |
+| Flujo de cada endpoint | `js/dominio/operacion-secuencia.js` |
 
 ## 1. Piezas JSON (`docs__*.json`)
 
@@ -124,7 +126,26 @@ await L.loadPlugin({
 
 El `sha` es el commit que publica `plugin.json` (nunca `@main`, nunca un SHA corto).
 
-## 6. Leyes cortas
+## 6. El visor de API de un server
+
+Este repo es el **único** visor de API del ecosistema (decisión del autor, 12-dic-2026).
+El que vivía en el plugin de interfaz (`iswc-server-api-docs`) se eliminó: lo suyo vive aquí.
+
+Un server monta el visor con el plugin `iswc-docs-kit` (§5) y le da el documento:
+
+| Cómo | Qué |
+|---|---|
+| `conn.spec` (JSON quemado) | Documento InSoft `kind:"config"` u OpenAPI 3 (preferido en ISS) |
+| `doc` (atributo o propiedad) | Lo mismo, quemado en el elemento |
+| `paths.docs` (default `/docs?v=json`) | Un GET al documento |
+| `src` (atributo) | URL del documento: **puente con fecha**, se retira el 11-ene-2027 |
+| `api-base` (atributo) | Base de «Probar»: **puente con fecha**, se retira el 11-ene-2027 |
+
+El contrato ESTRICTO del documento (InSoft `kind:"config"` versión 2) lo publica este repo:
+`js/dominio/documento-estricto.schemas.js` (`validateStrictDocument`). Un server lo vendoriza tal
+cual y valida al escribir; el visor sigue pintando documentos tolerantes.
+
+## 7. Leyes cortas
 
 - CSS del visor: hoja **hermana** del componente, no constantes en el `.ts`.
 - Reusar `is-*` del kit. Los `docs-*` solo traducen datos del documento al kit.

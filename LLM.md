@@ -60,6 +60,7 @@ Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 | Host RAG = GitHub Pages; host ISS = jsDelivr `@sha40` | Asumir que un push actualiza los dos canales |
 | `dist/cdn/LLM.md` + `js/iss-docs-piezas.{js,d.ts,ts}` para agentes y tests Deno | Reescribir el shape de `docs__*.json` en cada host |
 | Publicar `dist/cdn/plugin.json` + `dist/cdn/docsLoader.min.mjs` en cada build (el visor es plugin) | Escribir la lista de tags a mano en el manifiesto (se desincroniza) |
+| El visor de API vive en este repo (`docs-app`, `docs-minidoc` y su dominio) | Un segundo visor en otro plugin (`iswc-server-api-docs` quedó atrás el 12-dic-2026) |
 
 ## Dos drivers, un solo documento
 
@@ -601,6 +602,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `invariantes.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
+| `api-viewer.test.ts` | El visor de API (este repo es su único dueño): contrato estricto del documento, flujo por endpoint y atributos heredados |
 
 El patrón de fallo de este stack es siempre el mismo: **el artefacto se genera
 bien y el contenido está mal**. Build verde, navegador contento, y el CSS no
