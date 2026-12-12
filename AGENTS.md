@@ -61,6 +61,9 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 - [LLM](src/js/LLM.md) — Contexto del dominio del visor: qué se prueba sin navegador y qué decide el qué se ve.
 - [LLM](src/js/components/LLM.md) — Contexto de la capa de pintado: cómo se pinta lo que produce el dominio.
 - [LLM](src/js/components/docs/LLM.md) — Catálogo de los componentes docs-*: qué concepto del documento traduce cada uno.
+- [docs-layout](src/js/components/docs/docs-layout.md) — tag: docs-layout
+- [docs-nav](src/js/components/docs/docs-nav.md) — tag: docs-nav
+- [docs-viewer](src/js/components/docs/docs-viewer.md) — tag: docs-viewer
 
 ## Documentación
 

@@ -291,6 +291,22 @@ Las vistas son las dos páginas del repo (`view/app/index.html` y `view/minidoc/
 rutas públicas son `/docs` y `/docs/minidoc`. Un host que quiera el visor por el gateway pide la
 ruta; el resto sigue usando `all.min.js` (el bundle de compatibilidad no se toca).
 
+## El layout documental tiene un dueño
+
+La familia documental del ecosistema es de este plugin: `docs-layout` (el armazón de tres zonas),
+`docs-nav` (la barra superior) y `docs-viewer` (la envoltura que monta el driver). Se publican en
+el catálogo con el prefijo `docs-`, y aquí está su ficha: `docs-layout.md`, `docs-nav.md` y
+`docs-viewer.md`.
+
+Lo que vivía en el plugin de interfaz (`iswc-doc-layout`, `iswc-doc-index` e
+`iswc-md-docs-vault`) era una **segunda familia** del layout documental y se eliminó el 12-dic-2026
+(grupo 23 del plan del ecosistema, decisión del autor): una pieza, una implementación, un dueño.
+El plugin de interfaz conserva lo que es galería (`iswc-doc-demo`, `iswc-preview-component`), no
+el visor.
+
+Regla que sale de ahí: si hace falta un layout documental nuevo, se escribe aquí y se publica
+como `docs-*`.
+
 ## Catálogo `is-*` (qué usar en cada sitio)
 
 Regla: si el kit tiene el componente, se usa; si no, HTML nativo plano

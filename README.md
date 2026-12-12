@@ -140,6 +140,8 @@ CSS lo ve. `agents/tests/estructura.test.ts` falla si vuelve a aparecer.
 |---|---|
 | `docs-app` | Shell y **único dueño del estado** |
 | `docs-nav` | Marca, secciones, búsqueda, descargas, sesión, tema |
+| `docs-layout` | Armazón de tres zonas: splits arrastrables y colapso a cajón |
+| `docs-viewer` | Envoltura que monta el driver y deja cambiarlo en caliente |
 | `docs-info` | Título, versión y descripción del documento |
 | `docs-server` | Host contra el que se prueba |
 | `docs-tag-group` | Un tag con sus operaciones (y subgrupos) |
@@ -152,6 +154,10 @@ CSS lo ve. `agents/tests/estructura.test.ts` falla si vuelve a aparecer.
 | `docs-method` · `docs-path` · `docs-json` · `docs-doc` | Átomos |
 
 Sitio documental: `docs/index.html`.
+
+El layout documental del ecosistema es de este plugin (`docs-layout`, `docs-nav`, `docs-viewer`): la
+segunda familia que vivía en el plugin de interfaz (`iswc-doc-layout`, `iswc-doc-index` e
+`iswc-md-docs-vault`) se eliminó el 12-dic-2026 (grupo 23 del plan del ecosistema).
 
 ## Extensiones `x-*` que se respetan
 

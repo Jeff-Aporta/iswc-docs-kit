@@ -10,6 +10,11 @@ description: Catálogo de los componentes docs-*: qué concepto del documento tr
 Los componentes del visor. Cada uno traduce **un concepto del documento** a
 tags `is-*` del kit. El que no traduce nada del dominio no debería existir.
 
+Esta carpeta es también la **única dueña del layout documental** del ecosistema: `docs-layout`,
+`docs-nav` y `docs-viewer` viven aquí y se publican como `docs-*` (el 12-dic-2026 se eliminó la
+segunda familia que vivía en el plugin de interfaz: `iswc-doc-layout`, `iswc-doc-index` e
+`iswc-md-docs-vault`). Sus fichas están en `docs-layout.md`, `docs-nav.md` y `docs-viewer.md`.
+
 Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
 [`../LLM.md`](../LLM.md). Leer eso **antes** que esta tabla.
 
