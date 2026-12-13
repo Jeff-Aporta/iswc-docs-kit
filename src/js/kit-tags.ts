@@ -22,6 +22,7 @@ export const DOCS_KIT_TAGS = [
   'iswc-spinner',
   'iswc-tag',
   'iswc-theme-toggle',
+  'iswc-palette-selector',
   'iswc-toast',
   'iswc-format-bytes',
   'iswc-format-date',

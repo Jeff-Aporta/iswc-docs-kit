@@ -245,7 +245,7 @@ Caso real: sin `iswc-code`, cURL y respuestas salían cajas vacías.
 |---|---|---|
 | `actions` | `iswc-button`, `iswc-copy-button`, `iswc-dropdown`, `iswc-dropdown-item` | `actions/<nombre>.min.js` |
 | `forms` | `iswc-checkbox`, `iswc-input`, `iswc-option`, `iswc-select`, `iswc-textarea` | `forms/<nombre>.min.js` |
-| `feedback` | `iswc-spinner`, `iswc-tag`, `iswc-theme-toggle`, `iswc-toast` | `feedback/<nombre>.min.js` |
+| `feedback` | `iswc-spinner`, `iswc-tag`, `iswc-theme-toggle`, `iswc-palette-selector`, `iswc-toast` | `feedback/<nombre>.min.js` |
 | `helpers` | `iswc-format-bytes`, `iswc-format-date`, `iswc-format-number`, `iswc-relative-time` | `helpers/<nombre>.min.js` |
 | `layout` | `iswc-callout`, `iswc-details`, `iswc-dialog`, `iswc-divider`, `iswc-drawer`, `iswc-split-panel` | `layout/<nombre>.min.js` |
 | `media` | `iswc-icon` | `media/icon.min.js` |
@@ -307,6 +307,21 @@ el visor.
 
 Regla que sale de ahí: si hace falta un layout documental nuevo, se escribe aquí y se publica
 como `docs-*`.
+
+## El pie de la paleta y el modo (regla del autor, 13-dic-2026)
+
+Toda página del visor (`view/*/index.html` y `demo/**/*.html`) lleva al final un `<footer>` con
+**los controles del kit**: `<iswc-palette-selector>` e `<iswc-theme-toggle>`. No hay selectores
+propios ni botones re-hechos: el selector escribe `data-palette` y el interruptor `data-theme` en
+`<html>`, así que el cambio se ve en **toda** la página.
+
+El markup es **el mismo en todas las páginas** (lo vigila `agents/tests/pie-palette.test.ts`,
+W-PIE-01: si dos páginas difieren, el test falla). El estilo vive en `src/styles/app.scss`
+(`.docs-pie`), con tokens `--iswc-*` y medidas en `em`; el aviso flotante (`iswc-toast`) sube
+para no montarse sobre el pie.
+
+Los dos tags se declaran en `DOCS_KIT_TAGS` (`src/js/kit-tags.ts`): sin el tag en la lista el
+custom element no hace upgrade y el pie se queda mudo.
 
 ## Catálogo `is-*` (qué usar en cada sitio)
 

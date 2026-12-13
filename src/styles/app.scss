@@ -16,6 +16,9 @@ body {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--iswc-bg);
   color: var(--iswc-text);
   font-family: var(--iswc-font-sans);
@@ -30,9 +33,48 @@ body {
   --docs-radius: 0.625rem;
 }
 
-docs-app {
+docs-app,
+docs-minidoc {
   display: block;
-  min-height: 100%;
+  flex: 1 0 auto;
+}
+
+/* Los hijos del `body` son elementos flexibles: sin `min-width: 0` su ancho
+   mínimo sería el contenido y la página se saldría en pantallas angostas. */
+body > * {
+  min-width: 0;
+}
+
+/* ── Pie de página: la paleta y el modo de toda la página ────────
+   Los dos controles son los del kit (`iswc-palette-selector` e
+   `iswc-theme-toggle`): el pie solo los coloca. El selector escribe
+   `data-palette` y el interruptor `data-theme` en `<html>`, así que el
+   cambio se ve en toda la página. */
+.docs-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0.625rem 1.25rem;
+  border-top: 0.0625em solid var(--iswc-border-soft);
+  background: var(--iswc-bg-elev);
+  color: var(--iswc-text);
+}
+
+.docs-pie iswc-palette-selector,
+.docs-pie iswc-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* El aviso flotante vive en la esquina: no se monta sobre el pie. */
+iswc-toast {
+  padding-bottom: 3.5rem;
 }
 
 /* ── Diálogo de confirmación de `docs-try` ────────────────────── */

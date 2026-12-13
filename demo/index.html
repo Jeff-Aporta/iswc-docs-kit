@@ -37,7 +37,7 @@
     border: 1px solid var(--iswc-border, rgba(127,127,127,.4)); border-radius: 999px;
   }
   #pg-nav a:hover { background: var(--iswc-bg-elev, #131a24); }
-  main { padding: 1.25rem; max-inline-size: 96rem; margin-inline: auto; }
+  main { padding: 1.25rem; max-inline-size: 96rem; margin-inline: auto; inline-size: 100%; box-sizing: border-box; }
   .pg-vistas { padding: .85rem 1.25rem; border-bottom: 1px solid var(--iswc-border, rgba(127,127,127,.3)); }
   .pg-vistas h2 { margin: 0 0 .4rem; font-size: .95rem; }
   .pg-vistas ul { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin: 0; padding: 0; font-size: .875rem; }
@@ -55,6 +55,8 @@
   .pg-demo {
     padding: .8rem; border: 1px dashed var(--iswc-border, rgba(127,127,127,.35)); border-radius: .5rem;
     display: grid; gap: .6rem; justify-items: start;
+    /* Las muestras anchas (código, JSON) se desplazan dentro de su caja: la página no. */
+    max-inline-size: 100%; overflow-x: auto;
   }
   .pg-demo__titulo { margin: 0; font-size: .8rem; opacity: .7; }
   .pg-callout {
@@ -95,6 +97,10 @@
 
   <main id="pg-raiz"></main>
 
+  <footer class="docs-pie" aria-label="Paleta y modo de la página">
+    <iswc-palette-selector></iswc-palette-selector>
+    <iswc-theme-toggle></iswc-theme-toggle>
+  </footer>
   <iswc-toast placement="bottom-end"></iswc-toast>
 
   <script type="module">
