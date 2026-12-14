@@ -1,11 +1,13 @@
 /**
- * vistas-y-demo.test.ts — el guardián de la regla del autor (10-dic-2026): `view/` contiene SOLO
- * vistas y `demo/` (en la RAÍZ) es el playground de TODO, vistas incluidas.
+ * vistas-y-demo.test.ts — el guardián de la estructura (regla del autor, 11-dic-2026):
+ * `view/` contiene SOLO vistas y el playground de TODO (componentes y vistas) vive en
+ * `view/demo/`, dentro de `view/`.
  *
- *   W-VD-01  toda carpeta de `view/` es una vista y tiene su `index.html`
- *   W-VD-02  en `view/` no se define ningún componente: ni `.ts`/`.scss` ni `components/`
- *   W-VD-03  `demo/` existe en la raíz, con `index.html` y `manifest.json`
- *   W-VD-04  el catálogo de `demo/` lista TODOS los tags registrados (APP_TAGS + VIEW_TAGS)
+ *   W-VD-01  toda carpeta de `view/` tiene su `index.html`
+ *   W-VD-02  en `view/` no se define ningún componente (ni `.ts`/`.scss`); el único código
+ *             es el motor del playground (`view/demo/playground.js`)
+ *   W-VD-03  `view/demo/` existe, con `index.html` y `manifest.json`
+ *   W-VD-04  el catálogo de `view/demo/` lista TODOS los tags registrados (APP_TAGS + VIEW_TAGS)
  *   W-VD-05  el playground presenta las vistas (una entrada por vista, con su página aislada)
  *   W-VD-06  cada tag registrado tiene su módulo y su ficha en `src/js/components/docs/`
  *   W-VD-07  el build no publica nada en `dist/cdn/view/`
@@ -13,12 +15,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { APP_TAGS, RUTAS, VIEW_TAGS } from '../../src/js/kit-tags.ts';
 
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
-/** Las carpetas de `view/`: cada una es una vista. */
+/** Las carpetas de `view/`: cada una es una vista (o el playground). */
 const vistas = (): string[] => {
   const dir = join(ROOT, 'view');
   if (!existsSync(dir)) return [];
@@ -42,6 +44,9 @@ const ficheros = (dir: string): string[] => {
 
 const leer = (rel: string): string => readFileSync(join(ROOT, rel), 'utf8');
 
+/** El playground: `view/demo/`. */
+const PLAYGROUND = join('view', 'demo');
+
 test('W-VD-01 toda carpeta de view/ tiene su index.html', () => {
   const lista = vistas();
   assert.ok(lista.length > 0, 'view/ no tiene ninguna vista');
@@ -58,42 +63,44 @@ test('W-VD-02 en view/ no hay componentes (ni .ts/.scss ni components/)', () => 
     assert.ok(!existsSync(join(ROOT, 'view', vista, 'components')), `view/${vista}/components/ existe: los componentes viven en src/js/`);
     assert.ok(!existsSync(join(ROOT, 'view', vista, 'utils')), `view/${vista}/utils/ existe: la lógica sin DOM vive en src/js/`);
     for (const f of ficheros(join(ROOT, 'view', vista))) {
-      assert.ok(
-        !/\.(ts|scss|js|mjs)$/.test(f),
-        `${f.slice(ROOT.length + 1)}: en view/ solo hay vistas (páginas), ningún código`,
-      );
+      const rel = relative(ROOT, f).replace(/\\/g, '/');
+      assert.ok(!/\.(ts|scss)$/.test(f), `${rel}: en view/ solo hay vistas (páginas), ningún componente`);
+      // El único código permitido en view/ es el motor del playground.
+      if (/\.(js|mjs)$/.test(f)) {
+        assert.equal(rel, 'view/demo/playground.js', `${rel}: el único código de view/ es el motor del playground`);
+      }
     }
   }
 });
 
-test('W-VD-03 demo/ existe en la raíz con index.html y manifest.json', () => {
-  assert.ok(existsSync(join(ROOT, 'demo')), 'no existe demo/ en la raíz');
-  assert.ok(existsSync(join(ROOT, 'demo', 'index.html')), 'no existe demo/index.html');
-  assert.ok(existsSync(join(ROOT, 'demo', 'manifest.json')), 'no existe demo/manifest.json');
+test('W-VD-03 view/demo/ existe con index.html y manifest.json', () => {
+  assert.ok(existsSync(join(ROOT, PLAYGROUND)), 'no existe view/demo/');
+  assert.ok(existsSync(join(ROOT, PLAYGROUND, 'index.html')), 'no existe view/demo/index.html');
+  assert.ok(existsSync(join(ROOT, PLAYGROUND, 'manifest.json')), 'no existe view/demo/manifest.json');
 });
 
-test('W-VD-04 el catálogo de demo/ lista todos los tags registrados', () => {
-  const catalogo = JSON.parse(leer('demo/manifest.json')) as { tag: string; file: string }[];
-  assert.ok(Array.isArray(catalogo), 'demo/manifest.json debe ser un catálogo (array) de fichas');
+test('W-VD-04 el catálogo de view/demo/ lista todos los tags registrados', () => {
+  const catalogo = JSON.parse(leer(`${PLAYGROUND}/manifest.json`)) as { tag: string; file: string }[];
+  assert.ok(Array.isArray(catalogo), 'view/demo/manifest.json debe ser un catálogo (array) de fichas');
   const enCatalogo = new Set(catalogo.map((e) => e.tag));
   for (const tag of [...APP_TAGS, ...Object.values(VIEW_TAGS).flat()]) {
-    assert.ok(enCatalogo.has(tag), `falta ${tag} en demo/manifest.json`);
+    assert.ok(enCatalogo.has(tag), `falta ${tag} en view/demo/manifest.json`);
   }
   // La ficha de cada entrada existe y es `iswc-preview/v1`.
   for (const entrada of catalogo) {
     // El `file` del catálogo lleva `?v=<hash>` (la convención de «origen mutable»).
-    const ficha = JSON.parse(leer(entrada.file.replace(/^\.\.\//, '').split('?')[0]!)) as { $schema?: string; tag?: string };
+    const ficha = JSON.parse(readFileSync(resolve(ROOT, PLAYGROUND, entrada.file.split('?')[0]!), 'utf8')) as { $schema?: string; tag?: string };
     assert.equal(ficha.$schema, 'iswc-preview/v1', `${entrada.file} no es una ficha iswc-preview/v1`);
     assert.equal(ficha.tag, entrada.tag, `${entrada.file} no declara el tag ${entrada.tag}`);
   }
 });
 
 test('W-VD-05 el playground presenta las vistas (con su página aislada)', () => {
-  const playground = leer('demo/index.html');
+  const playground = leer(`${PLAYGROUND}/index.html`);
   for (const vista of Object.keys(VIEW_TAGS)) {
     assert.ok(
-      existsSync(join(ROOT, 'demo', vista, 'index.html')),
-      `demo/${vista}/index.html no existe: la vista necesita su página en el playground`,
+      existsSync(join(ROOT, PLAYGROUND, vista, 'index.html')),
+      `view/demo/${vista}/index.html no existe: la vista necesita su página en el playground`,
     );
     assert.ok(
       playground.includes(`${vista}/index.html`),
@@ -101,7 +108,7 @@ test('W-VD-05 el playground presenta las vistas (con su página aislada)', () =>
     );
   }
   // El motor del playground también las presenta: se arma desde el registro.
-  assert.ok(leer('demo/playground.js').includes('VIEW_TAGS'), 'el playground no lee VIEW_TAGS: las vistas no se presentarían');
+  assert.ok(leer(`${PLAYGROUND}/playground.js`).includes('VIEW_TAGS'), 'el playground no lee VIEW_TAGS: las vistas no se presentarían');
 });
 
 test('W-VD-06 cada tag registrado tiene su módulo y su ficha donde vive', () => {

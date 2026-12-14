@@ -69,7 +69,7 @@ test('P-3 — el pin del kit es un SHA de 40 hex y es el único del repo', () =>
   const m = manifiesto();
   assert.match(m.kit.sha, /^[0-9a-f]{40}$/);
   const pines = new Set<string>();
-  for (const f of ['index.html', 'view/app/index.html', 'demo/index.html', 'src/js/components/docs/docs-app.ts']) {
+  for (const f of ['index.html', 'view/app/index.html', 'view/demo/index.html', 'src/js/components/docs/docs-app.ts']) {
     const p = join(ROOT, f);
     if (!existsSync(p)) continue;
     for (const x of readFileSync(p, 'utf8').matchAll(/is-webcomponents@([0-9a-f]{40})/g)) pines.add(x[1]!);

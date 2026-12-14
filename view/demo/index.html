@@ -9,14 +9,14 @@
 
 <!--
   El PLAYGROUND de TODO (regla del autor, 10-dic-2026): la galería de fichas de los
-  componentes (`demo/manifest.json` → `src/js/components/docs/<tag>.json`, esquema
-  `iswc-preview/v1`) y las VISTAS, cada una con su página aislada en `demo/<vista>/index.html`.
+  componentes (`view/demo/manifest.json` → `src/js/components/docs/<tag>.json`, esquema
+  `iswc-preview/v1`) y las VISTAS, cada una con su página aislada en `view/demo/<vista>/index.html`.
 
   La raíz del repo (`index.html`) redirige aquí conservando `?s=` y el ancla.
 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/is-base.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/palettes.min.css">
-<link rel="stylesheet" href="../dist/cdn/styles/app.css">
+<link rel="stylesheet" href="../../dist/cdn/styles/app.css">
 
 <style>
   body { background: var(--iswc-bg); color: var(--iswc-text); }
@@ -86,11 +86,11 @@
     <ul>
       <li data-vista="app">
         <a href="app/index.html">Visor app</a>
-        <span> — la vista en <code>view/app/</code>, su página en el playground en <code>demo/app/index.html</code></span>
+        <span> — la vista en <code>view/app/</code>, su página en el playground en <code>view/demo/app/index.html</code></span>
       </li>
       <li data-vista="minidoc">
         <a href="minidoc/index.html">Visor minidoc</a>
-        <span> — la vista en <code>view/minidoc/</code>, su página en el playground en <code>demo/minidoc/index.html</code></span>
+        <span> — la vista en <code>view/minidoc/</code>, su página en el playground en <code>view/demo/minidoc/index.html</code></span>
       </li>
     </ul>
   </section>
@@ -106,11 +106,11 @@
   <script type="module">
     // 1. Los tags `is-*` del kit: los necesitan los componentes `docs-*` (chips, inputs, tablas).
     const { ISWebComponentsLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/core/loader.min.js');
-    const { DOCS_KIT_TAGS } = await import('../dist/cdn/js/kit-tags.js');
+    const { DOCS_KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.js');
     await L.load(...DOCS_KIT_TAGS);
     // 2. Los componentes propios: el bundle trae los 25 (los transversales y los de cada vista).
-    await import('../dist/cdn/all.min.js');
-    // 3. El playground: lee `demo/manifest.json` y monta las fichas y las vistas.
+    await import('../../dist/cdn/all.min.js');
+    // 3. El playground: lee `view/demo/manifest.json` y monta las fichas y las vistas.
     await import('./playground.js');
   </script>
 </body>

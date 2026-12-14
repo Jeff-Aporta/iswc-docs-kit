@@ -27,7 +27,7 @@ const TITULO = 'Visor de APIs ISWC';
 const VERSION = '0.1.0';
 const LOADER = 'docsLoader.min.mjs';
 /** Raíces donde vive el pin del kit (las mismas que barre `deno task pin`). */
-const RAICES_PIN = ['index.html', 'src', 'docs', 'demo', 'view'];
+const RAICES_PIN = ['index.html', 'src', 'docs', 'view'];
 
 /** Hash de contenido de un fichero publicado (6 caracteres): el sello `?v=` y el `hashes` del manifiesto. */
 function hashDe(ruta: string): string {
