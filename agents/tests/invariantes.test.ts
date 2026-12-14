@@ -111,7 +111,7 @@ test('resolveBootConfig con conn.spec no hereda specUrl del script ni inventa co
   const dom = new JSDOM(
     `<!doctype html><html><head>
        <script type="application/json" id="docs-config">${JSON.stringify({
-         specUrl: './demo/old.json',
+         specUrl: './view/demo/old.json',
        })}</script>
      </head><body></body></html>`,
     { url: `http://h/?conn=${conn}` },
@@ -156,7 +156,7 @@ test('parseInsoftConfig fija loginUrl por defecto para que auth no quede off', a
 test('la raíz no apunta a un demo local como specUrl por defecto', () => {
   // La raíz es la portada del sitio: su spec por defecto tiene que ser pública (un visor
   // que abre con un archivo local no sirve de nada en un host ajeno). El playground, en
-  // cambio, usa la muestra de `demo/` a propósito: es una demo, no un despliegue.
+  // cambio, usa la muestra de `view/demo/` a propósito: es una demo, no un despliegue.
   const html = textoUsuario('index.html');
   const m = html.match(/"specUrl"\s*:\s*"([^"]+)"/);
   assert.ok(m, 'specUrl debe estar en el <script id="docs-config">');
@@ -166,10 +166,10 @@ test('la raíz no apunta a un demo local como specUrl por defecto', () => {
     `specUrl por defecto debe ser absoluto y público, no local: ${url}`,
   );
   for (const vista of ['app', 'minidoc']) {
-    const pagina = textoUsuario(`demo/${vista}/index.html`);
+    const pagina = textoUsuario(`view/demo/${vista}/index.html`);
     const m = pagina.match(/"specUrl"\s*:\s*"([^"]+)"/);
-    assert.ok(m, `demo/${vista}/index.html debe declarar su specUrl`);
-    assert.equal(m[1], '../openapi.sample.json', `demo/${vista}/index.html debe usar la muestra de demo/`);
+    assert.ok(m, `view/demo/${vista}/index.html debe declarar su specUrl`);
+    assert.equal(m[1], '../openapi.sample.json', `view/demo/${vista}/index.html debe usar la muestra de view/demo/`);
   }
 });
 

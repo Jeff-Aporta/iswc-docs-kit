@@ -3,7 +3,7 @@
  *
  * `docs-app` es el único dueño del estado, así que este es el test que dice si
  * el visor «funciona»: leer config → cargar spec → agrupar → pintar. Se usa
- * `demo/openapi.sample.json` tal cual, no un fixture aparte: dos documentos
+ * `view/demo/openapi.sample.json` tal cual, no un fixture aparte: dos documentos
  * que deberían ejercitar lo mismo se separan sin que nada avise.
  */
 import test from 'node:test';
@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const spec = JSON.parse(readFileSync(join(ROOT, 'demo', 'openapi.sample.json'), 'utf8'));
+const spec = JSON.parse(readFileSync(join(ROOT, 'view', 'demo', 'openapi.sample.json'), 'utf8'));
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {
   url: 'http://localhost/',
@@ -46,7 +46,7 @@ cfg.type = 'application/json';
 cfg.id = 'docs-config';
 cfg.textContent = JSON.stringify({
   ns: 'ISA',
-  specUrl: '/demo/openapi.sample.json',
+  specUrl: '/view/demo/openapi.sample.json',
   brand: { title: 'ISWC Docs', icon: 'mdi:api' },
   auth: { enabled: false },
   nav: [
@@ -77,7 +77,7 @@ test('el shell termina de cargar y pinta el visor', () => {
   assert.ok($('docs-server'), 'no montó el selector de servidor');
 });
 
-test('agrupa las operaciones de la spec de demo', () => {
+test('agrupa las operaciones de la spec de muestra', () => {
   const grupos = root.querySelectorAll<any>('docs-tag-group');
   assert.equal(grupos.length, 2, 'se esperaban los tags Terceros y Sistema');
   // 5 en Terceros + 2 en Sistema.
@@ -166,9 +166,9 @@ test('abrir una operación la escribe en la URL y monta su cuerpo', () => {
 });
 
 test('la portada y el playground referencian solo assets que el build produce', () => {
-  // La raíz es la portada del sitio (hero + visor) y `demo/` es el playground: las dos
+  // La raíz es la portada del sitio (hero + visor) y `view/demo/` es el playground: las dos
   // cargan assets de `dist/cdn/`, y los dos tienen que existir después del build.
-  for (const pagina of ['index.html', 'demo/index.html']) {
+  for (const pagina of ['index.html', 'view/demo/index.html']) {
     const html = readFileSync(join(ROOT, pagina), 'utf8');
     // Solo las rutas LOCALES: las del kit llegan por CDN y no las produce este build.
     for (const m of html.matchAll(/(?:\.\.\/|\.\/)dist\/cdn\/([\w./-]+)/g)) {
@@ -181,7 +181,7 @@ test('la portada y el playground referencian solo assets que el build produce', 
 });
 
 test('la portada y el playground cargan el kit vía DOCS_KIT_TAGS (kit-tags.js)', () => {
-  for (const pagina of ['index.html', 'demo/index.html']) {
+  for (const pagina of ['index.html', 'view/demo/index.html']) {
     const html = readFileSync(join(ROOT, pagina), 'utf8');
     assert.match(html, /DOCS_KIT_TAGS/, `${pagina} debe usar DOCS_KIT_TAGS del CDN`);
     assert.match(html, /kit-tags\.js/, `${pagina} debe importar dist/cdn/js/kit-tags.js`);

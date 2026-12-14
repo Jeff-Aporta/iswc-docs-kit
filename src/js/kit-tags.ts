@@ -4,7 +4,7 @@
  * Fuente de verdad para hosts (ISS PatyIA, demos, Pages): se publica en
  * `dist/cdn/js/kit-tags.js` y se importa antes de `L.load(...DOCS_KIT_TAGS)`.
  *
- * Si un `docs-*` empieza a usar otro tag del kit, añadirlo **aquí** (y en LLM.md).
+ * Si un `docs-*` empieza a usar otro tag del kit, añadirlo **aquí** (y en `agents/skills/llm-docs/SKILL.md`).
  * No duplicar la lista en el host: sin el tag el custom element no hace upgrade.
  */
 export const DOCS_KIT_TAGS = [

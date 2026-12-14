@@ -90,8 +90,8 @@ test('todo import relativo de dist/cdn resuelve a un archivo real', () => {
 });
 
 test('la portada y el playground cargan el bundle que trae todos los componentes', () => {
-  // La raíz es la portada (hero + visor) y `demo/` es el playground: las dos cargan el bundle.
-  const html = readFileSync(join(ROOT, 'demo', 'index.html'), 'utf8');
+  // La raíz es la portada (hero + visor) y `view/demo/` es el playground: las dos cargan el bundle.
+  const html = readFileSync(join(ROOT, 'view', 'demo', 'index.html'), 'utf8');
   // Un custom element que no se importa no hace upgrade: el tag queda en el DOM sin shadow y
   // la vista sale vacía, sin ningún error en consola. Antes se listaban los 16 módulos aquí;
   // ahora entra el bundle, y de que el bundle los traiga todos se encarga el test del barril.
@@ -140,7 +140,7 @@ test('las páginas de docs resuelven dist/cdn con la profundidad correcta', () =
     const dir = join(DOCS, sub);
     for (const f of readdirSync(dir).filter((f) => f.endsWith('.html'))) {
       const src = readFileSync(join(dir, f), 'utf8');
-      for (const m of src.matchAll(/(?:from|import|src=|href=)\s*['"]((?:\.\.\/)+(?:dist|src|demo)\/[^'"]*)['"]/g)) {
+      for (const m of src.matchAll(/(?:from|import|src=|href=)\s*['"]((?:\.\.\/)+(?:dist|src|view)\/[^'"]*)['"]/g)) {
         assert.ok(
           m[1]!.startsWith('../../'),
           `${sub}/${f}: ruta con profundidad incorrecta → ${m[1]}`,

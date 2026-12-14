@@ -8,15 +8,15 @@ description: Contexto de la capa de pintado: cómo se pinta lo que produce el do
 ## Propósito
 
 La capa de pintado. Traduce los datos que produce
-[`../`](../LLM.md) a tags `is-*` del kit. Nada más.
+[`../`](../SKILL.md) a tags `is-*` del kit. Nada más.
 
 | Carpeta | Qué es |
 | --- | --- |
-| `docs/` | Los componentes del visor: `<tag>.ts` + `<tag>.css` + `<tag>.json` (la ficha). [Catálogo](docs/LLM.md) |
+| `docs/` | Los componentes del visor: `<tag>.ts` + `<tag>.css` + `<tag>.json` (la ficha). [Catálogo](components-docs.md) |
 
-El playground de TODO (componentes y vistas) vive en `demo/`, en la raíz del repo:
-`demo/index.html` (la galería), `demo/manifest.json` (el catálogo `iswc-preview/v1`)
-y `demo/<vista>/index.html` (la página aislada de cada vista).
+El playground de TODO (componentes y vistas) vive en `view/demo/`:
+`view/demo/index.html` (la galería), `view/demo/manifest.json` (el catálogo `iswc-preview/v1`)
+y `view/demo/<vista>/index.html` (la página aislada de cada vista).
 
 ## Qué componente elegir
 
@@ -151,7 +151,7 @@ números. El kit ya los trae y entran con `all.min.js`.
 - CSS en el `.css` hermano.
 - Adoptar el CSS **después** de rellenar el shadow.
 - Registrar el componente nuevo en los **cuatro** sitios: `index.html`,
-  `src/js/components/docs/all.ts`, `demo/manifest.json` (con la ficha `docs-x.json`) y
+  `src/js/components/docs/all.ts`, `view/demo/manifest.json` (con la ficha `docs-x.json`) y
   `docs/previews/docs-x.html`.
 
 ## Qué no hacer
@@ -191,8 +191,8 @@ desincronizarse aquí sin que nada se rompa?*
 
 ## Navegación
 
-- Índice de `src`: [`../../LLM.md`](../../LLM.md)
-- Catálogo `docs-*`: [`sw/LLM.md`](sw/LLM.md)
-- Galería: `demo/` (el playground, con las fichas de todos los componentes y las vistas)
-- Dominio: [`../LLM.md`](../LLM.md)
-- Leyes del repo: [`../../../LLM.md`](../../../LLM.md)
+- Índice de `src`: [`../SKILL.md`](../SKILL.md)
+- Catálogo `docs-*`: [`components-docs.md`](components-docs.md)
+- Galería: `view/demo/` (el playground, con las fichas de todos los componentes y las vistas)
+- Dominio: [`../SKILL.md`](../SKILL.md)
+- Leyes del repo: [`../SKILL.md`](../SKILL.md)

@@ -8,7 +8,7 @@ description: Contexto del dominio del visor: qué se prueba sin navegador y qué
 ## Propósito
 
 Dominio del visor. **Sin DOM.** Es lo que se prueba sin navegador y lo que
-decide *qué* se ve; el *cómo* vive en [`./components/`](./components/LLM.md).
+decide *qué* se ve; el *cómo* vive en [`components.md`](components.md).
 
 La única excepción son los dos archivos en JavaScript plano (`boot.js`,
 `hojas.js`), que sí tocan el documento porque corren antes de que exista ningún
@@ -46,7 +46,7 @@ módulo. Están al final de esta página.
 
 - Formato de fechas, bytes y números: **no se escribe aquí**. El kit trae
   `<iswc-format-date>`, `<iswc-format-bytes>`, `<iswc-format-number>` y
-  `<iswc-relative-time>`. Ver [`../LLM.md`](../LLM.md).
+  `<iswc-relative-time>`. Ver [`../SKILL.md`](../SKILL.md).
 - Nada de este directorio debe importar de `../components/`. La flecha va en un
   solo sentido.
 
@@ -114,6 +114,6 @@ Guardián: `agents/tests/hojas.test.ts`.
 
 ## Navegación
 
-- Índice de `src`: [`../LLM.md`](../LLM.md)
-- Pintado: [`./components/LLM.md`](./components/LLM.md)
-- Leyes del repo: [`../../LLM.md`](../../LLM.md)
+- Índice de `src`: [`../SKILL.md`](../SKILL.md)
+- Pintado: [`components.md`](components.md)
+- Leyes del repo: [`../SKILL.md`](../SKILL.md)

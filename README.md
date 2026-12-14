@@ -40,7 +40,7 @@ deno task serve     # http://localhost:4190
 `deno task dev` deja el build en watch. `deno task test` compila y corre `deno test`.
 
 CDN (cuando `dist/` está en GitHub): `https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/`.
-Agentes: [`dist/cdn/LLM.md`](LLM-CDN.md). Tests Deno de piezas JSON: `dist/cdn/js/iss-docs-piezas.ts`.
+Agentes: [`dist/cdn/LLM.md`](agents/skills/llm-docs/README.md). Tests Deno de piezas JSON: `dist/cdn/js/iss-docs-piezas.ts`.
 
 ## Cómo se le dice qué documentar
 
@@ -56,7 +56,7 @@ así dejar que alguien comparta un enlace a otra sin tocar nada.
 ```json
 {
   "ns": "ISA",
-  "specUrl": "./demo/openapi.sample.json",
+  "specUrl": "./view/demo/openapi.sample.json",
   "apiBase": "https://host/api",
   "brand": { "title": "ISWC Docs", "subtitle": "Visor de APIs", "icon": "mdi:api" },
   "auth": { "enabled": true, "loginUrl": "https://main-orchestrator/api", "loginKind": "portal" },
@@ -92,15 +92,17 @@ cambiando solo el nombre del tag.
 
 ```
 index.html                    la portada del sitio: hero + el visor completo
-demo/                         EL PLAYGROUND (regla del autor, 10-dic-2026)
-  index.html                  galería: una ficha por componente + las vistas
-  manifest.json               catálogo iswc-preview/v1 (una entrada por tag)
-  playground.js               el motor que monta las fichas y las vistas
-  <vista>/index.html          la vista aislada, con datos de muestra
-  openapi.sample.json         documento de muestra: subgrupos, enum, JWT, obsoleta
 view/                         SOLO vistas (páginas): ni un componente, ni un .ts
   <vista>/index.html
+  demo/                       EL PLAYGROUND (regla del autor, 11-dic-2026)
+    index.html                galería: una ficha por componente + las vistas
+    manifest.json             catálogo iswc-preview/v1 (una entrada por tag)
+    playground.js             el motor que monta las fichas y las vistas
+    <vista>/index.html        la vista aislada, con datos de muestra
+    openapi.sample.json       documento de muestra: subgrupos, enum, JWT, obsoleta
 agents/scripts/build.ts             esbuild -> dist/cdn plano
+agents/skills/llm-docs/             el contrato del repo (leyes, CDN y capas)
+agents/specs/                       planes y specs
 src/
   css/app.css                 canvas y light DOM (lo que no cabe en un shadow)
   js/                         dominio puro, sin DOM
@@ -117,11 +119,12 @@ agents/tests/                        deno test contra dist/cdn
 ```
 
 En `view/` **no hay componentes**: cada carpeta es una vista y tiene su
-`index.html`. Los módulos viven en `src/js/components/docs/` y el build publica
-solo `dist/cdn/js/` (nada en `dist/cdn/view/`). El guardián de esta regla es
+`index.html`; el playground vive en `view/demo/` (el único `.js` de `view/`).
+Los módulos viven en `src/js/components/docs/` y el build publica solo
+`dist/cdn/js/` (nada en `dist/cdn/view/`). El guardián de esta regla es
 `agents/tests/vistas-y-demo.test.ts` (W-VD-01..07).
 
-La raíz del repo es la **portada** (hero + el visor) y `demo/` es el
+La raíz del repo es la **portada** (hero + el visor) y `view/demo/` es el
 **playground**: conviven. Desde el hero se llega a la galería.
 
 Las carpetas están separadas a propósito, igual que en

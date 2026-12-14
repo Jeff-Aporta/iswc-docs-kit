@@ -1,23 +1,23 @@
 ---
-title: LLM.md — iswc-docs-kit
-description: Contrato del repo: las leyes y la historia de errores que hay que leer antes de tocar código.
+name: llm-docs
+description: Contrato del repo iswc-docs-kit: las leyes, la historia de errores y el índice de cada capa del visor. Úsala antes de tocar código (src/, view/, docs/, dist/cdn/).
 ---
 
-# LLM.md — iswc-docs-kit (antes iswc-docs)
+# llm-docs — contrato del visor iswc-docs-kit
 
 Contrato del proyecto. **Léelo antes de tocar código.** Lo que rompe esto se revierte.
 
-Esta página son las leyes y la historia de errores. El detalle por capa vive en
-`src/`, y se lee en este orden:
+Esta skill son las leyes y la historia de errores. El detalle por capa vive en
+`references/`, y se lee en este orden:
 
 | Página | Cuándo |
 | --- | --- |
-| [`src/LLM.md`](src/LLM.md) | Siempre. Índice, regla de reuso del kit, deuda conocida |
-| [`LLM-CDN.md`](LLM-CDN.md) | Contrato **público** (se copia a `dist/cdn/LLM.md` para el CDN) |
-| [`src/js/LLM.md`](src/js/LLM.md) | Vas a tocar dominio, parsers, URL o auth |
-| [`src/js/components/LLM.md`](src/js/components/LLM.md) | Vas a tocar pintado, CSS o repintado |
-| [`src/js/components/docs/LLM.md`](src/js/components/docs/LLM.md) | Necesitas props/eventos de un `docs-*` |
-| [`docs/LLM.md`](docs/LLM.md) | Vas a tocar el sitio documental |
+| [`references/src.md`](references/src.md) | Siempre. Índice, regla de reuso del kit, deuda conocida |
+| [`README.md`](README.md) | Contrato **público** (se copia a `dist/cdn/LLM.md` para el CDN) |
+| [`references/js.md`](references/js.md) | Vas a tocar dominio, parsers, URL o auth |
+| [`references/components.md`](references/components.md) | Vas a tocar pintado, CSS o repintado |
+| [`references/components-docs.md`](references/components-docs.md) | Necesitas props/eventos de un `docs-*` |
+| [`references/docs-site.md`](references/docs-site.md) | Vas a tocar el sitio documental |
 
 Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 
@@ -45,13 +45,13 @@ Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 | Botón descargar / reload: `variant="plain"` solo icono + `aria-label` | Texto «Descargar» u otro label en la cabecera |
 | Reload documento: `clearJsonCache` + `loadViewerDocument(..., { force: true })` | Esperar 24 h o pedir al usuario vaciar localStorage a mano |
 | Selector Documento/Clásico: control compacto (~2 rem de alto) | `iswc-select` a altura de campo de formulario grande |
-| Registrar el componente en `all.ts`, `docs/manifest.js` y `demo/manifest.json` (con su ficha) | Dejarlo en uno solo (parcial = bug mudo) |
+| Registrar el componente en `all.ts`, `docs/manifest.js` y `view/demo/manifest.json` (con su ficha) | Dejarlo en uno solo (parcial = bug mudo) |
 | Tests en `agents/tests/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
 | `?conn=` → `kind: "config"` InSoft pasa por `parseInsoftConfig` | Asumir OpenAPI: el spec sintetizado no lleva `openapi:` en la salida |
 | `auth.loginUrl` por defecto = `DEFAULT_AUTH_LOGIN_URL` (main-orchestrator) | Dejar `auth.enabled: false` cuando el visor trae `viewer.auth.enabled: true` |
 | `index.html` decide `data-modo` (hero vs app) **en `<head>`**, antes del primer pintado | Decidir el modo desde un módulo: el visor parpadea como hero antes de cambiar |
 | `view/` contiene SOLO vistas (una carpeta = una vista, con su `index.html`) | Definir un componente (`.ts`/`.scss`) o una carpeta `components/` dentro de `view/` |
-| El playground vive en `demo/` (raíz): `index.html` + `manifest.json` + `<vista>/index.html` | Dejar la galería en la raíz (ahí va la portada) o esconder una vista sin página en el playground |
+| El playground vive en `view/demo/` (dentro de `view/`): `index.html` + `manifest.json` + `<vista>/index.html` | Dejar la galería en la raíz (ahí va la portada) o esconder una vista sin página en el playground |
 | Título del índice (`.op-nombre`): **1 línea** + `ellipsis` | `-webkit-line-clamp: 2` u otro wrap (rompe el panel estrecho) |
 | `DOCS_KIT_TAGS` en `src/js/kit-tags.ts` (CDN); hosts ISS lo importan | Lista de tags `is-*` hardcodeada en el host (PatyIA ya la erradicó) |
 | Tras cambiar CSS/JS del visor: `deno task build` + push `main` + avisar al host que bumpee el pin SHA | Solo editar `src/` sin rebuild/push: jsDelivr sigue el commit viejo |
@@ -310,7 +310,7 @@ como `docs-*`.
 
 ## El pie de la paleta y el modo (regla del autor, 13-dic-2026)
 
-Toda página del visor (`view/*/index.html` y `demo/**/*.html`) lleva al final un `<footer>` con
+Toda página del visor (`view/*/index.html` y `view/demo/**/*.html`) lleva al final un `<footer>` con
 **los controles del kit**: `<iswc-palette-selector>` e `<iswc-theme-toggle>`. No hay selectores
 propios ni botones re-hechos: el selector escribe `data-palette` y el interruptor `data-theme` en
 `<html>`, así que el cambio se ve en **toda** la página.
@@ -579,7 +579,7 @@ parte del contrato.
 2. Import en `src/js/components/docs/all.ts` (el build genera `all.min.js`).
 3. Entrada en `docs/manifest.js` + `docs/previews/docs-x.html` (la página del
    sitio documental) + ficha `src/js/components/docs/docs-x.json` (esquema
-   `iswc-preview/v1`) y su línea en `demo/manifest.json` (el playground).
+   `iswc-preview/v1`) y su línea en `view/demo/manifest.json` (el playground).
 4. Nada de esto va en `view/`: ahí solo hay vistas (páginas).
 5. Si `#render()` es manual: `adoptCss(this.#root, import.meta.url)` al final
    de cada salida del render, y `precargarCss(import.meta.url)` junto al
@@ -606,13 +606,13 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `json-cache.test.ts` | Cache local ≥24 h de los JSON del documento; fallback si la API cae |
 | `login-providers.test.ts` | Login por servidor: el orquestador por defecto y los presets (`patyia-portal`) arman la petición que cada backend espera |
 | `css-adopcion.test.ts` | `adoptCss`: hoja síncrona desde caché, una descarga por href, repintar no la pierde |
-| `docs.test.ts` | Que los `LLM.md` no mienten: catálogo completo, enlaces vivos, reglas que el código sigue cumpliendo |
+| `docs.test.ts` | Que los documentos de la skill `llm-docs` no mienten: catálogo completo, enlaces vivos, reglas que el código sigue cumpliendo |
 | `hojas.test.ts` | El parche de `js/hojas.js` sobre los shadow roots del kit y el caché compartido |
 | `iss-docs-piezas.test.ts` | Piezas JSON `kind` meta/paths/config vs `assertIssDocsPiezas` |
 | `iss-docs-md.test.ts` | JSON → markdown / HTML de `GET /LLM.md` |
 | `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-piezas.ts`, convertidor `.min.js` |
 | `pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
-| `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `demo/` en la raíz con su catálogo |
+| `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `view/demo/` es el playground con su catálogo |
 | `visor-embebido.test.ts` | El visor embebido en un host real (Stagehand; corre aparte: `deno task test:e2e`) |
 | `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
@@ -651,7 +651,7 @@ por CDN (`@sha40`; hosts RAG = GitHub Pages, ISS = jsDelivr) y su «galería» r
 es el sitio documental (`docs/previews/*.html` + `docs/manifest.js`, HTML plano
 que consume `dist/cdn/`). **No** existe suite e2e con Stagehand
 (`src/utils/health/e2e` ausente), ni harness de tests separado, ni demos JSON
-`is-preview/v1` con controles; el playground de `demo/` es propio (no el del kit).
+`is-preview/v1` con controles; el playground de `view/demo/` es propio (no el del kit).
 
 Cuando se ejecute, aplicar el estándar de apps iswc (piloto en PatyIA/app):
 harness separado de la app, demos JSON-driven con controles (JSON → prop/attr),

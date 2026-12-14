@@ -129,7 +129,7 @@ async function compilar() {
   writeFileSync(destino(MD, '.min.js'), md.outputFiles![0]!.text);
 
   // Contrato público para agentes y hosts Deno.
-  copyFileSync(join(ROOT, 'LLM-CDN.md'), join(OUT, 'LLM.md'));
+  copyFileSync(join(ROOT, 'agents', 'skills', 'llm-docs', 'README.md'), join(OUT, 'LLM.md'));
   mkdirSync(join(OUT, 'types'), { recursive: true });
   copyFileSync(join(SRC, 'docs.d.ts'), join(OUT, 'types', 'docs.d.ts'));
   copyFileSync(join(JS, 'dominio', 'iss-docs-piezas.ts'), destino(join(JS, 'dominio', 'iss-docs-piezas.ts')));
@@ -137,6 +137,8 @@ async function compilar() {
   await declaraciones();
   const docs = await compilarDocs();
   const plugin = publicarPlugin();
+  // El staging es temporal: no se queda en el disco (el autor, 11-dic-2026).
+  rmSync(STAGING, { recursive: true, force: true });
   return { modulos: modulos.length, planos: planos.length, hojas: scss.length + cssSueltos.length, docs, plugin };
 }
 

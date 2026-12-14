@@ -1,5 +1,5 @@
 /**
- * docs.test.ts — que los LLM.md no mientan.
+ * docs.test.ts — que los documentos de la skill `llm-docs` no mientan.
  *
  * Los MD de este repo son contrato, no adorno: un agente los lee y actúa. Un
  * MD desactualizado es peor que no tenerlo, porque se obedece igual. Este
@@ -27,21 +27,21 @@ const leerTs = (c) => readFileSync(fuente(c, 'ts'), 'utf8');
 /* ── Existencia y enlaces ───────────────────────────────────── */
 
 const PAGINAS = [
-  'LLM.md',
-  'src/LLM.md',
-  'src/js/LLM.md',
-  'src/js/components/LLM.md',
-  'src/js/components/docs/LLM.md',
-  'LLM-CDN.md',
-  'docs/LLM.md',
+  'agents/skills/llm-docs/SKILL.md',
+  'agents/skills/llm-docs/README.md',
+  'agents/skills/llm-docs/references/src.md',
+  'agents/skills/llm-docs/references/js.md',
+  'agents/skills/llm-docs/references/components.md',
+  'agents/skills/llm-docs/references/components-docs.md',
+  'agents/skills/llm-docs/references/docs-site.md',
 ];
 
-test('la jerarquía de LLM.md está completa', () => {
+test('la jerarquía de la skill llm-docs está completa', () => {
   const faltan = PAGINAS.filter((p) => !existsSync(join(ROOT, p)));
-  assert.deepEqual(faltan, [], `faltan páginas de documentación: ${faltan.join(', ')}`);
+  assert.deepEqual(faltan, [], `faltan páginas de la skill: ${faltan.join(', ')}`);
 });
 
-test('los enlaces relativos entre LLM.md resuelven a un archivo real', () => {
+test('los enlaces relativos entre las páginas de la skill resuelven a un archivo real', () => {
   // Un enlace roto en un MD que se lee por CDN no da 404 visible: el agente
   // simplemente no encuentra la página y se inventa el contrato.
   const rotos = [];
@@ -57,8 +57,8 @@ test('los enlaces relativos entre LLM.md resuelven a un archivo real', () => {
 
 /* ── El catálogo refleja el código ──────────────────────────── */
 
-test('el catálogo sw/LLM.md lista todos los componentes y ninguno de más', () => {
-  const catalogo = leer('src/js/components/docs/LLM.md');
+test('el catálogo de la skill lista todos los componentes y ninguno de más', () => {
+  const catalogo = leer('agents/skills/llm-docs/references/components-docs.md');
   const documentados = new Set(
     [...catalogo.matchAll(/^\| `<(docs-[a-z-]+)>`/gm)].map((m) => m[1]),
   );
@@ -78,7 +78,7 @@ test('la lista de componentes con #render() manual es exacta', () => {
     .filter((c) => !/crearComponente</.test(leerTs(c)))
     .sort();
 
-  for (const pagina of ['src/js/components/LLM.md', 'src/js/components/docs/LLM.md']) {
+  for (const pagina of ['agents/skills/llm-docs/references/components.md', 'agents/skills/llm-docs/references/components-docs.md']) {
     const texto = leer(pagina);
     const declarados = manualesReales.filter((c) => texto.includes(`\`${c}\``));
     assert.deepEqual(
@@ -117,7 +117,7 @@ test('base/componente.ts no reimplementa formatos que ya trae el kit', () => {
 });
 
 test('la deuda documentada frente al kit sigue siendo la que dice el MD', () => {
-  // La tabla de `src/LLM.md` admite tres barras de pestañas a mano. Si aparece
+  // La tabla de `references/src.md` admite tres barras de pestañas a mano. Si aparece
   // una cuarta, o si alguna se migra a `<iswc-tab-group>`, la tabla miente.
   const conTablist = componentes.filter((c) =>
     /role="tablist"/.test(leerTs(c)),
@@ -125,20 +125,20 @@ test('la deuda documentada frente al kit sigue siendo la que dice el MD', () => 
   assert.deepEqual(
     conTablist.sort(),
     ['docs-minidoc-code', 'docs-nav', 'docs-operation'],
-    'cambió qué componentes pintan pestañas a mano: actualiza la tabla de deuda en src/LLM.md',
+    'cambió qué componentes pintan pestañas a mano: actualiza la tabla de deuda en references/src.md',
   );
 
-  const deuda = leer('src/LLM.md');
-  assert.match(deuda, /iswc-tab-group/, 'src/LLM.md ya no documenta la deuda de pestañas');
+  const deuda = leer('agents/skills/llm-docs/references/src.md');
+  assert.match(deuda, /iswc-tab-group/, 'references/src.md ya no documenta la deuda de pestañas');
 });
 
 /* ── El inventario de tests se documenta solo ───────────────── */
 
-test('la tabla de testing de LLM.md nombra cada archivo de tests', () => {
-  const tabla = leer('LLM.md');
+test('la tabla de testing de la skill nombra cada archivo de tests', () => {
+  const tabla = leer('agents/skills/llm-docs/SKILL.md');
   const archivos = readdirSync(join(ROOT, 'agents', 'tests')).filter((f) => f.endsWith('.test.ts'));
   const sinFila = archivos.filter((f) => !tabla.includes(f));
-  assert.deepEqual(sinFila, [], `tests sin fila en la tabla de LLM.md: ${sinFila.join(', ')}`);
+  assert.deepEqual(sinFila, [], `tests sin fila en la tabla de la skill: ${sinFila.join(', ')}`);
 });
 
 test('los tests corren contra dist/cdn, no contra el fuente', () => {

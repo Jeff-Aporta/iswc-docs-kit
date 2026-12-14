@@ -2,7 +2,8 @@
 
 Visor de APIs InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
 
-Este archivo es el contrato **público** (CDN). El `LLM.md` de la raíz del repo es para quien edita el visor.
+Este archivo es el contrato **público** (CDN): el build lo copia a `dist/cdn/LLM.md`.
+El contrato de quien edita el visor vive en la skill `llm-docs` del repo.
 
 CDN (siempre por SHA de 40 hex publicado; nunca `@main`):
 

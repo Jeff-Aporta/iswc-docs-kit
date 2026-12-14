@@ -1,7 +1,7 @@
 /**
  * pie-palette.test.ts — el pie con la paleta y el modo en TODAS las páginas del visor.
  *
- *   W-PIE-01 el pie es el MISMO markup en todas las páginas de `view/` y `demo/`
+ *   W-PIE-01 el pie es el MISMO markup en todas las páginas de `view/` (vistas y playground)
  *   W-PIE-02 el pie trae los dos controles del kit (paleta y modo), no copias propias
  *   W-PIE-03 el pie se pinta con tokens `--iswc-*` y medidas en `em`
  *   W-PIE-04 los tags del kit que el pie necesita están declarados en `DOCS_KIT_TAGS`
@@ -14,7 +14,7 @@ import { DOCS_KIT_TAGS } from '../../src/js/kit-tags.ts';
 
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, '');
 
-/** Todas las páginas de `view/` y `demo/` (cualquier subcarpeta). */
+/** Todas las páginas de `view/` (cualquier subcarpeta, vistas y playground). */
 const paginas = (): string[] => {
   const salida: string[] = [];
   const caminar = (dir: string): void => {
@@ -26,7 +26,6 @@ const paginas = (): string[] => {
     }
   };
   caminar(join(ROOT, 'view'));
-  caminar(join(ROOT, 'demo'));
   return salida.sort();
 };
 
@@ -34,7 +33,7 @@ const leer = (rel: string): string => readFileSync(join(ROOT, rel), 'utf8');
 
 test('W-PIE-01 el pie es el mismo markup en todas las páginas', () => {
   const lista = paginas();
-  assert.ok(lista.length > 0, 'no hay páginas de view/ ni de demo/');
+  assert.ok(lista.length > 0, 'no hay páginas en view/');
   const piezas = lista.map((p) => {
     const m = leer(p).match(/<footer[\s\S]*?<\/footer>/);
     assert.ok(m, `${p} no tiene <footer>`);
