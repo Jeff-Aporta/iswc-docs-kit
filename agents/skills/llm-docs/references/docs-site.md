@@ -13,7 +13,7 @@ consumidor. Se publica tal cual (GitHub Pages) y se abre con `deno task serve` �
 `docs/index.html`.
 
 La **galería** (el playground con la ficha de cada componente y de cada vista)
-vive en `demo/`, en la raíz del repo: `demo/index.html` + `demo/manifest.json`.
+vive en `view/demo/`: `view/demo/index.html` + `view/demo/manifest.json`.
 Las páginas de aquí son las que se leen; las de allí son las que se prueban.
 
 Dos clases de página, y la distinción importa:
@@ -145,7 +145,7 @@ mirar: un diagrama sin pie obliga a adivinar qué se estaba señalando.
 
 ## Navegación
 
-- Índice y leyes del proyecto: [`../LLM.md`](../LLM.md)
-- Índice de `src`: [`../src/LLM.md`](../src/LLM.md)
-- Capa de pintado: [`../src/js/components/LLM.md`](../src/js/components/LLM.md)
-- Catálogo `docs-*`: [`../src/js/components/docs/LLM.md`](../src/js/components/docs/LLM.md)
+- Índice y leyes del proyecto: [`../SKILL.md`](../SKILL.md)
+- Índice de `src`: [`src.md`](src.md)
+- Capa de pintado: [`components.md`](components.md)
+- Catálogo `docs-*`: [`components-docs.md`](components-docs.md)

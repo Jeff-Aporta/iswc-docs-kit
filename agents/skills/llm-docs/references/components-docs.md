@@ -16,7 +16,7 @@ segunda familia que vivía en el plugin de interfaz: `iswc-doc-layout`, `iswc-do
 `iswc-md-docs-vault`). Sus fichas están en `docs-layout.md`, `docs-nav.md` y `docs-viewer.md`.
 
 Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
-[`../LLM.md`](../LLM.md). Leer eso **antes** que esta tabla.
+[`../SKILL.md`](../SKILL.md). Leer eso **antes** que esta tabla.
 
 ## Componentes
 
@@ -128,7 +128,7 @@ Dependencia interna: `_shared.ts` y nada más.
 
 - Delegar en el `is-*` que ya existe y confirmar su API en el `.md` del módulo.
 - Registrar el componente nuevo en los **cuatro** sitios: `index.html`,
-  `src/js/components/docs/all.ts`, `demo/manifest.json` (con la ficha `docs-x.json`) y
+  `src/js/components/docs/all.ts`, `view/demo/manifest.json` (con la ficha `docs-x.json`) y
   `docs/previews/docs-x.html`.
 - Escapar toda entrada del documento.
 
@@ -143,11 +143,11 @@ Dependencia interna: `_shared.ts` y nada más.
 
 ## Errores conocidos y prevención
 
-Los transversales están en [`../LLM.md`](../LLM.md). Los propios de esta capa:
+Los transversales están en [`../SKILL.md`](../SKILL.md). Los propios de esta capa:
 
 - **`docs-try` repintando entero** — le quitaba el foco al campo en cada tecla.
   Por eso reparte el repintado en zonas (URL, aviso, resultado).
-- **`docs-try` cuerpo `"null"` / picker MIME** — ver raíz `LLM.md` errores 17–18.
+- **`docs-try` cuerpo `"null"` / picker MIME** — ver `../SKILL.md` errores 17–18.
   `<iswc-file-input multiple>` sin `accept=`. No `type="file"` nativo.
 - **`docs-nav` repintando con cada tecla** — la búsqueda la escribe el usuario en
   ese mismo shadow. Ignora el cambio de `query` cuando viene solo.
@@ -159,7 +159,7 @@ Los transversales están en [`../LLM.md`](../LLM.md). Los propios de esta capa:
   `agents/tests/invariantes.test.ts`.
 - **Barras de pestañas a mano** (`docs-nav` secciones, `docs-operation` pestañas) —
   deuda conocida frente a `<iswc-tab-group>`, con su motivo en
-  [`../../../../LLM.md`](../../../../LLM.md). No es permiso para añadir una tercera.
+  [`../SKILL.md`](../SKILL.md). No es permiso para añadir una tercera.
 - **Títulos del índice minidoc en 2+ líneas** — el panel es estrecho; `.op-nombre`
   debe ser **una línea** con `overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap` (no `-webkit-line-clamp: 2`). El path debajo ya tenía
@@ -175,6 +175,6 @@ compartida de esta carpeta.
 
 ## Navegación
 
-- Capa de pintado: [`../LLM.md`](../LLM.md)
-- Índice de `src`: [`../../../LLM.md`](../../../LLM.md)
-- Leyes del repo: [`../../../../LLM.md`](../../../../LLM.md)
+- Capa de pintado: [`../SKILL.md`](../SKILL.md)
+- Índice de `src`: [`../SKILL.md`](../SKILL.md)
+- Leyes del repo: [`../SKILL.md`](../SKILL.md)

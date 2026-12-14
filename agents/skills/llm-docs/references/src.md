@@ -7,7 +7,7 @@ description: Índice de las fuentes del visor: qué hay en src/ y qué reglas ri
 
 Índice de las fuentes del visor. **Punto de entrada para cualquier agente que
 vaya a tocar este proyecto.** Las leyes del repo y la historia de errores viven
-en la raíz: [`../LLM.md`](../LLM.md). Lo que rompa cualquiera de los dos se
+en la skill: [`../SKILL.md`](../SKILL.md). Lo que rompa cualquiera de los dos se
 revierte.
 
 ## Qué es esto
@@ -23,17 +23,17 @@ No hay React, ni MUI, ni Babel, ni bundler. TypeScript → módulos ES planos.
 
 | Carpeta | Documento | Qué vive ahí |
 | --- | --- | --- |
-| `js/` | [js/LLM.md](js/LLM.md) | Dominio puro: sin DOM. Lo que decide **qué** se ve |
-| `js/components/` | [components/LLM.md](js/components/LLM.md) | Pintado: traduce esos datos a `is-*`. El **cómo** se ve |
-| `js/components/docs/` | [components/docs/LLM.md](js/components/docs/LLM.md) | Catálogo de los tags `docs-*` |
-| `../docs/` | [../docs/LLM.md](../docs/LLM.md) | Sitio documental: prosa + una página por `docs-*` |
-| — | [../LLM-CDN.md](../LLM-CDN.md) | Contrato **público** que el build copia a `dist/cdn/LLM.md` |
+| `js/` | [js.md](js.md) | Dominio puro: sin DOM. Lo que decide **qué** se ve |
+| `js/components/` | [components.md](components.md) | Pintado: traduce esos datos a `is-*`. El **cómo** se ve |
+| `js/components/docs/` | [components-docs.md](components-docs.md) | Catálogo de los tags `docs-*` |
+| `../docs/` | [docs-site.md](docs-site.md) | Sitio documental: prosa + una página por `docs-*` |
+| — | [../README.md](../README.md) | Contrato **público** que el build copia a `dist/cdn/LLM.md` |
 | `css/` | — | `app.css`: solo lo que vive en **light DOM** (el diálogo de confirmación) |
 | `types/` | — | `docs.d.ts`: tipos ambiente; el build los publica en `dist/cdn/types/` |
 
 `js/boot.js` y `js/hojas.js` son los dos únicos archivos en JavaScript plano:
 corren síncronos en `<head>`, antes de que exista ningún módulo. Ver
-[js/LLM.md](js/LLM.md).
+[js.md](js.md).
 
 ## La regla que manda sobre todas
 
@@ -44,7 +44,7 @@ por CDN. Antes de escribir HTML/CSS/JS propio para un botón, un diálogo, una
 tabla, un toast, un icono, un formato de fecha o de bytes:
 
 1. Buscar la intención en el [catálogo del kit](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/skills/is-webcomponents/catalog.md).
-2. Abrir el `LLM.md` de la categoría y el `.md` del módulo.
+2. Abrir el documento de la categoría y el `.md` del módulo.
 3. Confirmar props y eventos **en el MD**. No inferir la API desde el nombre.
 4. Usar el tag `is-*`. Los `docs-*` solo **traducen datos** del documento al kit.
 
@@ -67,7 +67,7 @@ funcione.
 | Qué | Kit | Por qué sigue a mano |
 | --- | --- | --- |
 | Barra de secciones de `docs-nav` | `<iswc-tab-group>` | Las pestañas no tienen panel: filtran una lista que pinta `docs-app`. Migrarlo obliga a paneles vacíos |
-| Pestañas de `docs-operation` | `<iswc-tab-group>` | El cuerpo se monta **al abrir** (ver «coste diferido» en `../LLM.md`); `iswc-tab-group` monta los tres paneles |
+| Pestañas de `docs-operation` | `<iswc-tab-group>` | El cuerpo se monta **al abrir** (ver «coste diferido» en `../SKILL.md`); `iswc-tab-group` monta los tres paneles |
 | Códigos de estado de `docs-minidoc-code` | `<iswc-tab-group>` | Son etiquetas de un solo panel que se repinta (200/400/429…), no tres paneles vivos. Con `iswc-tab-group` habría un panel por código y el JSON se montaría N veces para enseñar uno |
 | `adoptCss` de `_shared.ts` | `IsUi.adoptCss` (`helpers/ui`) | Ver abajo |
 
@@ -89,7 +89,7 @@ fila de esta tabla y del test que la vigila.
 Esto es una mejora sobre el kit, no una divergencia por comodidad. **Lo correcto
 a medio plazo es subirla a `helpers/ui` del kit** y dejar aquí solo la copia sin
 dependencia del CDN. Mientras tanto, `js/hojas.js` parchea los shadow roots que
-sí vienen del kit. Todo el detalle en [components/LLM.md](js/components/LLM.md).
+sí vienen del kit. Todo el detalle en [components.md](components.md).
 
 ## Flujo de datos, en una frase por capa
 
@@ -102,7 +102,7 @@ sí vienen del kit. Todo el detalle en [components/LLM.md](js/components/LLM.md)
 
 ## Qué hacer
 
-- Leer [`../LLM.md`](../LLM.md) antes de tocar nada.
+- Leer [`../SKILL.md`](../SKILL.md) antes de tocar nada.
 - Dominio sin DOM en `js/`, pintado en `components/`.
 - `props` por **propiedad**, nunca por atributo: llevan objetos y saltos de línea.
 - Toda entrada del documento pasa por `esc()` o por la plantilla `` html`` ``.
@@ -123,7 +123,7 @@ sí vienen del kit. Todo el detalle en [components/LLM.md](js/components/LLM.md)
 
 ## Navegación
 
-- Leyes, historia de errores y testing: [`../LLM.md`](../LLM.md)
+- Leyes, historia de errores y testing: [`../SKILL.md`](../SKILL.md)
 - Kit: [SKILL.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/skills/is-webcomponents/SKILL.md)
   · [catalog.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/skills/is-webcomponents/catalog.md)
   · [índice de componentes](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/specs/componentes.md)
