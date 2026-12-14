@@ -12,6 +12,17 @@ agents/tests/*.tmp
 tests/coverage/
 tests/.cache/
 
-# Staging de build (SCSS y declaraciones)
+# Temporales de los agentes y del build (nunca se versionan)
+.tmp/
 .tmp-scss/
 .tmp-dts/
+.cache/
+
+# Caché de herramientas de agentes
+.impeccable/
+
+# Capturas y artefactos de los agentes (salidas de auditorías y pruebas)
+**/.artifacts/
+**/.screenshots/
+agents/**/capturas/
+*.captura.png
