@@ -1,5 +1,5 @@
 /**
- * visor-embebido.test.ts — e2e en Chrome real (Stagehand `localBrowser`): un host quema el
+ * visor-embebido.test.ts — e2e en Chromium headless (Playwright, determinista): un host quema el
  * documento InSoft en la página y el visor lo pinta.
  *
  * QUÉ se prueba (caja negra): la página que un host como el ISS sirve en `GET /api/docs` —kit por
@@ -7,13 +7,13 @@
  * id="docs-doc">` pasado por la propiedad `.doc`— muestra el título del documento y sus
  * operaciones, sin pedir nada a la red para el documento.
  *
- * Requiere Chrome local y red hacia jsDelivr (el kit). No usa LLM: las comprobaciones son de DOM.
+ * Requiere Chromium de Playwright y red hacia jsDelivr (el kit). Sin IA: las comprobaciones son de DOM.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
-import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
+import { chromium } from 'playwright';
 
 const ROOT = join(import.meta.dirname!, '..', '..');
 const DOC = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'insoft-config.sample.json'), 'utf8'));
@@ -77,15 +77,13 @@ const TEXTO_PROFUNDO = `(() => {
 })()`;
 
 test('el visor embebido pinta el documento quemado por el host', { timeout: 120_000 }, async () => {
-  const browser = await localBrowser.launch({ headless: true });
-  // Stagehand adjunta el contexto del navegador; sin `model`: aquí no hace falta LLM.
-  const stagehand = await Stagehand.create({ browser });
+  const browser = await chromium.launch({ headless: true });
   try {
-    const [page] = await browser.context.pages();
-    await page!.goto(`${BASE}/api/docs`);
+    const page = await browser.newPage();
+    await page.goto(`${BASE}/api/docs`);
     let texto = '';
     for (let i = 0; i < 60; i++) {
-      texto = String(await page!.evaluate(TEXTO_PROFUNDO));
+      texto = String(await page.evaluate(TEXTO_PROFUNDO));
       if (texto.includes('Ver la configuración del sistema')) break;
       await new Promise((r) => setTimeout(r, 500));
     }
@@ -95,7 +93,6 @@ test('el visor embebido pinta el documento quemado por el host', { timeout: 120_
     assert.doesNotMatch(texto, /no es documento InSoft|no es válido/, 'el visor rechazó el documento');
     assert.deepEqual(pedidosDoc, [], 'con documento quemado el visor no debe pedirlo a la red');
   } finally {
-    await stagehand.close?.().catch(() => {});
     await browser.close();
     await servidor.shutdown();
   }
