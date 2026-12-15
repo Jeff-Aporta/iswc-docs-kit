@@ -42,12 +42,9 @@ test('buildIssDocsLlmViewHtml carga is-md-render y fetch LLM.md', () => {
   assert.match(html, /\/api\/LLM\.md/);
 });
 
-test('PatyIA is-swagger produce markdown no vacío', (t) => {
-  const dir = join(ROOT, '..', '..', '..', 'PatyIA', 'api', 'src', 'utils', 'system', 'is-swagger');
-  if (!existsSync(join(dir, 'docs__paths.json'))) {
-    t.skip('PatyIA no está al lado');
-    return;
-  }
+test('las piezas ISWC Docs producen markdown no vacío', () => {
+  const dir = process.env.ISS_DOCS_DIR || join(ROOT, 'agents', 'tests', 'fixtures', 'iss-docs');
+  assert.ok(existsSync(join(dir, 'docs__paths.json')), `faltan las piezas en ${dir}`);
   const md = issDocsToMarkdown({
     meta: JSON.parse(readFileSync(join(dir, 'docs__meta.json'), 'utf8')),
     paths: JSON.parse(readFileSync(join(dir, 'docs__paths.json'), 'utf8')),
