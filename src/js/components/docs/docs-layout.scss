@@ -40,14 +40,14 @@
   min-height: 0;
   /* El componente del kit expone estas variables para el divisor. Un divisor visible y con
      zona de agarre generosa: 1 px se ve fino pero es imposible de coger con el ratón. */
-  --divider-width: 10px;
-  --divider-hit-area: 14px;
+  --divider-width: 0.625em;
+  --divider-hit-area: 0.875em;
 }
 
 .split-interno {
   height: 100%;
-  --divider-width: 10px;
-  --divider-hit-area: 14px;
+  --divider-width: 0.625em;
+  --divider-hit-area: 0.875em;
 }
 
 .resto,

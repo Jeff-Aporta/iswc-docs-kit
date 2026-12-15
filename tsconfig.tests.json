@@ -12,5 +12,5 @@
   "exclude": [
     "agents/tests/visor-embebido.test.ts"
   ],
-  "//": "agents/tests/visor-embebido.test.ts corre bajo Deno (Deno.serve, Stagehand): lo revisa `deno check agents/tests/` en la task check."
+  "//": "agents/tests/visor-embebido.test.ts corre bajo Deno (Deno.serve, Playwright): lo revisa `deno check agents/tests/` en la task check."
 }
