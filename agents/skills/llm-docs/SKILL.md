@@ -614,6 +614,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
 | `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `view/demo/` es el playground con su catálogo |
 | `visor-embebido.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `sin-saltos.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
 | `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `invariantes.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |

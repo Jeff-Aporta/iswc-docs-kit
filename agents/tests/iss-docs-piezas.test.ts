@@ -1,6 +1,7 @@
 /**
  * Piezas JSON ISWC Docs vs `iss-docs-piezas.ts`.
- * Si existe el repo PatyIA en el disco (dev), valida los ficheros reales.
+ * Valida las piezas de la fixture hermetica (`agents/tests/fixtures/iss-docs`) o, con `ISS_DOCS_DIR`, las de un
+ * host real. Sin piezas la prueba es ROJA: un salto nunca cuenta como verde.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,8 +11,7 @@ import { join } from 'node:path';
 const ROOT = new URL('../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const { assertIssDocsPiezas } = await import('../../dist/cdn/js/dominio/iss-docs-piezas.js');
 
-const ISS = process.env.ISS_DOCS_DIR
-  || join(ROOT, '..', '..', '..', 'PatyIA', 'api', 'src', 'utils', 'system', 'is-swagger');
+const ISS = process.env.ISS_DOCS_DIR || join(ROOT, 'agents', 'tests', 'fixtures', 'iss-docs');
 
 test('assertIssDocsPiezas rechaza kind mezclado', () => {
   const errs = assertIssDocsPiezas({
@@ -22,11 +22,8 @@ test('assertIssDocsPiezas rechaza kind mezclado', () => {
   assert.ok(errs.some((m) => m.includes('paths.kind')));
 });
 
-test('piezas PatyIA is-swagger cumplen el contrato', (t) => {
-  if (!existsSync(join(ISS, 'docs__meta.json'))) {
-    t.skip('PatyIA/api no está al lado de iswc-docs');
-    return;
-  }
+test('las piezas ISWC Docs de la fixture cumplen el contrato', () => {
+  assert.ok(existsSync(join(ISS, 'docs__meta.json')), `faltan las piezas en ${ISS}`);
   const meta = JSON.parse(readFileSync(join(ISS, 'docs__meta.json'), 'utf8'));
   const paths = JSON.parse(readFileSync(join(ISS, 'docs__paths.json'), 'utf8'));
   const config = JSON.parse(readFileSync(join(ISS, 'docs__config.json'), 'utf8'));
