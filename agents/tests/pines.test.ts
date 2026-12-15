@@ -23,13 +23,19 @@ function archivos(): string[] {
   const walk = (p: string) => {
     for (const e of readdirSync(p, { withFileTypes: true })) {
       const q = join(p, e.name);
-      if (e.isDirectory()) { if (!SALTAR.has(e.name)) walk(q); } else if (EXT.test(e.name)) out.push(q);
+      if (e.isDirectory()) {
+        if (!SALTAR.has(e.name)) walk(q);
+      } else if (EXT.test(e.name)) out.push(q);
     }
   };
   for (const r of RAICES) {
     const p = join(RAIZ, r);
     if (!existsSync(p)) continue;
-    if (EXT.test(r)) out.push(p); else walk(p);
+    if (EXT.test(r)) {
+      out.push(p);
+    } else {
+      walk(p);
+    }
   }
   return out;
 }

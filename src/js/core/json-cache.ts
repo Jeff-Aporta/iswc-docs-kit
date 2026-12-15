@@ -15,11 +15,7 @@ export const JSON_CACHE_PREFIX = 'docs:json-cache:v1:';
 
 export type JsonCacheSource = 'cache' | 'network' | 'stale-cache';
 
-export type JsonCacheEntry = {
-  /** Epoch ms del último GET exitoso. */
-  fetchedAt: number;
-  data: unknown;
-};
+export type JsonCacheEntry = { /** Epoch ms del último GET exitoso. */ fetchedAt: number; data: unknown; };
 
 export type FetchJsonCachedResult = { data: unknown; source: JsonCacheSource; };
 

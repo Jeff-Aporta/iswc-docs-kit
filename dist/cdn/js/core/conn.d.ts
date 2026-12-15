@@ -36,8 +36,7 @@ export type DocsConn = {
     auto?: boolean;
     embed?: boolean;
     fixedServer?: boolean;
-    paths?: DocsConnPaths;
-    /** Documento único en bruto (InSoft config u OpenAPI). Si viene, no hay fetch a `paths.docs`. */
+    paths?: DocsConnPaths; /** Documento único en bruto (InSoft config u OpenAPI). Si viene, no hay fetch a `paths.docs`. */
     spec?: unknown;
     title?: string;
     icon?: string;

@@ -79,7 +79,7 @@ body {
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.1rem;
-  border: 1px solid var(--iswc-border-soft);
+  border: 0.0625em solid var(--iswc-border-soft);
   border-radius: 0.65rem;
   background: transparent;
   color: inherit;
@@ -115,7 +115,7 @@ body {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--iswc-border-soft);
+  border: 0.0625em solid var(--iswc-border-soft);
   border-radius: 0.85rem;
   background: var(--iswc-code-bg);
 }

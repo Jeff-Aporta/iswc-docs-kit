@@ -7,8 +7,7 @@
  */
 export declare function authHeaders(includeAuth?: boolean): Record<string, string>;
 export type DocsFetchOpts = Omit<RequestInit, 'headers'> & {
-    headers?: Record<string, string>;
-    /** `false` no adjunta el JWT (endpoints públicos). */
+    headers?: Record<string, string>; /** `false` no adjunta el JWT (endpoints públicos). */
     auth?: boolean;
 };
 export type DocsFetchResult = {

@@ -13,7 +13,6 @@ export declare const JSON_CACHE_TTL_MS: number;
 export declare const JSON_CACHE_PREFIX = "docs:json-cache:v1:";
 export type JsonCacheSource = 'cache' | 'network' | 'stale-cache';
 export type JsonCacheEntry = {
-    /** Epoch ms del último GET exitoso. */
     fetchedAt: number;
     data: unknown;
 };

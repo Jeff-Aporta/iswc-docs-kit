@@ -16,10 +16,8 @@
  */
 export declare const PARAM_DRIVER = "driver";
 export type DocsDriver = {
-    /** Tag del custom element que monta este driver. */
     id: 'docs-app' | 'docs-minidoc';
-    label: string;
-    /** Una línea para el `title` del selector: qué gana quien lo elige. */
+    label: string; /** Una línea para el `title` del selector: qué gana quien lo elige. */
     detalle: string;
 };
 export declare const DRIVERS: readonly DocsDriver[];

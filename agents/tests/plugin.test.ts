@@ -21,22 +21,7 @@ const ROOT = join(import.meta.dirname!, '../..');
 const DIST = join(ROOT, 'dist', 'cdn');
 const MANIFIESTO = join(DIST, 'plugin.json');
 
-type Manifiesto = {
-  schema: string;
-  app: string;
-  repo: string;
-  prefijo: string;
-  titulo?: string;
-  version?: string;
-  loader: string;
-  kit: { repo: string; sha: string };
-  tags: Record<string, string>;
-  deps: Record<string, string[]>;
-  hashes: Record<string, string>;
-  vistas: Record<string, { titulo?: string; ruta: string; tags: string[]; layout?: string }>;
-  layouts: Record<string, { titulo?: string; tags: string[] }>;
-  rutas: Record<string, string>;
-};
+type Manifiesto = { schema: string; app: string; repo: string; prefijo: string; titulo?: string; version?: string; loader: string; kit: { repo: string; sha: string }; tags: Record<string, string>; deps: Record<string, string[]>; hashes: Record<string, string>; vistas: Record<string, { titulo?: string; ruta: string; tags: string[]; layout?: string }>; layouts: Record<string, { titulo?: string; tags: string[] }>; rutas: Record<string, string>; };
 
 const manifiesto = (): Manifiesto => JSON.parse(readFileSync(MANIFIESTO, 'utf8')) as Manifiesto;
 const tagsEsperados = (): string[] => [...DOCS_TAGS, ...Object.values(VIEW_TAGS).flat()];

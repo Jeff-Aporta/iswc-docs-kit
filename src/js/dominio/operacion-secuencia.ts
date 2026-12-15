@@ -19,15 +19,7 @@ export type SequenceDiagram = { title: string; actors: SequenceActor[]; messages
 export type OperationSequence = { sequence: SequenceDiagram };
 
 /** La operación, en lo que el diagrama necesita saber de ella. */
-export type SequenceOperation = {
-  method: string;
-  path: string;
-  summary?: string;
-  controller?: string;
-  session?: boolean;
-  permission?: string;
-  responses?: Record<string, { description?: string }>;
-};
+export type SequenceOperation = { method: string; path: string; summary?: string; controller?: string; session?: boolean; permission?: string; responses?: Record<string, { description?: string }>; };
 
 /** Respuesta concreta del diagrama: código y su descripción. */
 function respuestasDe(op: SequenceOperation): Array<{ code: string; description: string }> {

@@ -9,16 +9,7 @@ import { adoptCss, precargarCss, define, html, emitir } from '../../base/compone
 import type { DocsOpTab } from '../../core/url-state.js';
 import './docs-operation.js';
 
-type Props = {
-  group: DocsGrupo | null;
-  spec: DocsSpec | null;
-  serverBase: string;
-  authEnabled: boolean;
-  docIndex: Record<string, string>;
-  /** `operationId` de la operación abierta, o vacío. */
-  opAbierta: string;
-  opTab: DocsOpTab;
-};
+type Props = { group: DocsGrupo | null; spec: DocsSpec | null; serverBase: string; authEnabled: boolean; docIndex: Record<string, string>; /** `operationId` de la operación abierta, o vacío. */ opAbierta: string; opTab: DocsOpTab; };
 
 class DocsTagGroup extends HTMLElement {
   #root: ShadowRoot;

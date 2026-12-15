@@ -21,13 +21,7 @@ import { CLAVE_DRIVER_LEGADO, driverActual } from './legado.js';
 export const PARAM_DRIVER = 'driver';
 const CLAVE_ALMACEN = 'docs:driver';
 
-export type DocsDriver = {
-  /** Tag del custom element que monta este driver. */
-  id: 'docs-app' | 'docs-minidoc';
-  label: string;
-  /** Una línea para el `title` del selector: qué gana quien lo elige. */
-  detalle: string;
-};
+export type DocsDriver = { /** Tag del custom element que monta este driver. */ id: 'docs-app' | 'docs-minidoc'; label: string; /** Una línea para el `title` del selector: qué gana quien lo elige. */ detalle: string; };
 
 export const DRIVERS: readonly DocsDriver[] = [
   { id: 'docs-app', label: 'Clásico', detalle: 'Lista por secciones; cada operación se despliega en su sitio' },

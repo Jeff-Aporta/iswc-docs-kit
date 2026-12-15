@@ -9,11 +9,7 @@
 
 import { crearComponente, define, html } from '../../base/componente.js';
 
-type Props = {
-  markdown: string;
-  /** Texto cuando no hay documentación. */
-  vacio: string;
-};
+type Props = { markdown: string; /** Texto cuando no hay documentación. */ vacio: string; };
 
 const DocsDoc = crearComponente<Props>(
   import.meta.url,
