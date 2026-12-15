@@ -11,8 +11,7 @@ type Props = {
     spec: DocsSpec | null;
     serverBase: string;
     authEnabled: boolean;
-    docIndex: Record<string, string>;
-    /** `operationId` de la operación abierta, o vacío. */
+    docIndex: Record<string, string>; /** `operationId` de la operación abierta, o vacío. */
     opAbierta: string;
     opTab: DocsOpTab;
 };

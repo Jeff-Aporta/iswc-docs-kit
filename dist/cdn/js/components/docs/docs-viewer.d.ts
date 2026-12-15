@@ -5,7 +5,7 @@
  * `conn` queda solo para demos / `?conn=`; PatyIA no lo usa.
  */
 import type { DocsConn } from '../../core/conn.js';
-import { type DocsDriver } from '../../core/driver.js';
+import type { DocsDriver } from '../../core/driver.js';
 import './docs-app.js';
 import './docs-minidoc.js';
 declare class DocsViewer extends HTMLElement {
