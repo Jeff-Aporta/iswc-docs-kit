@@ -26,3 +26,6 @@ tests/.cache/
 **/.screenshots/
 agents/**/capturas/
 *.captura.png
+
+# Caché local de herramientas de análisis (no se versiona)
+.serena/

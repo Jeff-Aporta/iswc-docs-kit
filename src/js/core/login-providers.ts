@@ -12,19 +12,10 @@ import type { DocsLoginOpts } from './auth.js';
 import { APP_LOGIN_ORQUESTADOR } from './legado.js';
 
 /** Petición de login ya resuelta por un proveedor. */
-export type DocsLoginRequest = {
-  endpoint: string;
-  headers: Record<string, string>;
-  body: Record<string, unknown>;
-};
+export type DocsLoginRequest = { endpoint: string; headers: Record<string, string>; body: Record<string, unknown>; };
 
 /** Contexto con que se invoca a cada proveedor. */
-export type DocsLoginProviderCtx = {
-  base: string;            // auth.loginUrl / serverBase ya resuelto (sin slash final)
-  username: string;
-  password: string;
-  opts: DocsLoginOpts;
-};
+export type DocsLoginProviderCtx = { base: string; /*auth.loginUrl / serverBase ya resuelto (sin slash final)*/ username: string; password: string; opts: DocsLoginOpts; };
 
 export type DocsLoginProvider = (ctx: DocsLoginProviderCtx) => DocsLoginRequest;
 

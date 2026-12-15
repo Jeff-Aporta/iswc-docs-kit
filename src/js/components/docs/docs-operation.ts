@@ -12,7 +12,8 @@
 import { adoptCss, precargarCss, define, html, emitir } from '../../base/componente.js';
 import { operationRequiresBearer, operationPermission, operationController, jsonPretty } from '../../dominio/openapi.js';
 import { buildOperationSequence } from '../../dominio/operacion-secuencia.js';
-import { OP_TAB_DEFAULT, type DocsOpTab } from '../../core/url-state.js';
+import { OP_TAB_DEFAULT } from '../../core/url-state.js';
+import type { DocsOpTab } from '../../core/url-state.js';
 import './docs-method.js';
 import './docs-path.js';
 import './docs-try.js';

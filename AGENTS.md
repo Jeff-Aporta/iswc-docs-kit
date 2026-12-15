@@ -33,6 +33,7 @@ capa; [`agents/skills/llm-docs/README.md`](agents/skills/llm-docs/README.md) es 
 | `docs/` | Sitio documental (HTML plano) |
 | `dist/cdn/` | Build versionado que se sirve por CDN (su `LLM.md` es la copia pública) |
 | `agents/scripts/` | Scripts de los agentes (build, vendor del kit) |
+| `agents/herramientas/` | Detector y codemods de las reglas de formato del autor (`deno task formato`) |
 | `agents/tests/` | Suite de pruebas del repo |
 | `agents/skills/` | Skills del repo (la `llm-docs`) |
 | `agents/specs/` | Planes y specs del repo |
@@ -43,7 +44,8 @@ capa; [`agents/skills/llm-docs/README.md`](agents/skills/llm-docs/README.md) es 
 deno task build        # build del visor a dist/cdn
 deno task check        # deno check + tsc --noEmit (src y tests)
 deno task test         # build + deno test (sin e2e)
-deno task test:all     # gate completo: pines + test + e2e
+deno task test:all     # gate completo: formato + pines + test + e2e
+deno task formato      # las tres reglas de formato del autor (falla solo si alguien las rompe)
 ```
 
 **Gate del repo**: `deno task test:all` (pesado: se lanza con `turno-pesado`).

@@ -102,12 +102,7 @@ export function assertIssDocsDocsResuelven(pathsDoc: unknown, catalogDoc: unknow
 }
 
 /** Lo que un host Deno pasa a `assertIssDocsPiezas` (ficheros o piezas vivas). */
-export type IssDocsPiezas = {
-  meta?: unknown;
-  paths?: unknown;
-  config?: unknown;
-  general?: unknown;
-};
+export type IssDocsPiezas = { meta?: unknown; paths?: unknown; config?: unknown; general?: unknown; };
 
 export function assertIssDocsPiezas(piezas: IssDocsPiezas): string[] {
   const e: string[] = [];

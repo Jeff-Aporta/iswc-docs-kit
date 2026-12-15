@@ -10,12 +10,10 @@
  */
 
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import { DRIVERS, driverMeta, readDriver, writeDriver, type DocsDriver } from '../../core/driver.js';
+import { DRIVERS, driverMeta, readDriver, writeDriver } from '../../core/driver.js';
+import type { DocsDriver } from '../../core/driver.js';
 
-type Props = {
-  /** Driver activo. Si va vacío se resuelve solo (URL → preferencia guardada → default). */
-  value: DocsDriver['id'] | '';
-};
+type Props = { /** Driver activo. Si va vacío se resuelve solo (URL → preferencia guardada → default). */ value: DocsDriver['id'] | ''; };
 
 const DocsDriverSwitch = crearComponente<Props>(
   import.meta.url,

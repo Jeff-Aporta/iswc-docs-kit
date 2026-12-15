@@ -3,7 +3,8 @@
  * Sin DOM. El HTML humano es `buildIssDocsLlmViewHtml` + `<iswc-md-render>`.
  */
 import { convertIsCodeToFences } from './postman-md.js';
-import { ISS_DOCS_METHODS, type IssDocsMethod } from './iss-docs-piezas.js';
+import { ISS_DOCS_METHODS } from './iss-docs-piezas.js';
+import type { IssDocsMethod } from './iss-docs-piezas.js';
 
 const FLOW_RE = /<(?:iswc-flowchart|iswc-sequence-diagram|iswc-er-diagram)\b[\s\S]*?<\/(?:iswc-flowchart|iswc-sequence-diagram|iswc-er-diagram)>/gi;
 const TAG_RE = /<\/?[a-z][\s\S]*?>/gi;
@@ -29,12 +30,7 @@ export function issDocToLlmMarkdown(md: string): string {
   return out.replace(/\n{3,}/g, '\n\n').trim();
 }
 
-type Piezas = {
-  info?: { title?: string; description?: string; version?: string };
-  paths?: Record<string, Record<string, Record<string, unknown>>>;
-  docs?: Record<string, string>;
-  general?: { titulo?: string; resumen?: string; secciones?: Array<{ titulo?: string; markdown?: string }> };
-};
+type Piezas = { info?: { title?: string; description?: string; version?: string }; paths?: Record<string, Record<string, Record<string, unknown>>>; docs?: Record<string, string>; general?: { titulo?: string; resumen?: string; secciones?: Array<{ titulo?: string; markdown?: string }> }; };
 
 function piezasFromInput(input: unknown): Piezas {
   if (!obj(input)) return {};
@@ -159,17 +155,7 @@ export function issDocsToMarkdown(input: unknown): string {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
-export type IssDocsLlmViewOpts = {
-  title?: string;
-  /** Href same-origin del markdown (p. ej. `/api/LLM.md`). */
-  llmMdHref?: string;
-  /** Raíz CDN del kit, con `/dist/cdn`. */
-  kitCdn: string;
-  kitPin?: string;
-  palette?: string;
-  /** Ruta del visor interactivo en el host; sin ella no se enlaza. */
-  visorHref?: string;
-};
+export type IssDocsLlmViewOpts = { title?: string; /** Href same-origin del markdown (p. ej. `/api/LLM.md`). */ llmMdHref?: string; /** Raíz CDN del kit, con `/dist/cdn`. */ kitCdn: string; kitPin?: string; palette?: string; /** Ruta del visor interactivo en el host; sin ella no se enlaza. */ visorHref?: string; };
 
 /** Página HTML: `<iswc-md-render>` pinta el GET /LLM.md. */
 export function buildIssDocsLlmViewHtml(opts: IssDocsLlmViewOpts): string {

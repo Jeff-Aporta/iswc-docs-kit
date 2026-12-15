@@ -9,13 +9,7 @@
 
 import { crearComponente, define, html } from '../../base/componente.js';
 
-type Props = {
-  value: string;
-  /** Alto máximo antes de hacer scroll interno. */
-  maxHeight: string;
-  /** Lenguaje de `<iswc-code>` (json | shell | curl | …). */
-  lang: string;
-};
+type Props = { value: string; /** Alto máximo antes de hacer scroll interno. */ maxHeight: string; /** Lenguaje de `<iswc-code>` (json | shell | curl | …). */ lang: string; };
 
 const DocsJson = crearComponente<Props>(
   import.meta.url,

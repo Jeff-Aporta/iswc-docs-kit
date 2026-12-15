@@ -7,7 +7,8 @@
 
 import { adoptCss, precargarCss, define, html } from '../../base/componente.js';
 import type { DocsConn } from '../../core/conn.js';
-import { driverMeta, readDriver, writeDriver, type DocsDriver } from '../../core/driver.js';
+import { driverMeta, readDriver, writeDriver } from '../../core/driver.js';
+import type { DocsDriver } from '../../core/driver.js';
 import './docs-app.js';
 import './docs-minidoc.js';
 

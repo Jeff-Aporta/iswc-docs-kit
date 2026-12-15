@@ -34,21 +34,9 @@ export const DEFAULT_CONN_PATHS = {
 
 export type DocsConnPathValue = string | false | null;
 
-export type DocsConnPaths = Partial<Record<keyof typeof DEFAULT_CONN_PATHS, DocsConnPathValue>> &
-  Record<string, DocsConnPathValue | undefined>;
+export type DocsConnPaths = Partial<Record<keyof typeof DEFAULT_CONN_PATHS, DocsConnPathValue>> & Record<string, DocsConnPathValue | undefined>;
 
-export type DocsConn = {
-  apiBase?: string;
-  auto?: boolean;
-  embed?: boolean;
-  fixedServer?: boolean;
-  paths?: DocsConnPaths;
-  /** Documento único en bruto (InSoft config u OpenAPI). Si viene, no hay fetch a `paths.docs`. */
-  spec?: unknown;
-  title?: string;
-  icon?: string;
-  [k: string]: unknown;
-};
+export type DocsConn = { apiBase?: string; auto?: boolean; embed?: boolean; fixedServer?: boolean; paths?: DocsConnPaths; /** Documento único en bruto (InSoft config u OpenAPI). Si viene, no hay fetch a `paths.docs`. */ spec?: unknown; title?: string; icon?: string; [k: string]: unknown; };
 
 /** `true` si el host desactivó el fetch del JSON de docs. */
 export function isDocsPathDisabled(paths: DocsConnPaths | undefined): boolean {
