@@ -55,10 +55,10 @@ function attrOf(attrs: string, name: string): string | null {
   return m ? (m[1] ?? m[2] ?? '') : null;
 }
 
-/** `<iswc-code lang="http" value="…">` / hijos → fence markdown. */
+/** `<iswc-code data-language="http" value="…">` / hijos → fence markdown. */
 export function convertIsCodeToFences(md: string): string {
   return String(md ?? '').replace(IS_CODE_RE, (_full, attrs: string, body: string) => {
-    const lang = attrOf(attrs, 'lang') || '';
+    const lang = attrOf(attrs, 'data-language') || attrOf(attrs, 'lang') || '';
     const valueAttr = attrOf(attrs, 'value');
     const code = (valueAttr != null ? decodeHtmlEntities(valueAttr) : String(body ?? ''))
       .replace(/^\n/, '')

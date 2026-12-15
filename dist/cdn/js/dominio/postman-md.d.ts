@@ -9,7 +9,7 @@
  */
 /** Tags de diagrama del kit que el export sabe rasterizar. */
 export declare const POSTMAN_DIAGRAM_TAGS: readonly ["iswc-flowchart", "iswc-sequence-diagram", "iswc-state-diagram", "iswc-block-diagram", "iswc-swimlane-diagram", "iswc-component-diagram", "iswc-class-diagram", "iswc-er-diagram", "iswc-mindmap", "iswc-gantt", "iswc-timeline", "iswc-org-chart", "iswc-journey-map", "iswc-sankey-diagram", "iswc-venn-diagram", "iswc-use-case-diagram", "iswc-quadrant-chart"];
-/** `<iswc-code lang="http" value="…">` / hijos → fence markdown. */
+/** `<iswc-code data-language="http" value="…">` / hijos → fence markdown. */
 export declare function convertIsCodeToFences(md: string): string;
 /** SVG del shadow → PNG data-URL con fondo transparente. */
 export declare function svgToTransparentPngDataUrl(svg: SVGSVGElement): Promise<string>;
