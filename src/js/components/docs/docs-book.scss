@@ -1,6 +1,6 @@
 @use "tokens" as t;
 @use "mixins" as m;
-@use "color" as c;
+@use "iswc-mixins" as core;
 /* Visor de documentación: índice de hojas · hoja · índice de la hoja.
 
    Los colores salen siempre de los tokens del kit (--iswc-*): el visor no
@@ -16,7 +16,7 @@
   color: var(--iswc-text);
   /* Variantes estándar: brand (por defecto) · neutral · success · warning ·
      danger · info · error. La paleta activa (data-palette) cambia el brand. */
-  @include c.variantes('iswc-docs-book');
+  @include core.variantes('iswc-docs-book');
 }
 
 .armazon {

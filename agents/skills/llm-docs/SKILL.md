@@ -227,7 +227,7 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
 ```html
 <script type="module">
   import { iswcLoader as L } from
-    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c3f0501e1764be498f43425eea7241fef80f009/dist/cdn/core/loader.min.mjs';
+    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@74677bd0d45344f47f9b19dfeb579b1c38651e81/dist/cdn/core/loader.min.mjs';
   import { DOCS_KIT_TAGS } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@d538cf564cc0210e75c9a195a349237f01a25310/dist/cdn/js/kit-tags.js';
   await L.load(...DOCS_KIT_TAGS);
@@ -370,13 +370,15 @@ piden tokens `--iswc-*` y la paleta decide el color. La paleta la elige `data-pa
 - **El `brand` es la familia principal**: `--iswc-brand`, `--iswc-brand-text`, `--iswc-brand-soft`,
   `--iswc-brand-soft-active`, `--iswc-color-brand-*`. `--iswc-accent` es `var(--iswc-color-brand)`.
 - **La lista de variantes es estándar en todos los componentes**: `brand` (por defecto), `neutral`,
-  `success`, `warning`, `danger`, `info`, `error`.
+  `text`, `success`, `warning`, `danger`, `info`, `error` (la del núcleo: `INTENT_VALUES`).
 
-En este plugin el contrato se resuelve en `src/styles/_color.scss` con `@mixin variantes($prefijo)`:
+El contrato lo define el NÚCLEO (`src/styles/_mixins.scss` del kit): el mixin `variantes($prefijo)`
 publica `--<prefijo>-color`, `--<prefijo>-color-soft` y `--<prefijo>-color-text` con los tokens
 canónicos del kit, y las variantes `[color="…"]` sobre el mismo prefijo. Un valor inválido cae en
-`brand` sin necesidad de JS (gana el default de `:host`). Un `docs-*` que lo use:
-`@use "color" as c;` y `@include c.variantes(iswc-docs-book);` dentro de `:host`.
+`brand` sin necesidad de JS (gana el default de `:host`). Este plugin NO lo reescribe: lo consume
+vendorizado al pin (`deno task vendor:scss` deja el parcial en
+`src/vendor/is-webcomponents/styles/_iswc-mixins.scss`), así que hay una sola fuente. Un `docs-*` que
+lo use: `@use "iswc-mixins" as core;` y `@include core.variantes('iswc-docs-book');` dentro de `:host`.
 
 Dos reglas que salen de ahí:
 
@@ -682,6 +684,8 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `invariantes.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
 | `api-viewer.test.ts` | El visor de API (este repo es su único dueño): contrato estricto del documento, flujo por endpoint y atributos heredados |
+| `docs-book.test.ts` | El visor de hojas markdown (`docs-book`): índice con buscador, estado `?s=`, índice de la hoja y scroll-spy |
+| `color-estandar.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
 
 El patrón de fallo de este stack es siempre el mismo: **el artefacto se genera
 bien y el contenido está mal**. Build verde, navegador contento, y el CSS no

@@ -72,7 +72,7 @@ function compilarScss(): string[] {
     if (basename(scss).startsWith('_')) continue; // parciales: solo se importan
     const css = sass.compile(scss, {
       style: 'expanded',
-      loadPaths: [dirname(scss), join(SRC, 'styles'), SRC],
+      loadPaths: [dirname(scss), join(SRC, 'styles'), join(SRC, 'vendor', 'is-webcomponents', 'styles'), SRC],
     }).css;
     const staged = join(STAGING, relative(ROOT, scss)).replace(/\.scss$/, '.css');
     mkdirSync(dirname(staged), { recursive: true });

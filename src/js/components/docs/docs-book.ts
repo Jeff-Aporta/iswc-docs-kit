@@ -55,13 +55,28 @@ interface Hoja {
   texto: string;
   /** El texto normalizado para buscar (se calcula una vez, se invalida si cambia). */
   norm?: string;
+  /** Título y ruta normalizados: se calculan una vez y no se repiten por pulsación. */
+  cab?: string;
 }
 
 interface Seccion {
   id: string;
   titulo: string;
   nivel: number;
-  el: HTMLElement;
+  /** El encabezado en el DOM; null si todavía se está pintando la hoja. */
+  el: HTMLElement | null;
+}
+
+/**
+ * Un botón de resultado con sus dos textos.
+ *
+ * Los botones se reusan de una búsqueda a otra: en una pulsación no se crea
+ * ni se tira ningún nodo, solo se cambia lo que pone.
+ */
+interface BotonResultado {
+  boton: HTMLButtonElement;
+  txt: HTMLElement;
+  ruta: HTMLElement;
 }
 
 /** El render del kit con el valor de la hoja y sus hooks de markdown. */
@@ -159,6 +174,28 @@ class DocsBook extends HTMLElement {
   #listaPintada = false;
   /** Posición de cada sección dentro del contenedor que scrollea. */
   #offsets: number[] = [];
+  /** Los nodos del índice completo: se construyen una vez y se mueven al pintar. */
+  #indiceNodos: HTMLElement[] = [];
+  /** Los nodos del índice por ruta, para refrescar el título al volver al índice. */
+  #itemsIndice = new Map<string, { boton: HTMLElement; txt: HTMLElement }>();
+  /** El índice completo ya está construido. */
+  #indiceListo = false;
+  /** Botones de resultado guardados para reusarlos. */
+  #poolResultado: BotonResultado[] = [];
+  /** Botones de resultado que están ahora en la lista. */
+  #visiblesResultado: BotonResultado[] = [];
+  /** La lista pintada de resultados: si no cambia, no se toca el DOM. */
+  #firmaResultado = '';
+  /** Puntuación por hoja para la consulta activa. */
+  #puntos = new Map<string, number>();
+  /** La consulta para la que vale la puntuación. */
+  #consultaPuntos = '';
+  /** Los términos de la consulta activa. */
+  #terminos: string[] = [];
+  /** Cuántos cuerpos se han bajado ya (para el progreso). */
+  #cuerposLeidos = 0;
+  /** Los encabezados de cada hoja, cacheados por ruta. */
+  #encabezadosHoja = new Map<string, Array<{ id: string; titulo: string; nivel: number }>>();
 
   constructor() {
     super();
@@ -351,25 +388,51 @@ class DocsBook extends HTMLElement {
     return texto;
   }
 
-  /** Carga el texto de las demás hojas para que la busca alcance el cuerpo. */
+  /**
+   * Carga el texto de las demás hojas para que la busca alcance el cuerpo.
+   *
+   * El cuerpo se normaliza al llegar, hoja a hoja: normalizar las setenta de
+   * golpe (528 KB) en un solo paso congela el hilo principal justo cuando el
+   * usuario está escribiendo. Cada hoja que llega repunta solo, así que los
+   * resultados se van afinando mientras se baja el resto.
+   */
   async #cargarCuerpo(): Promise<void> {
     if (this.#cuerpoCargado || this.#cuerpoCargando) return;
     this.#cuerpoCargando = true;
-    this.#pintarEstadoBusqueda();
     const cola = this.#hojas.filter((h) => !h.texto);
+    this.#cuerposLeidos = this.#hojas.length - cola.length;
+    this.#pintarEstadoBusqueda();
     const uno = async (): Promise<void> => {
       while (cola.length) {
         const hoja = cola.shift();
         if (!hoja) return;
         hoja.texto = await this.#leerTexto(hoja.ruta);
-        hoja.norm = undefined;
+        hoja.norm = sinAcentos(hoja.texto);
+        this.#cuerposLeidos++;
+        this.#anotarCuerpo(hoja);
       }
     };
     await Promise.all([uno(), uno(), uno(), uno()]);
     this.#cuerpoCargado = true;
     this.#cuerpoCargando = false;
-    if (this.#consulta.trim().length >= 2) this.#pintarIndice();
-    else this.#pintarEstadoBusqueda();
+    this.#anotarCuerpo();
+  }
+
+  /** Una hoja más con su cuerpo: repunta esa hoja y avisa del progreso. */
+  #anotarCuerpo(hoja?: Hoja): void {
+    if (hoja) {
+      this.#repuntar(hoja);
+      if (this.#consultaPuntos) this.#pintarResultado(this.#resultados(this.#consultaPuntos));
+    }
+    this.#pintarEstadoBusqueda();
+  }
+
+  /** Vuelve a puntuar una hoja: cambió su título o llegó su cuerpo. */
+  #repuntar(hoja: Hoja): void {
+    if (!this.#consultaPuntos) return;
+    const puntos = this.#puntuar(hoja, this.#terminos);
+    if (puntos >= 0) this.#puntos.set(hoja.ruta, puntos);
+    else this.#puntos.delete(hoja.ruta);
   }
 
   /* ── Abrir una hoja ───────────────────────────────────────── */
@@ -384,7 +447,12 @@ class DocsBook extends HTMLElement {
     this.#actual = hoja.ruta;
     const { meta, cuerpo } = frontmatter(texto);
     const titulo = String(meta.Titulo ?? meta.title ?? hoja.titulo);
-    hoja.titulo = titulo;
+    if (hoja.titulo !== titulo) {
+      hoja.titulo = titulo;
+      // El título pesa en la búsqueda: la cabecera normalizada ya no vale.
+      hoja.cab = undefined;
+      this.#repuntar(hoja);
+    }
     const md = this.#traducir(cuerpo, hoja.ruta);
     await this.#asegurar(['iswc-md-render']);
     const render = this.#root.querySelector('iswc-md-render') as RenderHoja | null;
@@ -584,31 +652,37 @@ class DocsBook extends HTMLElement {
 
   #pintarIndice(): void {
     const lista = this.#root.querySelector('.lista');
-    const resumen = this.#root.querySelector<HTMLElement>('.resumen');
     if (!lista) return;
     const q = sinAcentos(this.#consulta.trim());
     if (q.length >= 2) {
-      const resultados = this.#resultados(q);
-      lista.replaceChildren(
-        ...resultados.map((r) => {
-          const boton = document.createElement('button');
-          boton.className = 'resultado';
-          boton.type = 'button';
-          boton.dataset.ruta = r.hoja.ruta;
-          const txt = document.createElement('span');
-          txt.className = 'txt';
-          txt.textContent = r.hoja.titulo;
-          const ruta = document.createElement('span');
-          ruta.className = 'ruta';
-          ruta.textContent = r.hoja.ruta;
-          boton.append(txt, ruta);
-          return boton;
-        }),
-      );
+      this.#pintarResultado(this.#resultados(q));
       this.#listaPintada = false;
       this.#pintarEstadoBusqueda();
       return;
     }
+    if (!this.#indiceListo) this.#construirIndice();
+    // El título de una hoja cambia cuando se abre (frontmatter): el índice lo refleja.
+    for (const hoja of this.#hojas) {
+      const item = this.#itemsIndice.get(hoja.ruta);
+      if (item) item.txt.textContent = hoja.titulo;
+    }
+    this.#devolverResultadoAlPool();
+    lista.replaceChildren(...this.#indiceNodos);
+    this.#firmaResultado = '';
+    this.#listaPintada = true;
+    this.#pintarEstadoBusqueda();
+    this.#marcarActual();
+  }
+
+  /**
+   * Construye el índice completo una sola vez.
+   *
+   * Los nodos se quedan guardados: al volver del buscador al índice solo se
+   * mueven al DOM, no se vuelven a crear setenta botones.
+   */
+  #construirIndice(): void {
+    this.#indiceListo = true;
+    this.#itemsIndice.clear();
     const grupos = new Map<string, Hoja[]>();
     for (const hoja of this.#hojas) {
       const delGrupo = grupos.get(hoja.grupo) ?? [];
@@ -634,13 +708,62 @@ class DocsBook extends HTMLElement {
       details.append(summary, ...items);
       bloques.push(details);
     }
-    lista.replaceChildren(...bloques);
-    this.#listaPintada = true;
-    if (resumen) {
-      resumen.textContent = this.#hojas.length + ' hojas · ' + grupos.size + ' módulos';
-      resumen.hidden = false;
+    this.#indiceNodos = bloques;
+  }
+
+  /**
+   * Pinta los resultados reusando los botones.
+   *
+   * En una pulsación no se crea ningún nodo: se taken los que ya hay, se
+   * cambian su ruta y sus textos, y solo se toca el DOM si el conjunto ha
+   * cambiado de verdad.
+   */
+  #pintarResultado(resultados: Array<{ hoja: Hoja; puntos: number }>): void {
+    const lista = this.#root.querySelector('.lista');
+    if (!lista) return;
+    while (this.#visiblesResultado.length > resultados.length) {
+      const item = this.#visiblesResultado.pop();
+      if (!item) break;
+      item.boton.remove();
+      this.#poolResultado.push(item);
     }
-    this.#marcarActual();
+    while (this.#visiblesResultado.length < resultados.length) {
+      this.#visiblesResultado.push(this.#poolResultado.pop() ?? this.#botonResultado());
+    }
+    for (let i = 0; i < resultados.length; i++) {
+      const item = this.#visiblesResultado[i];
+      const resultado = resultados[i];
+      if (!item || !resultado) continue;
+      item.boton.dataset.ruta = resultado.hoja.ruta;
+      item.txt.textContent = resultado.hoja.titulo;
+      item.ruta.textContent = resultado.hoja.ruta;
+    }
+    const firma = resultados.map((r) => r.hoja.ruta).join('\u0000');
+    if (firma === this.#firmaResultado) return;
+    lista.replaceChildren(...this.#visiblesResultado.map((b) => b.boton));
+    this.#firmaResultado = firma;
+  }
+
+  /** Un botón de resultado nuevo (solo se crean hasta llenar el pool). */
+  #botonResultado(): BotonResultado {
+    const boton = document.createElement('button');
+    boton.className = 'resultado';
+    boton.type = 'button';
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    const ruta = document.createElement('span');
+    ruta.className = 'ruta';
+    boton.append(txt, ruta);
+    return { boton, txt, ruta };
+  }
+
+  /** Los botones de resultado vuelven al pool cuando se pinta el índice. */
+  #devolverResultadoAlPool(): void {
+    for (const item of this.#visiblesResultado) {
+      item.boton.remove();
+      this.#poolResultado.push(item);
+    }
+    this.#visiblesResultado = [];
   }
 
   /**
@@ -667,7 +790,7 @@ class DocsBook extends HTMLElement {
     if (this.#consulta.trim().length >= 2) {
       resumen.hidden = false;
       resumen.textContent = this.#cuerpoCargando
-        ? 'Buscando en el cuerpo de ' + this.#hojas.length + ' hojas...'
+        ? 'Buscando en el cuerpo de ' + this.#hojas.length + ' hojas... (' + this.#cuerposLeidos + '/' + this.#hojas.length + ')'
         : 'Resultados por titulo y cuerpo';
       return;
     }
@@ -685,32 +808,67 @@ class DocsBook extends HTMLElement {
     txt.className = 'txt';
     txt.textContent = hoja.titulo;
     boton.append(txt);
+    this.#itemsIndice.set(hoja.ruta, { boton, txt });
     return boton;
   }
 
-  /** Resultados de la búsqueda: el título pesa más que el cuerpo. */
+  /**
+   * Resultados de la búsqueda: el título pesa más que el cuerpo.
+   *
+   * La consulta activa se puntúa una sola vez y se guarda: mientras bajan los
+   * cuerpos solo se repunta la hoja que llega, no las setenta.
+   */
   #resultados(q: string): Array<{ hoja: Hoja; puntos: number }> {
     const terminos = q.split(/\s+/).filter(Boolean);
-    const salida: Array<{ hoja: Hoja; puntos: number }> = [];
-    for (const hoja of this.#hojas) {
-      const cabecera = sinAcentos(hoja.titulo + ' ' + hoja.ruta);
-      if (!hoja.texto) {
-        // El cuerpo aun no se ha pedido: solo cuenta el titulo.
-        if (!terminos.every((t) => cabecera.includes(t))) continue;
-        salida.push({ hoja, puntos: terminos.length * 10 });
-        continue;
+    if (q !== this.#consultaPuntos) {
+      this.#consultaPuntos = q;
+      this.#terminos = terminos;
+      this.#puntos.clear();
+      for (const hoja of this.#hojas) {
+        const puntos = this.#puntuar(hoja, terminos);
+        if (puntos >= 0) this.#puntos.set(hoja.ruta, puntos);
       }
-      if (hoja.norm === undefined) hoja.norm = sinAcentos(hoja.texto);
-      const cuerpo = hoja.norm;
-      if (!terminos.every((t) => cabecera.includes(t) || cuerpo.includes(t))) continue;
-      let puntos = 0;
-      for (const t of terminos) {
-        if (cabecera.includes(t)) puntos += 10;
-        puntos += this.#contar(cuerpo, t);
-      }
-      salida.push({ hoja, puntos });
     }
-    return salida.sort((a, b) => b.puntos - a.puntos).slice(0, 40);
+    const salida: Array<{ hoja: Hoja; puntos: number }> = [];
+    for (const [ruta, puntos] of this.#puntos) {
+      const hoja = this.#porRuta.get(ruta);
+      if (hoja) salida.push({ hoja, puntos });
+    }
+    salida.sort((a, b) => b.puntos - a.puntos);
+    return salida.slice(0, 40);
+  }
+
+  /**
+   * Puntos de una hoja para la consulta; -1 si no encaja.
+   *
+   * El cuerpo se recorre una vez por término: cuenta y busca en la misma
+   * pasada, sin arrays intermedios.
+   */
+  #puntuar(hoja: Hoja, terminos: string[]): number {
+    if (!terminos.length) return -1;
+    const cabecera = this.#cabeceraDe(hoja);
+    if (!hoja.texto) {
+      // El cuerpo aun no se ha pedido: solo cuenta el titulo.
+      if (!terminos.every((t) => cabecera.includes(t))) return -1;
+      return terminos.length * 10;
+    }
+    if (hoja.norm === undefined) hoja.norm = sinAcentos(hoja.texto);
+    const cuerpo = hoja.norm;
+    let puntos = 0;
+    for (const t of terminos) {
+      const enCabecera = cabecera.includes(t);
+      const apariciones = this.#contar(cuerpo, t);
+      if (!enCabecera && !apariciones) return -1;
+      if (enCabecera) puntos += 10;
+      puntos += apariciones;
+    }
+    return puntos;
+  }
+
+  /** Título y ruta normalizados: se calculan una vez por hoja. */
+  #cabeceraDe(hoja: Hoja): string {
+    if (hoja.cab === undefined) hoja.cab = sinAcentos(hoja.titulo + ' ' + hoja.ruta);
+    return hoja.cab;
   }
 
   /** Cuenta apariciones de un termino sin crear arrays intermedios. */
@@ -732,12 +890,35 @@ class DocsBook extends HTMLElement {
     }
   }
 
-  /** Espera a que el markdown pintado tenga encabezados con id. */
-  async #esperarSecciones(intentos = 40): Promise<void> {
-    for (let i = 0; i < intentos; i++) {
-      if (this.#encabezados().length) return;
-      await new Promise((r) => requestAnimationFrame(() => r(undefined)));
-    }
+  /**
+   * Espera a que el markdown pintado tenga encabezados con id.
+   *
+   * El render del kit pinta de forma sincrona, asi que lo normal es que los
+   * encabezados ya esten; si no, se espera la mutacion del shadow en vez de
+   * dar vueltas a requestAnimationFrame a ciegas (40 frames son 600 ms).
+   */
+  async #esperarSecciones(): Promise<void> {
+    if (this.#encabezados().length) return;
+    const render = this.#root.querySelector('iswc-md-render');
+    const raiz = render?.shadowRoot;
+    if (!raiz) return;
+    await new Promise<void>((resolver) => {
+      let terminado = false;
+      let temporizador: ReturnType<typeof setTimeout> | undefined;
+      const observador = new MutationObserver(() => {
+        if (this.#encabezados().length) fin();
+      });
+      const fin = (): void => {
+        if (terminado) return;
+        terminado = true;
+        observador.disconnect();
+        if (temporizador !== undefined) clearTimeout(temporizador);
+        resolver();
+      };
+      observador.observe(raiz, { childList: true, subtree: true });
+      temporizador = setTimeout(fin, 2000);
+      if (this.#encabezados().length) fin();
+    });
   }
 
   #encabezados(): Seccion[] {
@@ -757,7 +938,18 @@ class DocsBook extends HTMLElement {
   }
 
   #pintarSecciones(): void {
-    this.#secciones = this.#encabezados();
+    const vivos = this.#encabezados();
+    if (vivos.length) {
+      this.#secciones = vivos;
+      this.#encabezadosHoja.set(
+        this.#actual,
+        vivos.map((s) => ({ id: s.id, titulo: s.titulo, nivel: s.nivel })),
+      );
+    } else {
+      // El render todavia no ha pintado: se usa lo que ya se sabia de la hoja.
+      const cache = this.#encabezadosHoja.get(this.#actual) ?? [];
+      this.#secciones = cache.map((s) => ({ id: s.id, titulo: s.titulo, nivel: s.nivel, el: null }));
+    }
     const toc = this.#root.querySelector('.toc');
     if (!toc) return;
     if (!this.#secciones.length) {
@@ -882,7 +1074,7 @@ class DocsBook extends HTMLElement {
       return;
     }
     const base = scroller.getBoundingClientRect().top - scroller.scrollTop;
-    this.#offsets = this.#secciones.map((s) => s.el.getBoundingClientRect().top - base);
+    this.#offsets = this.#secciones.map((s) => (s.el ? s.el.getBoundingClientRect().top - base : Number.NaN));
   }
 
   #alRedimensionar = (): void => {
@@ -934,11 +1126,13 @@ class DocsBook extends HTMLElement {
     const seccion = this.#buscarSeccion(id);
     if (!seccion) return;
     const scroller = this.#scroller ?? this.#buscarScroller();
-    if (scroller) {
-      const delta = seccion.el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
-      scroller.scrollTo({ top: scroller.scrollTop + delta - 12, behavior: 'smooth' });
-    } else {
-      seccion.el.scrollIntoView({ block: 'start' });
+    if (seccion.el) {
+      if (scroller) {
+        const delta = seccion.el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        scroller.scrollTo({ top: scroller.scrollTop + delta - 12, behavior: 'smooth' });
+      } else {
+        seccion.el.scrollIntoView({ block: 'start' });
+      }
     }
     this.#seccionActiva = id;
     for (const enlace of Array.from(this.#root.querySelectorAll<HTMLElement>('.toc a'))) {

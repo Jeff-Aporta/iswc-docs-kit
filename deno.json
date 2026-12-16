@@ -38,6 +38,7 @@
     "formato": "node --test agents/herramientas/formato.test.mjs",
     "pin": "deno run -A src/vendor/is-webcomponents/tools/pin-update.mjs --raices=index.html,src,docs,view",
     "vendor:iswc": "deno run -A agents/scripts/vendor-iswc-tools.mjs",
+    "vendor:scss": "deno run -A agents/scripts/vendor-iswc-scss.ts",
     "test:e2e": "deno test -A --no-check agents/tests/visor-embebido.test.ts agents/tests/demo-playground.test.ts"
   }
 }
