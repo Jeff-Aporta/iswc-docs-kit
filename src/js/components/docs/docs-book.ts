@@ -25,6 +25,11 @@
  * Atributos: `brand` (lo que se ve en la cabecera), `main` (hoja inicial),
  * `base` (carpeta donde están las hojas; por defecto, la de la página),
  * `adjuntos` (mapa `prefijo:carpeta` para los embeds: `er:999-Adjuntos`).
+ * `color` es la variante estándar del kit: `brand` (por defecto) · `neutral` ·
+ * `success` · `warning` · `danger` · `info` · `error`. La paleta activa
+ * (`data-palette` en <html>) es la que da el color al `brand`; la variante
+ * solo decide qué familia se usa. El visor no pinta colores literales: los
+ * pide a los tokens del kit.
  *
  * Eventos: `docs-book-page` con { ruta, titulo } al abrir una hoja.
  */
@@ -48,6 +53,8 @@ interface Hoja {
   grupo: string;
   /** Markdown completo, para la búsqueda por texto. */
   texto: string;
+  /** El texto normalizado para buscar (se calcula una vez, se invalida si cambia). */
+  norm?: string;
 }
 
 interface Seccion {
@@ -140,10 +147,31 @@ class DocsBook extends HTMLElement {
   #peticion = 0;
   #pendienteScroll = false;
   #renderListo = false;
+  /** Texto ya leído, por ruta (no se pide dos veces la misma hoja). */
+  #textos = new Map<string, string>();
+  /** Lecturas en curso, por ruta (dos peticiones a la vez se comparten). */
+  #lecturas = new Map<string, Promise<string>>();
+  /** El cuerpo de las hojas ya se pidió (la búsqueda no tiene que bajarlo). */
+  #cuerpoCargado = false;
+  /** Una bajada del cuerpo está en marcha. */
+  #cuerpoCargando = false;
+  /** La lista completa de hojas ya está pintada (no hay que rehacerla). */
+  #listaPintada = false;
+  /** Posición de cada sección dentro del contenedor que scrollea. */
+  #offsets: number[] = [];
 
   constructor() {
     super();
     this.#root = this.attachShadow({ mode: 'open' });
+  }
+
+  /** El visor mira la variante para repintarla en el armazón. */
+  static get observedAttributes(): string[] {
+    return ['color'];
+  }
+
+  attributeChangedCallback(): void {
+    this.#sincronizarColor();
   }
 
   connectedCallback(): void {
@@ -153,6 +181,7 @@ class DocsBook extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    window.removeEventListener('resize', this.#alRedimensionar);
     this.#desuscribir?.();
     this.#desuscribir = null;
   }
@@ -196,7 +225,6 @@ class DocsBook extends HTMLElement {
     const ruta = this.#rutaInicial(typeof estado[PARAM_HOJA] === 'string' ? estado[PARAM_HOJA] : '');
     const ancla = typeof estado[PARAM_ANCLA] === 'string' ? estado[PARAM_ANCLA] : '';
     await this.#abrir(ruta, { push: false, ancla });
-    this.#cargarTextosEnSegundoPlano();
   }
 
   /** Lee la lista de hojas del <script type="application/json"> hijo. */
@@ -302,29 +330,46 @@ class DocsBook extends HTMLElement {
   async #leerTexto(ruta: string): Promise<string> {
     const embebida = this.#embebidas.get(ruta);
     if (embebida !== undefined) return embebida;
+    const guardado = this.#textos.get(ruta);
+    if (guardado !== undefined) return guardado;
+    const enCurso = this.#lecturas.get(ruta);
+    if (enCurso) return enCurso;
     const base = this.#base();
-    try {
-      const respuesta = await fetch(new URL(ruta, base));
-      if (!respuesta.ok) return '';
-      return await respuesta.text();
-    } catch {
-      return '';
-    }
+    const lectura = (async (): Promise<string> => {
+      try {
+        const respuesta = await fetch(new URL(ruta, base));
+        if (!respuesta.ok) return '';
+        return await respuesta.text();
+      } catch {
+        return '';
+      }
+    })();
+    this.#lecturas.set(ruta, lectura);
+    const texto = await lectura;
+    this.#lecturas.delete(ruta);
+    this.#textos.set(ruta, texto);
+    return texto;
   }
 
   /** Carga el texto de las demás hojas para que la busca alcance el cuerpo. */
-  async #cargarTextosEnSegundoPlano(): Promise<void> {
+  async #cargarCuerpo(): Promise<void> {
+    if (this.#cuerpoCargado || this.#cuerpoCargando) return;
+    this.#cuerpoCargando = true;
+    this.#pintarEstadoBusqueda();
     const cola = this.#hojas.filter((h) => !h.texto);
-    if (!cola.length) return;
     const uno = async (): Promise<void> => {
       while (cola.length) {
         const hoja = cola.shift();
         if (!hoja) return;
         hoja.texto = await this.#leerTexto(hoja.ruta);
+        hoja.norm = undefined;
       }
     };
     await Promise.all([uno(), uno(), uno(), uno()]);
-    if (this.#consulta) this.#pintarIndice();
+    this.#cuerpoCargado = true;
+    this.#cuerpoCargando = false;
+    if (this.#consulta.trim().length >= 2) this.#pintarIndice();
+    else this.#pintarEstadoBusqueda();
   }
 
   /* ── Abrir una hoja ───────────────────────────────────────── */
@@ -334,6 +379,7 @@ class DocsBook extends HTMLElement {
     if (!hoja) return;
     const token = ++this.#peticion;
     const texto = hoja.texto || (await this.#leerTexto(hoja.ruta));
+    hoja.texto = texto;
     if (token !== this.#peticion) return;
     this.#actual = hoja.ruta;
     const { meta, cuerpo } = frontmatter(texto);
@@ -347,8 +393,9 @@ class DocsBook extends HTMLElement {
       render.value = md;
     }
     this.#pintarCabecera(titulo);
-    this.#pintarIndice();
+    this.#pintarIndiceSiFalta();
     await this.#esperarSecciones();
+    this.#offsets = [];
     this.#conectarScroller();
     this.#pintarSecciones();
     this.#pintarPager();
@@ -501,6 +548,22 @@ class DocsBook extends HTMLElement {
       </docs-layout>
     `);
     adoptCss(this.#root, import.meta.url, 'docs-book');
+    this.#sincronizarColor();
+  }
+
+  /**
+   * Manda la variante al armazón.
+   *
+   * <docs-layout> vive en OTRO shadow root: no ve los atributos del host, así
+   * que el color hay que pasarlo a mano. Sin esto, el armazón se quedaría en
+   * la variante por defecto (brand) mientras el visor eligiese otra.
+   */
+  #sincronizarColor(): void {
+    const layout = this.#root.querySelector('docs-layout');
+    if (!layout) return;
+    const color = (this.getAttribute('color') ?? '').trim();
+    if (color) layout.setAttribute('color', color);
+    else layout.removeAttribute('color');
   }
 
   #pintarCabecera(titulo: string): void {
@@ -542,7 +605,8 @@ class DocsBook extends HTMLElement {
           return boton;
         }),
       );
-      if (resumen) resumen.hidden = true;
+      this.#listaPintada = false;
+      this.#pintarEstadoBusqueda();
       return;
     }
     const grupos = new Map<string, Hoja[]>();
@@ -571,11 +635,45 @@ class DocsBook extends HTMLElement {
       bloques.push(details);
     }
     lista.replaceChildren(...bloques);
+    this.#listaPintada = true;
     if (resumen) {
       resumen.textContent = this.#hojas.length + ' hojas · ' + grupos.size + ' módulos';
       resumen.hidden = false;
     }
     this.#marcarActual();
+  }
+
+  /**
+   * Repinta la lista solo cuando hace falta.
+   *
+   * Al abrir una hoja solo cambia cual esta marcada: rehacer los 70 botones
+   * del indice en cada apertura es trabajo tirado.
+   */
+  #pintarIndiceSiFalta(): void {
+    if (this.#listaPintada) this.#marcarActual();
+    else this.#pintarIndice();
+  }
+
+  /**
+   * El estado de la busqueda: hojas, modulos y si el cuerpo se esta bajando.
+   *
+   * El cuerpo de las hojas se pide al buscar, no al arrancar: son decenas de
+   * hojas y bajarlas todas antes de que el usuario escriba retrasa el arranque
+   * sin ganancia.
+   */
+  #pintarEstadoBusqueda(): void {
+    const resumen = this.#root.querySelector<HTMLElement>('.resumen');
+    if (!resumen) return;
+    if (this.#consulta.trim().length >= 2) {
+      resumen.hidden = false;
+      resumen.textContent = this.#cuerpoCargando
+        ? 'Buscando en el cuerpo de ' + this.#hojas.length + ' hojas...'
+        : 'Resultados por titulo y cuerpo';
+      return;
+    }
+    const modulos = new Set(this.#hojas.map((h) => h.grupo)).size;
+    resumen.hidden = false;
+    resumen.textContent = this.#hojas.length + ' hojas \u00b7 ' + modulos + ' modulos';
   }
 
   #itemHoja(hoja: Hoja): HTMLElement {
@@ -596,15 +694,35 @@ class DocsBook extends HTMLElement {
     const salida: Array<{ hoja: Hoja; puntos: number }> = [];
     for (const hoja of this.#hojas) {
       const cabecera = sinAcentos(hoja.titulo + ' ' + hoja.ruta);
-      const cuerpo = sinAcentos(hoja.texto);
+      if (!hoja.texto) {
+        // El cuerpo aun no se ha pedido: solo cuenta el titulo.
+        if (!terminos.every((t) => cabecera.includes(t))) continue;
+        salida.push({ hoja, puntos: terminos.length * 10 });
+        continue;
+      }
+      if (hoja.norm === undefined) hoja.norm = sinAcentos(hoja.texto);
+      const cuerpo = hoja.norm;
       if (!terminos.every((t) => cabecera.includes(t) || cuerpo.includes(t))) continue;
-      const puntos = terminos.reduce(
-        (n, t) => n + (cabecera.includes(t) ? 10 : 0) + (cuerpo.split(t).length - 1),
-        0,
-      );
+      let puntos = 0;
+      for (const t of terminos) {
+        if (cabecera.includes(t)) puntos += 10;
+        puntos += this.#contar(cuerpo, t);
+      }
       salida.push({ hoja, puntos });
     }
     return salida.sort((a, b) => b.puntos - a.puntos).slice(0, 40);
+  }
+
+  /** Cuenta apariciones de un termino sin crear arrays intermedios. */
+  #contar(texto: string, termino: string): number {
+    if (!termino) return 0;
+    let total = 0;
+    let desde = texto.indexOf(termino);
+    while (desde !== -1) {
+      total++;
+      desde = texto.indexOf(termino, desde + termino.length);
+    }
+    return total;
   }
 
   #marcarActual(): void {
@@ -732,10 +850,13 @@ class DocsBook extends HTMLElement {
   #marcarActiva(): void {
     const scroller = this.#scroller;
     if (!scroller || !this.#secciones.length) return;
-    const tope = scroller.getBoundingClientRect().top + 96;
+    if (this.#offsets.length !== this.#secciones.length) this.#calcularOffsets();
+    const arriba = scroller.scrollTop + 96;
     let activa = '';
-    for (const seccion of this.#secciones) {
-      if (seccion.el.getBoundingClientRect().top <= tope) activa = seccion.id;
+    for (let i = 0; i < this.#secciones.length; i++) {
+      const offset = this.#offsets[i];
+      const seccion = this.#secciones[i];
+      if (offset !== undefined && seccion && offset <= arriba) activa = seccion.id;
     }
     if (!activa) activa = this.#secciones[0]?.id ?? '';
     if (!activa || activa === this.#seccionActiva) return;
@@ -746,6 +867,36 @@ class DocsBook extends HTMLElement {
     }
     this.#escribirUrl({ [PARAM_ANCLA]: activa }, false);
   }
+
+  /**
+   * Posicion de cada seccion dentro del contenedor que scrollea.
+   *
+   * Medir con getBoundingClientRect en cada frame obliga al navegador a
+   * recalcular la disposicion: con una hoja larga son decenas de lecturas por
+   * frame. Se mide una vez y se vuelve a medir cuando cambia la hoja.
+   */
+  #calcularOffsets(): void {
+    const scroller = this.#scroller;
+    if (!scroller || !this.#secciones.length) {
+      this.#offsets = [];
+      return;
+    }
+    const base = scroller.getBoundingClientRect().top - scroller.scrollTop;
+    this.#offsets = this.#secciones.map((s) => s.el.getBoundingClientRect().top - base);
+  }
+
+  #alRedimensionar = (): void => {
+    if (this.#pendienteScroll) return;
+    this.#pendienteScroll = true;
+    const correr = (): void => {
+      this.#pendienteScroll = false;
+      this.#calcularOffsets();
+      this.#marcarActiva();
+    };
+    // Sin rAF (entornos sin DOM, pruebas) se sigue con un temporizador.
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(correr);
+    else setTimeout(correr, 16);
+  };
 
   #alDesplazar = (): void => {
     if (this.#pendienteScroll) return;
@@ -766,6 +917,7 @@ class DocsBook extends HTMLElement {
     if (this.#scroller) this.#scroller.removeEventListener('scroll', this.#alDesplazar);
     this.#scroller = scroller;
     if (scroller) scroller.addEventListener('scroll', this.#alDesplazar, { passive: true });
+    this.#offsets = [];
     this.#marcarActiva();
   }
 
@@ -808,6 +960,7 @@ class DocsBook extends HTMLElement {
     input?.addEventListener('input', () => {
       this.#consulta = input.value;
       this.#pintarIndice();
+      if (this.#consulta.trim().length >= 2) void this.#cargarCuerpo();
     });
     const lista = this.#root.querySelector('.lista');
     lista?.addEventListener('click', (ev) => {
@@ -854,6 +1007,7 @@ class DocsBook extends HTMLElement {
       },
       true,
     );
+    window.addEventListener('resize', this.#alRedimensionar);
     this.addEventListener('keydown', (ev) => {
       const teclado = ev as KeyboardEvent;
       if (teclado.key === '/' && !teclado.ctrlKey && !teclado.metaKey) {

@@ -49,7 +49,7 @@ Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
 | `<docs-minidoc>` | `conn` (o atributo JSON) | — | **Driver 2.** Shell de vistas: índice, operación, código |
 | `<docs-minidoc-view>` | `op`, `spec`, `grupo`, `serverBase`, `authEnabled`, `docMd` | `docs-need-login` | La operación entera como página de manual |
 | `<docs-minidoc-code>` | `op`, `spec`, `serverBase`, `requiereBearer` | — | Columna derecha: cURL y respuesta por código de estado |
-| `<docs-book>` | `brand`, `main`, `base`, `adjuntos`, `hojas`, `actual` | `docs-book-page` | Visor de hojas markdown: índice con buscador a la izquierda, la hoja en el centro y el índice de la hoja con scroll spy a la derecha; estado en `?s=` |
+| `<docs-book>` | `brand`, `main`, `base`, `adjuntos`, `color`, `hojas`, `actual` | `docs-book-page` | Visor de hojas markdown: índice con buscador a la izquierda, la hoja en el centro y el índice de la hoja con scroll spy a la derecha; estado en `?s=` |
 
 ### Los doce con `#render()` a mano
 

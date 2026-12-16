@@ -361,6 +361,30 @@ para no montarse sobre el pie.
 Los dos tags se declaran en `DOCS_KIT_TAGS` (`src/js/kit-tags.ts`): sin el tag en la lista el
 custom element no hace upgrade y el pie se queda mudo.
 
+## El color es un contrato: paleta y variantes
+
+Regla transversal (no solo del visor): **ningún componente se pinta con colores literales**. Todos
+piden tokens `--iswc-*` y la paleta decide el color. La paleta la elige `data-palette` en `<html>`
+(las 25 del kit más las que registre un plugin) y `data-theme` el tema claro/oscuro.
+
+- **El `brand` es la familia principal**: `--iswc-brand`, `--iswc-brand-text`, `--iswc-brand-soft`,
+  `--iswc-brand-soft-active`, `--iswc-color-brand-*`. `--iswc-accent` es `var(--iswc-color-brand)`.
+- **La lista de variantes es estándar en todos los componentes**: `brand` (por defecto), `neutral`,
+  `success`, `warning`, `danger`, `info`, `error`.
+
+En este plugin el contrato se resuelve en `src/styles/_color.scss` con `@mixin variantes($prefijo)`:
+publica `--<prefijo>-color`, `--<prefijo>-color-soft` y `--<prefijo>-color-text` con los tokens
+canónicos del kit, y las variantes `[color="…"]` sobre el mismo prefijo. Un valor inválido cae en
+`brand` sin necesidad de JS (gana el default de `:host`). Un `docs-*` que lo use:
+`@use "color" as c;` y `@include c.variantes(iswc-docs-book);` dentro de `:host`.
+
+Dos reglas que salen de ahí:
+
+- Si un componente acepta `color`, publica además **sus propios tokens** (`--iswc-<tag>-color*`)
+  con el token canónico como fallback, para poder afinarlo sin reescribir el componente.
+- `docs-layout` va en otro shadow root y no ve los atributos de quien lo usa: el visor (`docs-book`)
+  le pasa la variante a mano (`#sincronizarColor()`).
+
 ## Catálogo `is-*` (qué usar en cada sitio)
 
 Regla: si el kit tiene el componente, se usa; si no, HTML nativo plano

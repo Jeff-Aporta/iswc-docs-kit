@@ -80,6 +80,7 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
 | `main` | Hoja inicial (si la URL no pide otra). |
 | `base` | Carpeta donde están las hojas; por defecto, la de la página. |
 | `adjuntos` | Mapa `prefijo:carpeta` para los embeds: `er:999-Adjuntos`. |
+| `color` | Variante estándar del kit: `brand` (por defecto), `neutral`, `success`, `warning`, `danger`, `info`, `error`. |
 
 ### Métodos
 
@@ -108,3 +109,12 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
   kit no sirve aquí porque no cruza shadow roots y los encabezados viven dentro del shadow del
   render.
 - Los bloques de código los pinta el kit: `<iswc-code>` con botón de copiar.
+- **No pinta colores literales.** Pide tokens al kit y deja la paleta decidir:
+  `data-palette` en `<html>` elige la paleta (el `brand` es su familia de color) y
+  `data-theme` el tema claro/oscuro. El atributo `color` elige la familia
+  (`brand` por defecto) y se resuelve a `--iswc-brand-soft`/`--iswc-brand-text` y
+  compañía. El visor publica además `--iswc-docs-book-color`,
+  `--iswc-docs-book-color-soft` y `--iswc-docs-book-color-text` para afinarlos
+  desde CSS.
+- El `<docs-layout>` de dentro va en otro shadow root: no ve los atributos del
+  host, así que el visor le pasa la variante a mano.

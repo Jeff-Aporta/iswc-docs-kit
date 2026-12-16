@@ -1,4 +1,5 @@
 @use "tokens" as t;
+@use "color" as c;
 /* Armazón de tres zonas: índice · contenido · código.
 
    Los umbrales de las media queries repiten los de docs-layout.ts a propósito: el CSS decide
@@ -12,6 +13,8 @@
   overflow: hidden;
   background: var(--iswc-bg);
   color: var(--iswc-text);
+  /* Mismas variantes que el resto del kit: brand por defecto. */
+  @include c.variantes('iswc-docs-layout');
 }
 
 /* ── Cabecera ─────────────────────────────────────────────── */

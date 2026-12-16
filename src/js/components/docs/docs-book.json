@@ -17,6 +17,10 @@
           "kind": "code",
           "code": "<docs-book brand=\"DER\" main=\"README.md\">\n  <script type=\"application/json\">\n    [\"README.md\", \"010-General/010-Arquitectura.md\"]\n  </script>\n</docs-book>",
           "lang": "html"
+        },
+        {
+          "kind": "html",
+          "html": "<p>El visor no pinta colores literales: pide tokens al kit. La paleta activa (<code>data-palette</code>) da el color al <code>brand</code> y el atributo <code>color</code> elige la familia: <code>brand</code> (por defecto), <code>neutral</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code> o <code>error</code>.</p>"
         }
       ]
     }

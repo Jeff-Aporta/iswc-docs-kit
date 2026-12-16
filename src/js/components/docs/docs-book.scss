@@ -1,5 +1,6 @@
 @use "tokens" as t;
 @use "mixins" as m;
+@use "color" as c;
 /* Visor de documentación: índice de hojas · hoja · índice de la hoja.
 
    Los colores salen siempre de los tokens del kit (--iswc-*): el visor no
@@ -13,6 +14,9 @@
   overflow: hidden;
   font-family: var(--iswc-sans);
   color: var(--iswc-text);
+  /* Variantes estándar: brand (por defecto) · neutral · success · warning ·
+     danger · info · error. La paleta activa (data-palette) cambia el brand. */
+  @include c.variantes('iswc-docs-book');
 }
 
 .armazon {
@@ -29,7 +33,7 @@
 
 .marca {
   font-weight: 650;
-  color: var(--iswc-brand-text);
+  color: var(--iswc-docs-book-color-text);
 }
 
 .marca:empty {
@@ -122,9 +126,9 @@
 }
 
 .item[aria-current="page"] {
-  border-inline-start-color: var(--iswc-brand-text);
-  background: var(--iswc-brand-soft);
-  color: var(--iswc-brand-text);
+  border-inline-start-color: var(--iswc-docs-book-color-text);
+  background: var(--iswc-docs-book-color-soft);
+  color: var(--iswc-docs-book-color-text);
 }
 
 .resultado .ruta {
@@ -196,7 +200,7 @@
 }
 
 .toc .seccion[aria-current="location"] {
-  border-inline-start-color: var(--iswc-brand-text);
-  background: var(--iswc-brand-soft);
-  color: var(--iswc-brand-text);
+  border-inline-start-color: var(--iswc-docs-book-color-text);
+  background: var(--iswc-docs-book-color-soft);
+  color: var(--iswc-docs-book-color-text);
 }
