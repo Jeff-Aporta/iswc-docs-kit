@@ -227,12 +227,15 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
 ```html
 <script type="module">
   import { iswcLoader as L } from
-    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c3f0501e1764be498f43425eea7241fef80f009/dist/cdn/core/loader.min.js';
+    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c3f0501e1764be498f43425eea7241fef80f009/dist/cdn/core/loader.min.mjs';
   import { DOCS_KIT_TAGS } from
-    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/js/kit-tags.js';
+    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@d538cf564cc0210e75c9a195a349237f01a25310/dist/cdn/js/kit-tags.js';
   await L.load(...DOCS_KIT_TAGS);
 </script>
 ```
+
+El loader se importa como `loader.min.mjs` (el kit publica esa ruta; `loader.min.js` no existe)
+y los pines son **SHA de 40 hex**: `@main` es un puntero mutable y rompe la reproducibilidad.
 
 ### Inventario: los tags que usa el visor
 
