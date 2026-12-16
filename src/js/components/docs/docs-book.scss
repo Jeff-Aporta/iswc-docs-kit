@@ -1,0 +1,202 @@
+@use "tokens" as t;
+@use "mixins" as m;
+/* Visor de documentación: índice de hojas · hoja · índice de la hoja.
+
+   Los colores salen siempre de los tokens del kit (--iswc-*): el visor no
+   inventa superficies. El armazón de tres zonas es <docs-layout>; aquí solo
+   se pinta lo que va dentro de sus ranuras. */
+
+:host {
+  display: block;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--iswc-sans);
+  color: var(--iswc-text);
+}
+
+.armazon {
+  block-size: 100%;
+}
+
+/* ── Cabecera ─────────────────────────────────────────────── */
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: t.esp(2);
+  min-inline-size: 0;
+}
+
+.marca {
+  font-weight: 650;
+  color: var(--iswc-brand-text);
+}
+
+.marca:empty {
+  display: none;
+}
+
+.titulo {
+  min-inline-size: 0;
+  @include m.una-linea;
+  color: var(--iswc-text);
+}
+
+.hueco {
+  flex: 1 1 auto;
+}
+
+/* ── Índice de hojas ──────────────────────────────────────── */
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: t.esp(2);
+  min-block-size: 0;
+}
+
+.buscar input {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: t.esp(2) t.esp(3);
+  border: 1px solid var(--iswc-border);
+  border-radius: t.radio(sm);
+  background: var(--iswc-bg-elev);
+  color: var(--iswc-text);
+  font: inherit;
+}
+
+.buscar input:focus-visible {
+  outline: 2px solid var(--iswc-accent);
+  outline-offset: 1px;
+}
+
+.resumen {
+  margin: 0;
+  color: var(--iswc-text-dim);
+  font-size: 0.875em;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.grupo > summary {
+  display: flex;
+  align-items: center;
+  gap: t.esp(2);
+  padding-block: t.esp(2);
+  cursor: pointer;
+  color: var(--iswc-text-soft);
+  font-weight: 600;
+  font-size: 0.9375em;
+}
+
+.cuenta {
+  margin-inline-start: auto;
+  color: var(--iswc-text-dim);
+  font-weight: 400;
+}
+
+.item,
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  inline-size: 100%;
+  padding: t.esp(2) t.esp(3);
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-radius: t.radio(sm);
+  background: transparent;
+  color: var(--iswc-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.item:hover,
+.resultado:hover {
+  background: var(--iswc-bg-elev);
+}
+
+.item[aria-current="page"] {
+  border-inline-start-color: var(--iswc-brand-text);
+  background: var(--iswc-brand-soft);
+  color: var(--iswc-brand-text);
+}
+
+.resultado .ruta {
+  color: var(--iswc-text-dim);
+  font-size: 0.8125em;
+}
+
+/* ── Hoja ─────────────────────────────────────────────────── */
+.centro {
+  display: flex;
+  flex-direction: column;
+  gap: t.esp(6);
+}
+
+.hoja {
+  display: block;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: t.esp(2);
+  padding-block-start: t.esp(3);
+  border-block-start: 1px solid var(--iswc-border-soft);
+}
+
+/* ── Índice de la hoja ────────────────────────────────────── */
+.fin {
+  display: flex;
+  flex-direction: column;
+  gap: t.esp(2);
+}
+
+.rotulo {
+  margin: 0;
+  color: var(--iswc-text-dim);
+  font-size: 0.8125em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.toc .seccion {
+  padding: t.esp(1) t.esp(2);
+  border-inline-start: 2px solid transparent;
+  border-radius: t.radio(sm);
+  color: var(--iswc-text-soft);
+  text-decoration: none;
+}
+
+.toc .seccion:hover {
+  background: var(--iswc-bg-elev);
+  color: var(--iswc-text);
+}
+
+.toc .seccion.n3 {
+  padding-inline-start: t.esp(5);
+  font-size: 0.9375em;
+}
+
+.toc .seccion.n4 {
+  padding-inline-start: t.esp(8);
+  font-size: 0.9375em;
+}
+
+.toc .seccion[aria-current="location"] {
+  border-inline-start-color: var(--iswc-brand-text);
+  background: var(--iswc-brand-soft);
+  color: var(--iswc-brand-text);
+}

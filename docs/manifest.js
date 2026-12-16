@@ -30,6 +30,7 @@ const componentes = [
   { tag: "docs-viewer", title: "Envoltura de drivers", page: "previews/docs-viewer.html", category: "shell" },
   { tag: "docs-driver-switch", title: "Selector de vista", page: "previews/docs-driver-switch.html", category: "shell" },
   { tag: "docs-layout", title: "Armaz\xF3n de 3 zonas", page: "previews/docs-layout.html", category: "shell" },
+  { tag: "docs-book", title: "Visor de hojas", page: "previews/docs-book.html", category: "shell" },
   { tag: "docs-minidoc", title: "Visor por vistas", page: "previews/docs-minidoc.html", category: "minidoc" },
   { tag: "docs-minidoc-view", title: "Ficha de operaci\xF3n", page: "previews/docs-minidoc-view.html", category: "minidoc" },
   { tag: "docs-minidoc-code", title: "Petici\xF3n y respuesta", page: "previews/docs-minidoc-code.html", category: "minidoc" }

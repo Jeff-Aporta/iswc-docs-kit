@@ -56,7 +56,7 @@
   padding: t.esp(3) t.esp(4);
   border: 1px solid var(--iswc-border);
   border-radius: t.radio(lg);
-  background: var(--iswc-surface-2);
+  background: var(--iswc-bg-soft);
   margin-bottom: t.esp(8);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--iswc-text) 4%, transparent);
   docs-path {
@@ -82,7 +82,7 @@
     padding: t.esp(5);
     border: 1px solid var(--iswc-border);
     border-radius: t.radio(lg);
-    background: color-mix(in srgb, var(--iswc-surface-2) 88%, transparent);
+    background: color-mix(in srgb, var(--iswc-bg-soft) 88%, transparent);
   }
   &:has(docs-doc) .bloque-titulo {
     border-bottom-color: color-mix(in srgb, var(--iswc-border) 80%, transparent);

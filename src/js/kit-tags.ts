@@ -72,6 +72,7 @@ export const DOCS_TAGS = [
   'docs-doc-reload',
   'docs-doc-actions',
   'docs-layout',
+  'docs-book',
   'docs-driver-switch',
   'docs-viewer',
 ] as const;

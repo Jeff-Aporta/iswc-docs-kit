@@ -45,6 +45,7 @@ await import('./docs-minidoc.js');
 
 // Armazon de tres zonas y selector de presentacion, compartidos por los dos drivers.
 await import('./docs-layout.js');
+await import('./docs-book.js');
 await import('./docs-driver-switch.js');
 
 // Envoltura que monta uno u otro.

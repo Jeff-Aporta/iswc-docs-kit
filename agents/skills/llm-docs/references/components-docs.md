@@ -3,7 +3,7 @@ title: catálogo docs para LLM
 description: Catálogo de los componentes docs-*: qué concepto del documento traduce cada uno.
 ---
 
-# `sw` para LLM — catálogo
+# Catálogo `docs` para LLM
 
 ## Propósito
 
@@ -49,12 +49,14 @@ Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
 | `<docs-minidoc>` | `conn` (o atributo JSON) | — | **Driver 2.** Shell de vistas: índice, operación, código |
 | `<docs-minidoc-view>` | `op`, `spec`, `grupo`, `serverBase`, `authEnabled`, `docMd` | `docs-need-login` | La operación entera como página de manual |
 | `<docs-minidoc-code>` | `op`, `spec`, `serverBase`, `requiereBearer` | — | Columna derecha: cURL y respuesta por código de estado |
+| `<docs-book>` | `brand`, `main`, `base`, `adjuntos`, `hojas`, `actual` | `docs-book-page` | Visor de hojas markdown: índice con buscador a la izquierda, la hoja en el centro y el índice de la hoja con scroll spy a la derecha; estado en `?s=` |
 
-### Los once con `#render()` a mano
+### Los doce con `#render()` a mano
 
 `docs-app`, `docs-nav`, `docs-auth`, `docs-operation`, `docs-tag-group`, `docs-try`,
-`docs-viewer`, `docs-layout`, `docs-minidoc`, `docs-minidoc-view`, `docs-minidoc-code`. Los
-demás usan `crearComponente`. Cada uno de los seis debe llamar
+`docs-viewer`, `docs-layout`, `docs-minidoc`, `docs-minidoc-view`, `docs-minidoc-code`,
+`docs-book`. Los
+demás usan `crearComponente`. Cada uno de los doce debe llamar
 `adoptCss(this.#root, import.meta.url)` al final de **cada** salida del render y
 `precargarCss(import.meta.url)` junto al `define(...)`. Guardián:
 `agents/tests/invariantes.test.ts`.

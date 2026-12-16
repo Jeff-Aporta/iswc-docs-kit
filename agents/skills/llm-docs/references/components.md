@@ -48,10 +48,11 @@ de `adoptCss(shadow, import.meta.url)`: de `docs-x.js` deriva `docs-x.css`.
 del CSS (adopción y precarga).
 
 **`#render()` a mano** — solo cuando repintar entero rompería algo: el foco del
-usuario, una animación o el coste diferido. Son once: `docs-app`, `docs-nav`,
+usuario, una animación o el coste diferido. Son doce: `docs-app`, `docs-nav`,
 `docs-auth`, `docs-operation`, `docs-tag-group`, `docs-try`, la envoltura `docs-viewer`, el
-armazón `docs-layout`, y los tres del driver de vistas — `docs-minidoc`,
-`docs-minidoc-view`, `docs-minidoc-code`. Estos deben, además:
+armazón `docs-layout`, los tres del driver de vistas — `docs-minidoc`,
+`docs-minidoc-view`, `docs-minidoc-code` — y el visor de hojas `docs-book`.
+Estos deben, además:
 
 - `adoptCss(this.#root, import.meta.url)` al final de **cada** salida del render;
 - `precargarCss(import.meta.url)` junto al `define(...)`.

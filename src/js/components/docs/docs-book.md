@@ -1,0 +1,110 @@
+---
+tag: docs-book
+tags:
+  - docs-book
+category: shell
+status: public
+source: ./docs-book.ts
+style: ./docs-book.scss
+preview: ./docs-book.json
+---
+# `<docs-book>`
+
+## Propósito
+
+El visor de documentación en markdown. Es el dueño de la lectura: el índice de hojas a la
+izquierda, la hoja en el centro y el índice de la hoja a la derecha.
+
+El armazón de tres zonas es `<docs-layout>` (de este mismo plugin) y el markdown lo pinta
+`<iswc-md-render>` del kit. Aquí solo se decide qué se ve, cómo se navega y qué se recuerda.
+
+## Cuándo usarlo
+
+- Un repo o una carpeta de hojas markdown que quiera leer como un libro.
+- Un sitio documental estático: basta una lista de hojas y el visor las pide.
+
+## Cuándo no usarlo
+
+- Un documento OpenAPI o un spec de API: eso es `<docs-app>` o `<docs-minidoc>`.
+- Una vista con una sola columna: usa `<iswc-main>`.
+
+## Importación
+
+```js
+import './docs-book.js';
+```
+
+## Ejemplo mínimo
+
+```html
+<docs-book brand="DER" main="README.md">
+  <script type="application/json">
+    ["README.md", "010-General/010-Arquitectura.md"]
+  </script>
+</docs-book>
+```
+
+La lista de hojas es un `<script type="application/json">` hijo: cada hoja es su ruta
+relativa a la carpeta del visor. Las hojas se piden por `fetch` y se pintan con el render
+del kit.
+
+### Hojas embebidas
+
+Una hoja puede venir escrita en la propia página, sin red:
+
+```html
+<docs-book brand="DER">
+  <script type="application/json">["inicio.md"]</script>
+  <script type="text/markdown" data-ruta="inicio.md">
+    # Hola
+  </script>
+</docs-book>
+```
+
+Si una hoja embebida no está en la lista JSON, se añade al final del índice.
+
+## API
+
+### Atributos y propiedades
+
+#### Propiedades públicas
+
+| Propiedad | Tipo | Notas |
+| --- | --- | --- |
+| `hojas` | `string[]` | Rutas de las hojas, en orden de lectura. |
+| `actual` | `string` | Ruta de la hoja abierta. |
+
+| Atributo | Qué es |
+| --- | --- |
+| `brand` | Lo que se ve en la cabecera. |
+| `main` | Hoja inicial (si la URL no pide otra). |
+| `base` | Carpeta donde están las hojas; por defecto, la de la página. |
+| `adjuntos` | Mapa `prefijo:carpeta` para los embeds: `er:999-Adjuntos`. |
+
+### Métodos
+
+| Método | Qué hace |
+| --- | --- |
+| `abrir(ruta, opciones)` | Abre una hoja del libro. `opciones.push` decide si entra en el historial; `opciones.ancla`, a dónde se para. |
+| `enfocarBusqueda()` | Pone el cursor en el buscador del índice. |
+
+### Eventos
+
+| Evento | detail | cancelable |
+| --- | --- | --- |
+| `docs-book-page` | `{ ruta, titulo }` | no |
+
+## Notas
+
+- El estado vive en `?s=` (base64url, el mismo saco que usa el resto del ecosistema):
+  `p` es la hoja y `a` el ancla. Navegar es `pushState`; el botón atrás del
+  navegador devuelve al visor porque `subscribeUrlState` es el único que escucha
+  `popstate`.
+- Traduce el markdown antes de pintarlo: wikilinks `[[hoja]]`, `[[hoja|texto]]` y
+  `[[hoja#ancla]]`; embeds `![[adjunto]]`; y los enlaces relativos pasan a ser relativos
+  a la página que los pinta.
+- El índice de la hoja (a la derecha) lo lleva el propio visor con un `IntersectionObserver`
+  equivalente: mide las posiciones contra el contenedor que scrollea. El `<iswc-scrollspy>` del
+  kit no sirve aquí porque no cruza shadow roots y los encabezados viven dentro del shadow del
+  render.
+- Los bloques de código los pinta el kit: `<iswc-code>` con botón de copiar.

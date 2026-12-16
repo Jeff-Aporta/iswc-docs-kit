@@ -98,5 +98,9 @@
   {
     "tag": "docs-minidoc-code",
     "file": "../../src/js/components/docs/docs-minidoc-code.json?v=a4b49c4e"
+  },
+  {
+    "tag": "docs-book",
+    "file": "../../src/js/components/docs/docs-book.json?v=1cc0ac8b"
   }
 ]

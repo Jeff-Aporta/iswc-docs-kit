@@ -1,0 +1,24 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "docs-book",
+  "category": "shell",
+  "title": "Visor de hojas",
+  "description": "El visor de documentación en markdown: índice de hojas, hoja e índice de la hoja.",
+  "sections": [
+    {
+      "id": "demo",
+      "title": "Demostración",
+      "blocks": [
+        {
+          "kind": "html",
+          "html": "<p>El visor completo: a la izquierda el índice de hojas con buscador, al centro la hoja en markdown y a la derecha el índice de la hoja con scroll spy. El estado vive en <code>?s=</code> (base64url).</p>"
+        },
+        {
+          "kind": "code",
+          "code": "<docs-book brand=\"DER\" main=\"README.md\">\n  <script type=\"application/json\">\n    [\"README.md\", \"010-General/010-Arquitectura.md\"]\n  </script>\n</docs-book>",
+          "lang": "html"
+        }
+      ]
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const CLAVE_KIT = 'is-components';
 
 /** Geometría que se descarta al cambiar de build. Es lo que un layout nuevo invalida. */
 const GEOMETRIA: Array<{ componente: string; claves: string[] }> = [
-  { componente: 'iswc-split-panel', claves: ['docs:split:inicio', 'docs:split:fin'] },
+  { componente: 'iswc-split-panel', claves: ['docs:split:inicio', 'docs:split:fin', 'docs:split:fin:v2'] },
 ];
 
 function leer(clave: string): string | null {

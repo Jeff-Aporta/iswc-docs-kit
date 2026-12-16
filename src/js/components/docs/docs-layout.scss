@@ -3,14 +3,14 @@
 
    Los umbrales de las media queries repiten los de docs-layout.ts a propósito: el CSS decide
    cómo se ve y el JS decide dónde vive cada nodo, y ninguno de los dos puede leer al otro.
-   Si se cambia uno, hay que cambiar el otro — el test `docs-layout` lo vigila. */
+   Si se cambia uno, hay que cambiar el otro — el test `minidoc` los vigila. */
 :host {
   display: flex;
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: var(--iswc-surface);
+  background: var(--iswc-bg);
   color: var(--iswc-text);
 }
 
@@ -22,7 +22,7 @@
   gap: t.esp(2);
   padding: t.esp(3) t.esp(4);
   border-bottom: 1px solid var(--iswc-border);
-  background: var(--iswc-surface-2);
+  background: var(--iswc-bg-soft);
 }
 
 .cabecera-slot {
@@ -63,7 +63,7 @@
    robarle sitio con márgenes contradice eso. El aire va por dentro. */
 .lateral {
   padding-block: t.esp(5);
-  background: var(--iswc-surface-2);
+  background: var(--iswc-bg-soft);
 }
 
 .hueco-inicio {
@@ -85,7 +85,7 @@
 
 .centro {
   padding: t.esp(6) t.esp(8) t.esp(10);
-  background: var(--iswc-surface);
+  background: var(--iswc-bg);
 }
 
 /* ── Cajones ──────────────────────────────────────────────── */
@@ -97,10 +97,10 @@ iswc-drawer {
     overflow: auto;
   }
   &[data-lado='inicio'] {
-    --size: min(20rem, 86vw);
+    --iswc-drawer-size: min(20rem, 86vw);
   }
   &[data-lado='fin'] {
-    --size: min(34rem, 92vw);
+    --iswc-drawer-size: min(34rem, 92vw);
   }
 }
 

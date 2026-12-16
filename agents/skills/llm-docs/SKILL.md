@@ -227,7 +227,7 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
 ```html
 <script type="module">
   import { iswcLoader as L } from
-    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c722aca9579cb2f764c026c6385685c1603e789/dist/cdn/loader.min.js';
+    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c3f0501e1764be498f43425eea7241fef80f009/dist/cdn/core/loader.min.js';
   import { DOCS_KIT_TAGS } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/js/kit-tags.js';
   await L.load(...DOCS_KIT_TAGS);
@@ -253,6 +253,12 @@ Caso real: sin `iswc-code`, cURL y respuestas salían cajas vacías.
 | `helpers` | `iswc-md-render` | `helpers/md-render.min.js` |
 | `diagrams` | `iswc-flowchart`, `iswc-sequence-diagram`, `iswc-er-diagram`, `iswc-diagram-lightbox` | `diagrams/<nombre>.min.js` |
 
+Ocho de estos tags **no** son del núcleo del kit: `iswc-callout`, `iswc-dialog`, `iswc-divider`,
+`iswc-drawer`, `iswc-split-panel`, `iswc-code`, `iswc-button` e `iswc-input` viven en el plugin
+`iswc-ui-kit`. El loader los enruta por el catálogo aglomerado del kit; el plugin de documentación
+no declara esa dependencia (su `plugin.json` solo fija el pin del núcleo), así que si el kit no
+publica ese catálogo, el tag se queda en el DOM sin shadow y sin error en consola.
+
 Los MD de Notas (`x-iss-doc-md`) pueden embutir `<iswc-flowchart>` e `<iswc-code>` porque
 `iswc-md-render` pinta por `innerHTML` y el kit hace upgrade. Al exportar a Postman,
 `postman-md.ts` rasteriza diagramas a PNG transparente (`<img src="data:image/png;base64,…">`)
@@ -273,8 +279,8 @@ que el manifiesto es parte del contrato público:
 
 | Pieza | Qué es |
 |---|---|
-| `dist/cdn/plugin.json` | Contrato `iswc-plugin/v1`: app, repo, prefijo, loader, pin del kit, los 25 tags, `deps`, `hashes`, vistas, layouts y rutas. |
-| `dist/cdn/docsLoader.min.mjs` | El registrador: lo importa `iswcLoader.loadPlugin` y registra los 25 tags como módulos. |
+| `dist/cdn/plugin.json` | Contrato `iswc-plugin/v1`: app, repo, prefijo, loader, pin del kit, los 26 tags, `deps`, `hashes`, vistas, layouts y rutas. |
+| `dist/cdn/docsLoader.min.mjs` | El registrador: lo importa `iswcLoader.loadPlugin` y registra los 26 tags como módulos. |
 
 Los escribe `agents/scripts/plugin.ts` (llamado al final del build) y los vigila
 `agents/tests/plugin.test.ts`.

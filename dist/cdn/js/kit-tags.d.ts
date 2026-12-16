@@ -21,7 +21,7 @@ export type DocsKitTag = (typeof DOCS_KIT_TAGS)[number];
  * - `RUTAS`: tag → módulo publicado (relativo a `dist/cdn/`, sin extensión). Es el mapa
  *   explícito: el build publica lo que dice aquí, y el guardián lo comprueba.
  */
-export declare const DOCS_TAGS: readonly ["docs-method", "docs-path", "docs-json", "docs-doc", "docs-home", "docs-params", "docs-body", "docs-try", "docs-auth", "docs-export", "docs-doc-reload", "docs-doc-actions", "docs-layout", "docs-driver-switch", "docs-viewer"];
+export declare const DOCS_TAGS: readonly ["docs-method", "docs-path", "docs-json", "docs-doc", "docs-home", "docs-params", "docs-body", "docs-try", "docs-auth", "docs-export", "docs-doc-reload", "docs-doc-actions", "docs-layout", "docs-book", "docs-driver-switch", "docs-viewer"];
 export declare const VIEW_TAGS: {
     readonly app: readonly ["docs-responses", "docs-operation", "docs-tag-group", "docs-info", "docs-server", "docs-nav", "docs-app"];
     readonly minidoc: readonly ["docs-minidoc-code", "docs-minidoc-view", "docs-minidoc"];

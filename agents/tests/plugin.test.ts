@@ -9,7 +9,7 @@
  *   P-3  El pin del kit es un SHA de 40 hex y es el único que carga este repo.
  *   P-4  Cada vista tiene su ruta (que existe en el repo) y sus tags (que el visor publica).
  *   P-5  Cada layout está declarado y cada ruta pública apunta a una vista declarada.
- *   P-6  El registrador existe y registra los 25 tags como módulos.
+ *   P-6  El registrador existe y registra los 26 tags como módulos.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,7 +40,7 @@ test('P-1 — el manifiesto es del contrato iswc-plugin/v1', () => {
 test('P-2 — publica exactamente los tags que declara el repo, y cada módulo está en el CDN', () => {
   const m = manifiesto();
   const esperados = tagsEsperados();
-  assert.equal(esperados.length, 25, 'el visor publica 25 tags');
+  assert.equal(esperados.length, 26, 'el visor publica 26 tags');
   assert.deepEqual([...Object.keys(m.tags)].sort(), [...esperados].sort());
   for (const tag of esperados) {
     assert.ok(tag.startsWith(m.prefijo), `${tag} no empieza por ${m.prefijo}`);

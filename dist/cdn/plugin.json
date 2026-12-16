@@ -24,6 +24,7 @@
     "docs-doc-reload": "js/components/docs/docs-doc-reload.js?v=b82420",
     "docs-doc-actions": "js/components/docs/docs-doc-actions.js?v=f98481",
     "docs-layout": "js/components/docs/docs-layout.js?v=0f3484",
+    "docs-book": "js/components/docs/docs-book.js?v=f748e3",
     "docs-driver-switch": "js/components/docs/docs-driver-switch.js?v=1df408",
     "docs-viewer": "js/components/docs/docs-viewer.js?v=c26f41",
     "docs-responses": "js/components/docs/docs-responses.js?v=5b268b",
@@ -51,6 +52,7 @@
     "docs-doc-reload": [],
     "docs-doc-actions": [],
     "docs-layout": [],
+    "docs-book": [],
     "docs-driver-switch": [],
     "docs-viewer": [],
     "docs-responses": [],
@@ -78,6 +80,7 @@
     "js/components/docs/docs-doc-reload.js": "b82420",
     "js/components/docs/docs-doc-actions.js": "f98481",
     "js/components/docs/docs-layout.js": "0f3484",
+    "js/components/docs/docs-book.js": "f748e3",
     "js/components/docs/docs-driver-switch.js": "1df408",
     "js/components/docs/docs-viewer.js": "c26f41",
     "js/components/docs/docs-responses.js": "5b268b",
@@ -90,7 +93,7 @@
     "js/components/docs/docs-minidoc-code.js": "baf108",
     "js/components/docs/docs-minidoc-view.js": "a8b8c0",
     "js/components/docs/docs-minidoc.js": "6d6d80",
-    "docsLoader.min.mjs": "5c010a"
+    "docsLoader.min.mjs": "b0c653"
   },
   "vistas": {
     "app": {
@@ -161,5 +164,5 @@
     "/docs": "app",
     "/docs/minidoc": "minidoc"
   },
-  "build": "2026-12-16T09:37:50Z"
+  "build": "2026-12-16T12:23:36Z"
 }
