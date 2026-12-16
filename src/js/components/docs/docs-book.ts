@@ -507,9 +507,16 @@ class DocsBook extends HTMLElement {
     const marca = this.#root.querySelector('.marca');
     const hueco = this.#root.querySelector('.titulo');
     const brand = (this.getAttribute('brand') ?? '').trim();
+    // El titulo de la hoja puede venir con la marca adelante ("DER · Punto de entrada").
+    // En la cabecera la marca ya esta, asi que no se repite.
+    const limpio = brand && titulo.toLowerCase().startsWith(brand.toLowerCase())
+      ? titulo.slice(brand.length).replace(/^[\s·:—-]+/, '')
+      : titulo;
     if (marca) marca.textContent = brand;
-    if (hueco) hueco.textContent = titulo;
-    document.title = titulo ? titulo + ' · ' + (brand || 'Documentación') : 'Documentación';
+    if (hueco) hueco.textContent = limpio;
+    document.title = brand
+      ? brand + ' · ' + (limpio || 'Documentación')
+      : (limpio || 'Documentación');
   }
 
   #pintarIndice(): void {
@@ -686,8 +693,22 @@ class DocsBook extends HTMLElement {
     const vistos = new Set<Element>();
     while (nodo && !vistos.has(nodo)) {
       vistos.add(nodo);
-      const padre = nodo.parentElement;
-      if (padre && this.#esScroller(padre)) return padre as HTMLElement;
+      if (this.#esScroller(nodo)) return nodo as HTMLElement;
+      const padre: Element | null = nodo.parentElement;
+      if (padre) {
+        if (this.#esScroller(padre)) return padre as HTMLElement;
+        // El padre puede estar proyectado en una ranura: su contenedor es quien scrollea.
+        const ranura: HTMLSlotElement | null = padre.assignedSlot;
+        if (ranura) {
+          const contenedor: HTMLElement | null = ranura.parentElement;
+          if (contenedor && this.#esScroller(contenedor)) return contenedor as HTMLElement;
+          nodo = contenedor ?? ranura;
+          continue;
+        }
+        nodo = padre;
+        continue;
+      }
+      // Sin padre: vive en la raiz de un shadow; su ranura o su host siguen el camino.
       const ranura: HTMLSlotElement | null = (nodo as Element).assignedSlot;
       if (ranura) {
         const contenedor: HTMLElement | null = ranura.parentElement;

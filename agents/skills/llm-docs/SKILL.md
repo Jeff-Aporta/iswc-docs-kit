@@ -301,9 +301,9 @@ ruta; el resto sigue usando `all.min.js` (el bundle de compatibilidad no se toca
 ## El layout documental tiene un dueño
 
 La familia documental del ecosistema es de este plugin: `docs-layout` (el armazón de tres zonas),
-`docs-nav` (la barra superior) y `docs-viewer` (la envoltura que monta el driver). Se publican en
-el catálogo con el prefijo `docs-`, y aquí está su ficha: `docs-layout.md`, `docs-nav.md` y
-`docs-viewer.md`.
+`docs-nav` (la barra superior), `docs-viewer` (la envoltura que monta el driver) y `docs-book`
+(el visor de hojas markdown). Se publican en el catálogo con el prefijo `docs-`, y aquí está su
+ficha: `docs-layout.md`, `docs-nav.md`, `docs-viewer.md` y `docs-book.md`.
 
 Lo que vivía en el plugin de interfaz (`iswc-doc-layout`, `iswc-doc-index` e
 `iswc-md-docs-vault`) era una **segunda familia** del layout documental y se eliminó el 12-dic-2026
@@ -313,6 +313,35 @@ el visor.
 
 Regla que sale de ahí: si hace falta un layout documental nuevo, se escribe aquí y se publica
 como `docs-*`.
+
+## El visor de hojas markdown: `docs-book`
+
+`docs-book` es el visor de un libro de hojas `.md`: el índice de hojas con buscador a la izquierda,
+la hoja en el centro (la pinta `iswc-md-render` del núcleo) y el índice de la hoja con scroll spy
+a la derecha. El proyecto que lo usa **no lleva lógica de visor**: solo declara la lista de hojas.
+
+```html
+<docs-book brand="DER" main="README.md" adjuntos="er:999-Adjuntos">
+  <iswc-theme-toggle slot="cabecera" scope="root" dark="true"></iswc-theme-toggle>
+  <script type="application/json">
+  ["README.md", "010-General/010-Arquitectura.md"]
+  </script>
+</docs-book>
+```
+
+- **Hojas**: un `<script type="application/json">` hijo con las rutas relativas a la carpeta del
+  visor, en orden de lectura. El visor pide cada markdown, traduce los wikilinks (`[[hoja]]`), los
+  embeds (`![[adjunto]]`) y los enlaces relativos.
+- **Estado**: `?s=` en base64url (el mismo saco del ecosistema): `p` es la hoja y `a` el ancla.
+  Navegar es `pushState`; el botón atrás del navegador devuelve al visor.
+- **Emite**: `docs-book-page` con `{ ruta, titulo }` al abrir una hoja.
+- **Etiquetas de la hoja**: los `id` los pone el núcleo al slugificar el encabezado; el índice de
+  la derecha y el scroll spy usan esos mismos `id`.
+
+El scroll spy lo lleva el propio `docs-book`: calcula la sección activa sobre el contenedor que
+scrollea (el que proyecta el markdown) y marca el enlace con `aria-current="location"`.
+`iswc-scrollspy` no sirve para esto porque no cruza shadow roots y los encabezados de la hoja
+viven dentro del shadow de `iswc-md-render`.
 
 ## El pie de la paleta y el modo (regla del autor, 13-dic-2026)
 
