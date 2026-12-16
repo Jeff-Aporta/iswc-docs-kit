@@ -1,0 +1,10 @@
+{
+  "kind": "config",
+  "version": 2,
+  "catalog": {
+    "docs": {
+      "sistema-cfg": "Devuelve la configuracion efectiva del proceso.",
+      "conversacion": "Abre un flujo SSE con la respuesta del turno."
+    }
+  }
+}

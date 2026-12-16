@@ -613,7 +613,8 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-piezas.ts`, convertidor `.min.js` |
 | `pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
 | `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `view/demo/` es el playground con su catálogo |
-| `visor-embebido.test.ts` | El visor embebido en un host real (Stagehand; corre aparte: `deno task test:e2e`) |
+| `visor-embebido.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `sin-saltos.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
 | `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `invariantes.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
@@ -649,13 +650,13 @@ PowerShell sale UTF-16 y el contenido «desaparece» al parsearlo — usar
 Estado verificado (sin cambios funcionales en esta ronda): consume el kit `is-*`
 por CDN (`@sha40`; hosts RAG = GitHub Pages, ISS = jsDelivr) y su «galería» real
 es el sitio documental (`docs/previews/*.html` + `docs/manifest.js`, HTML plano
-que consume `dist/cdn/`). **No** existe suite e2e con Stagehand
+que consume `dist/cdn/`). El e2e es Playwright determinista en Chromium headless (`agents/tests/visor-embebido.test.ts`), sin IA
 (`src/utils/health/e2e` ausente), ni harness de tests separado, ni demos JSON
 `is-preview/v1` con controles; el playground de `view/demo/` es propio (no el del kit).
 
 Cuando se ejecute, aplicar el estándar de apps iswc (piloto en PatyIA/app):
 harness separado de la app, demos JSON-driven con controles (JSON → prop/attr),
-e2e por componente con Stagehand en `src/utils/health/e2e`, sin `.env` (secretos
+e2e por componente con Playwright determinista (sin IA) en `src/utils/health/e2e`, sin `.env` (secretos
 de rutas fijas) y servidor controlado (ataque a CF-worker: apuntar directo, sin
 servidor local). Referencias:
 `../is-webcomponents/specs/galeria/{spec,e2e,preview-cdn}.md` y

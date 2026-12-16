@@ -1,0 +1,9 @@
+{
+  "kind": "paths",
+  "version": 2,
+  "paths": {
+    "/ping": { "get": { "summary": "Vida del proceso", "tags": ["sistema"] } },
+    "/sistema/cfg": { "get": { "summary": "Ver la configuracion del sistema", "tags": ["sistema"], "doc": "sistema-cfg" } },
+    "/conversacion": { "post": { "summary": "Enviar un turno (SSE)", "tags": ["chat"], "doc": "conversacion" } }
+  }
+}

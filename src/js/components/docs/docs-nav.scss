@@ -6,7 +6,7 @@
   top: 0;
   z-index: 20;
   background: color-mix(in srgb, var(--iswc-bg) 92%, transparent);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(0.625em);
   border-bottom: 1px solid var(--iswc-border-soft);
   font-family: var(--iswc-font-sans);
 }

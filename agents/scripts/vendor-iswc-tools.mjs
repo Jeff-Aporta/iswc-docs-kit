@@ -21,7 +21,7 @@ const REPO = "Jeff-Aporta/is-webcomponents";
 const LOCAL_ISWC = process.env.ISWC_LOCAL ?? "C:/ContaPyme/Personal/apps/is-webcomponents";
 const argSha = process.argv.slice(2).find((a) => /^[0-9a-f]{40}$/i.test(a));
 const remoto = process.argv.includes("--remoto") || !!argSha;
-const SHA = argSha ?? "d56a76e93a23eb5c467b321a053d2369ea933b1d";
+const SHA = argSha ?? "5831b80bf7d90fc42be5813675e6938fbac80f0c";
 /** `[destino en src/vendor/is-webcomponents/, ruta de la herramienta en el kit]`. */
 const ARCHIVOS = [["tools/pin-update.mjs", "vendor-distributions/shared/tools/pin-update.mjs"]];
 
