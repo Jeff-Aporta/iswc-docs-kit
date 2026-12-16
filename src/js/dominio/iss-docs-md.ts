@@ -6,7 +6,7 @@ import { convertIsCodeToFences } from './postman-md.js';
 import { ISS_DOCS_METHODS } from './iss-docs-piezas.js';
 import type { IssDocsMethod } from './iss-docs-piezas.js';
 
-const FLOW_RE = /<(?:iswc-flowchart|iswc-sequence-diagram|iswc-er-diagram)\b[\s\S]*?<\/(?:iswc-flowchart|iswc-sequence-diagram|iswc-er-diagram)>/gi;
+const FLOW_RE = /<(?:isw[cd]-(?:flowchart|sequence-diagram|er-diagram))\b[\s\S]*?<\/(?:isw[cd]-(?:flowchart|sequence-diagram|er-diagram))>/gi;
 const TAG_RE = /<\/?[a-z][\s\S]*?>/gi;
 
 function obj(x: unknown): x is Record<string, unknown> {
@@ -193,7 +193,7 @@ export function buildIssDocsLlmViewHtml(opts: IssDocsLlmViewOpts): string {
   <iswc-md-render readonly placeholder="Cargando…"></iswc-md-render>
 </main>
 <script type="module">
-import { ISWebComponentsLoader as L } from '${esc(kit)}/loader.min.js';
+import { iswcLoader as L } from '${esc(kit)}/loader.min.js';
 ${pinLine}
 await L.load('iswc-md-render','iswc-callout','iswc-icon');
 const el = document.querySelector('iswc-md-render');

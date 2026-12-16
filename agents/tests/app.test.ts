@@ -187,7 +187,7 @@ test('la portada y el playground cargan el kit vía DOCS_KIT_TAGS (kit-tags.js)'
     assert.match(html, /kit-tags\.js/, `${pagina} debe importar dist/cdn/js/kit-tags.js`);
   }
   const kit = readFileSync(join(ROOT, 'src', 'js', 'kit-tags.ts'), 'utf8');
-  for (const tag of ['iswc-code', 'iswc-md-render', 'iswc-flowchart', 'iswc-sequence-diagram', 'iswc-er-diagram', 'iswc-diagram-lightbox']) {
+  for (const tag of ['iswc-code', 'iswc-md-render', 'iswd-flowchart', 'iswd-sequence-diagram', 'iswd-er-diagram', 'iswd-diagram-lightbox']) {
     assert.match(kit, new RegExp(`['"]${tag}['"]`), `falta ${tag} en src/js/kit-tags.ts`);
   }
   assert.ok(

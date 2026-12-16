@@ -226,7 +226,7 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
 
 ```html
 <script type="module">
-  import { ISWebComponentsLoader as L } from
+  import { iswcLoader as L } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c722aca9579cb2f764c026c6385685c1603e789/dist/cdn/loader.min.js';
   import { DOCS_KIT_TAGS } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/js/kit-tags.js';

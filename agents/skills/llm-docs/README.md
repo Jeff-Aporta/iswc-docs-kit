@@ -81,7 +81,7 @@ const md = issDocsToMarkdown({ meta, paths, config, general });
 
 ```html
 <script type="module">
-  import { ISWebComponentsLoader as L } from
+  import { iswcLoader as L } from
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/loader.min.js";
   import { DOCS_KIT_TAGS } from
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/js/kit-tags.js";
@@ -114,7 +114,7 @@ catálogo aglomerado (`dist/cdn/catalogo.json` del kit). Para eso publica el con
 Cargar el plugin desde una página:
 
 ```ts
-const { ISWebComponentsLoader: L } = await import(
+const { iswcLoader: L } = await import(
   "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@eab3227d6a0666bcb2c1f053901c14effb02ca13/dist/cdn/core/loader.min.js"
 );
 await L.loadPlugin({

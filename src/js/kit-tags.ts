@@ -38,10 +38,10 @@ export const DOCS_KIT_TAGS = [
   'iswc-code',
   'iswc-md-render',
   // Docs (`x-iss-doc-md`): HTML embebido que `iswc-md-render` pinta por innerHTML.
-  'iswc-flowchart',
-  'iswc-sequence-diagram',
-  'iswc-er-diagram',
-  'iswc-diagram-lightbox',
+  'iswd-flowchart',
+  'iswd-sequence-diagram',
+  'iswd-er-diagram',
+  'iswd-diagram-lightbox',
 ] as const;
 
 export type DocsKitTag = (typeof DOCS_KIT_TAGS)[number];
