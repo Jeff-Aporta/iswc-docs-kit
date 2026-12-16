@@ -28,9 +28,9 @@ function paginaHost(docs: string, doc: unknown): string {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISS PatyIA · Documentación API</title>
 <script type="module">
-  const { ISWebComponentsLoader: L } = await import('${KIT}/core/loader.min.js');
+  const { iswcLoader: L } = await import('${KIT}/core/loader.min.js');
   const { DOCS_KIT_TAGS } = await import('${docs}/js/kit-tags.js');
-  await L.loadCSSBase(); await L.loadCSSPalettesDefault();
+  await L.loadPageStyles(['iswc-palettes-default']);
   await L.load(...DOCS_KIT_TAGS);
 </script>
 <script src="${docs}/boot.js"></script>

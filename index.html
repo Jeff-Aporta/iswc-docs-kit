@@ -97,13 +97,13 @@
   // Todo el kit (CSS base + tags) sale del loader ISWC: el loader aplica host + mirrors +
   // sheet-cache. El consumer fija origen/bust y solo espera assets; así el CSS
   // resuelve la ruta correcta (raíz o core/) y se invalidan caches viejos al cambiar el `v`.
-  const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@5831b80bf7d90fc42be5813675e6938fbac80f0c/dist/cdn';
-  const { ISWebComponentsLoader: L } = await import(`${KIT}/core/loader.min.js`);
+  const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c3f0501e1764be498f43425eea7241fef80f009/dist/cdn';
+  const { iswcLoader: L } = await import(`${KIT}/core/loader.min.js`);
   const { DOCS_KIT_TAGS } = await import('./dist/cdn/js/kit-tags.js');
   // host + mirrors por el loader; los overrides de test (host/v/mirrors/ref) van en ?iswc=<b64url-json>.
 
-  await L.loadCSSBase();
-  await L.loadCSSPalettesDefault();
+  // El loader ya trae is-base.css; las paletas por defecto salen de su alias de estilo.
+  await L.loadPageStyles(['iswc-palettes-default']);
   // Sin L.pin → tip de main. Pin solo si el host lo pide de forma explícita.
   await L.load(...DOCS_KIT_TAGS);
 </script>

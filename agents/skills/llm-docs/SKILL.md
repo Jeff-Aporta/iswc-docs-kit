@@ -226,7 +226,7 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
 
 ```html
 <script type="module">
-  import { ISWebComponentsLoader as L } from
+  import { iswcLoader as L } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@3c722aca9579cb2f764c026c6385685c1603e789/dist/cdn/loader.min.js';
   import { DOCS_KIT_TAGS } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/js/kit-tags.js';
@@ -614,6 +614,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
 | `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `view/demo/` es el playground con su catálogo |
 | `visor-embebido.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `demo-playground.test.ts` | El playground (`view/demo/`) abre el demo de un `docs-*`: título = tag, formulario de props, SKILL con el md real y el ojito en modal (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `sin-saltos.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
 | `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
 | `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
