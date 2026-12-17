@@ -44,28 +44,9 @@ const PARAM_HOJA = 'p';
 /** Ancla dentro de la hoja: `a`. */
 const PARAM_ANCLA = 'a';
 
-interface Hoja {
-  /** Ruta de la hoja relativa a la carpeta base. */
-  ruta: string;
-  /** Título legible (del frontmatter cuando se abre, del nombre antes). */
-  titulo: string;
-  /** Carpeta que agrupa la hoja en el índice (vacía si está en la raíz). */
-  grupo: string;
-  /** Markdown completo, para la búsqueda por texto. */
-  texto: string;
-  /** El texto normalizado para buscar (se calcula una vez, se invalida si cambia). */
-  norm?: string;
-  /** Título y ruta normalizados: se calculan una vez y no se repiten por pulsación. */
-  cab?: string;
-}
+type Hoja = { /** Ruta de la hoja relativa a la carpeta base. */ ruta: string; /** Título legible (del frontmatter cuando se abre, del nombre antes). */ titulo: string; /** Carpeta que agrupa la hoja en el índice (vacía si está en la raíz). */ grupo: string; /** Markdown completo, para la búsqueda por texto. */ texto: string; /** El texto normalizado para buscar (se calcula una vez, se invalida si cambia). */ norm?: string; /** Título y ruta normalizados: se calculan una vez y no se repiten por pulsación. */ cab?: string; }
 
-interface Seccion {
-  id: string;
-  titulo: string;
-  nivel: number;
-  /** El encabezado en el DOM; null si todavía se está pintando la hoja. */
-  el: HTMLElement | null;
-}
+type Seccion = { id: string; titulo: string; nivel: number; /** El encabezado en el DOM; null si todavía se está pintando la hoja. */ el: HTMLElement | null; }
 
 /**
  * Un botón de resultado con sus dos textos.
@@ -73,17 +54,10 @@ interface Seccion {
  * Los botones se reusan de una búsqueda a otra: en una pulsación no se crea
  * ni se tira ningún nodo, solo se cambia lo que pone.
  */
-interface BotonResultado {
-  boton: HTMLButtonElement;
-  txt: HTMLElement;
-  ruta: HTMLElement;
-}
+type BotonResultado = { boton: HTMLButtonElement; txt: HTMLElement; ruta: HTMLElement; }
 
 /** El render del kit con el valor de la hoja y sus hooks de markdown. */
-interface RenderHoja extends HTMLElement {
-  value: string;
-  renderers?: { code?: (datos: { code?: string }) => string };
-}
+type RenderHoja = HTMLElement & { value: string; renderers?: { code?: (datos: { code?: string }) => string }; }
 
 const sinAcentos = (t: string): string =>
   t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
