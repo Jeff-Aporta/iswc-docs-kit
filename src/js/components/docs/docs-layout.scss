@@ -19,6 +19,8 @@
 
 /* ── Cabecera ─────────────────────────────────────────────── */
 .cabecera {
+  position: relative;
+  z-index: 40;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
@@ -26,10 +28,27 @@
   min-block-size: 2.75em;
   box-sizing: border-box;
   padding: 0.25em t.esp(3);
-  /* Una franja fina con el color de la variante: la marca se ve sin pintar la cabecera entera. */
-  border-block-start: 0.1875em solid var(--iswc-docs-layout-color);
+  /* Cristal sobrio (el del shell de demos): elevación por profundidad, no por color. */
+  background: color-mix(in srgb, var(--iswc-bg-elev) 88%, transparent);
+  backdrop-filter: blur(0.875em) saturate(120%);
   border-block-end: 1px solid var(--iswc-border);
-  background: var(--iswc-bg-soft);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--iswc-text) 5%, transparent) inset,
+    0 0.375em 1.25em color-mix(in srgb, var(--iswc-shadow-color, var(--iswc-text)) 14%, transparent);
+
+  /* Hilo de marca al pie de la barra: firma discreta, no decoración. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    block-size: 1px;
+    background: linear-gradient(90deg,
+      var(--iswc-docs-layout-color),
+      color-mix(in srgb, var(--iswc-docs-layout-color) 25%, transparent) 42%,
+      transparent 72%);
+    opacity: 0.7;
+    pointer-events: none;
+  }
 }
 
 .cabecera-slot {
@@ -70,19 +89,27 @@
 }
 
 /* Los laterales van pegados al borde de la ventana: el ancho lo decide quien arrastra, y
-   robarle sitio con márgenes contradice eso. El aire va por dentro. */
+   robarle sitio con márgenes contradice eso. El aire va por dentro. Tratamiento del shell de
+   demos: un tinte de marca mínimo arriba ubica cada columna sin gritar. */
 .lateral {
-  padding-block: t.esp(3);
-  background: var(--iswc-bg-soft);
+  padding-block: t.esp(3) t.esp(5);
 }
 
 .hueco-inicio {
-  padding-inline: t.esp(3) t.esp(2);
+  padding-inline: t.esp(2);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--iswc-docs-layout-color) 5%, transparent) 0, transparent 7em),
+    var(--iswc-bg-elev);
+  border-inline-end: 1px solid var(--iswc-border);
 }
 
 .lateral {
   &.hueco-fin {
-    padding-inline: t.esp(2) t.esp(3);
+    padding-inline: t.esp(3);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--iswc-docs-layout-color) 6%, transparent) 0%, transparent 7.5em),
+      var(--iswc-bg-soft);
+    border-inline-start: 1px solid color-mix(in srgb, var(--iswc-docs-layout-color) 45%, var(--iswc-border));
     /* Doc scroll = `.centro`. Este panel se ancla al viewport del split. */
     overflow: auto;
     overscroll-behavior: contain;

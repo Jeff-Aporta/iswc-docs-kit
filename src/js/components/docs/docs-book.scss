@@ -120,78 +120,106 @@
   gap: 0.0625em;
 }
 
+/* Encabezado de grupo con hilo (el del shell de demos): separa sin añadir cajas. */
 .grupo .resumen-grupo {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: t.esp(2);
-  padding: t.esp(1) t.esp(2);
-  margin-block-start: t.esp(2);
-  cursor: pointer;
+  gap: 0.6em;
+  padding-block: 0.2em 0.5em;
+  padding-inline: 0.5em;
+  margin: t.esp(3) 0 0;
   color: var(--iswc-text-dim);
   font-weight: 700;
-  font-size: 0.8125em;
-  letter-spacing: 0.06em;
+  font-size: 0.78em;
+  letter-spacing: 0.11em;
+  line-height: 1.25;
   text-transform: uppercase;
+
+  &::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    block-size: 1px;
+    background: linear-gradient(90deg, var(--iswc-border), transparent);
+    pointer-events: none;
+  }
 }
 
-.grupo:hover .resumen-grupo,
-.grupo[open] .resumen-grupo {
-  color: var(--iswc-docs-book-color-text);
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
 }
 
 .cuenta {
-  margin-inline-start: auto;
+  order: 2;
   min-inline-size: 1.5em;
   padding-inline: 0.375em;
   border-radius: 1em;
-  background: var(--iswc-bg-elev);
+  background: var(--iswc-bg-soft);
   color: var(--iswc-text-dim);
   font-weight: 600;
   text-align: center;
   letter-spacing: 0;
 }
 
-.grupo[open] .resumen-grupo .cuenta {
+.grupo:has([aria-current="page"]) .resumen-grupo .cuenta {
   background: var(--iswc-docs-book-color-soft);
   color: var(--iswc-docs-book-color-text);
 }
 
+/* El ítem (el del shell de demos): píldora de acento a la izquierda en el activo y un leve
+   desplazamiento al pasar el puntero. */
 .item,
 .resultado {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.0625em;
+  align-items: flex-start;
+  gap: 0.05em;
   inline-size: 100%;
-  padding: t.esp(1) t.esp(2);
-  border: 0;
-  border-inline-start: 0.1875em solid transparent;
-  border-radius: 0 t.radio(sm) t.radio(sm) 0;
+  box-sizing: border-box;
+  padding-block: 0.28em;
+  padding-inline: 0.95em 0.5em;
+  border: 1px solid transparent;
+  border-radius: 0.35em;
   background: transparent;
-  color: var(--iswc-text-soft);
+  color: var(--iswc-text);
   font: inherit;
+  line-height: 1.22;
   text-align: start;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, padding-inline-start 140ms ease;
 }
 
 .item:hover,
 .resultado:hover {
-  background: color-mix(in srgb, var(--iswc-docs-book-color) 8%, transparent);
-  color: var(--iswc-text);
+  background: var(--iswc-control-bg-hover, color-mix(in srgb, var(--iswc-docs-book-color) 8%, transparent));
+  padding-inline-start: 1.15em;
 }
 
 .item:focus-visible,
 .resultado:focus-visible {
   outline: 2px solid var(--iswc-docs-book-color);
-  outline-offset: -2px;
+  outline-offset: 1px;
 }
 
 .item[aria-current="page"] {
-  border-inline-start-color: var(--iswc-docs-book-color);
   background: var(--iswc-docs-book-color-soft);
+  border-color: color-mix(in srgb, var(--iswc-docs-book-color) 30%, transparent);
   color: var(--iswc-docs-book-color-text);
   font-weight: 600;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.28em;
+    inset-block: 0.4em;
+    inline-size: 0.1875em;
+    border-radius: 999px;
+    background: var(--iswc-docs-book-color);
+  }
 }
 
 .resultado .ruta {
@@ -249,19 +277,32 @@
   font-weight: 650;
 }
 
-.paso::part(base),
+/* La tarjeta respeta el ancho de su columna: el botón, su etiqueta y cada línea pueden encoger,
+   y el texto largo termina en «…». «Anterior» va pegado a la izquierda y «Siguiente» a la derecha. */
 .paso::part(button) {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.125em;
+  inline-size: 100%;
+  min-inline-size: 0;
   block-size: auto;
+  justify-content: stretch;
   padding: t.esp(2) t.esp(3);
+  overflow: hidden;
 }
 
-.paso.siguiente::part(base),
-.paso.siguiente::part(button) {
-  align-items: flex-end;
+.paso::part(label) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.125em;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  white-space: normal;
+}
+
+.paso.siguiente::part(label) {
   text-align: end;
 }
 
@@ -281,50 +322,78 @@
   gap: t.esp(1);
 }
 
+/* Rótulo del índice de la hoja (el del shell de demos): versalitas con hilo, pegado arriba. */
 .rotulo {
-  margin: 0 0 t.esp(1);
-  padding-inline-start: t.esp(2);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 0 t.esp(2);
+  padding-block: 0.375em 0.625em;
+  padding-inline: 0.625em;
   color: var(--iswc-docs-book-color-text);
   font-weight: 700;
-  font-size: 0.8125em;
-  letter-spacing: 0.06em;
+  font-size: 0.78em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+
+  &::after {
+    content: "";
+    flex: 1;
+    block-size: 1px;
+    background: linear-gradient(90deg, var(--iswc-border), transparent);
+  }
 }
 
 .toc {
   display: flex;
   flex-direction: column;
-  gap: 0.0625em;
-  border-inline-start: 1px solid var(--iswc-border-soft);
+  gap: 2px;
 }
 
 .toc .seccion {
-  margin-inline-start: -1px;
-  padding: 0.1875em t.esp(2);
-  border-inline-start: 0.1875em solid transparent;
+  position: relative;
+  display: block;
+  padding-block: 0.4375em;
+  padding-inline: 0.875em 0.75em;
+  border-radius: 0.35em;
   color: var(--iswc-text-soft);
+  font-weight: 500;
+  line-height: 1.35;
   text-decoration: none;
-  transition: background 0.12s, color 0.12s;
+  transition: background 140ms ease, color 140ms ease, translate 140ms ease;
 }
 
 .toc .seccion:hover {
-  background: color-mix(in srgb, var(--iswc-docs-book-color) 8%, transparent);
+  background: color-mix(in srgb, var(--iswc-bg-elev) 85%, transparent);
   color: var(--iswc-text);
+  translate: 0.1875em 0;
 }
 
 .toc .seccion.n3 {
-  padding-inline-start: t.esp(4);
-  font-size: 0.9375em;
-}
-
-.toc .seccion.n4 {
   padding-inline-start: t.esp(6);
   font-size: 0.9375em;
 }
 
+.toc .seccion.n4 {
+  padding-inline-start: t.esp(8);
+  font-size: 0.9375em;
+}
+
 .toc .seccion[aria-current="location"] {
-  border-inline-start-color: var(--iswc-docs-book-color);
   background: var(--iswc-docs-book-color-soft);
   color: var(--iswc-docs-book-color-text);
-  font-weight: 600;
+  font-weight: 650;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0.3125em;
+    inline-size: 0.1875em;
+    border-radius: 999px;
+    background: var(--iswc-docs-book-color);
+  }
 }
