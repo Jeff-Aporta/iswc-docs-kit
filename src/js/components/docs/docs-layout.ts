@@ -91,7 +91,10 @@ class DocsLayout extends HTMLElement {
    * degenerado (0 o casi) es el síntoma y se corrige.
    */
   #corregirProporciones(): void {
-    requestAnimationFrame(() => {
+    // `requestAnimationFrame` no existe fuera de un navegador con pintado (jsdom en las pruebas, por
+    // ejemplo): sin esta degradacion el componente se rompia al conectar. El temporizador deja el
+    // mismo resultado (medir DESPUES del montaje) sin depender del API de pintado.
+    const correr = (): void => {
       for (const { sel, pct } of PROPORCIONES) {
         const sp = this.#root.querySelector(sel) as (HTMLElement & { positionInPixels?: number }) | null;
         if (!sp) continue;
@@ -101,7 +104,9 @@ class DocsLayout extends HTMLElement {
         if (Number.isFinite(guardado) && guardado > MINIMO_PANEL_PX) continue;
         sp.positionInPixels = Math.round((ancho * pct) / 100);
       }
-    });
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => correr());
+    else setTimeout(correr, 0);
   }
 
   /** `true` cuando ese lateral ya no cabe al lado y se sirve como cajón. */

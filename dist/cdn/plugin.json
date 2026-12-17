@@ -8,7 +8,7 @@
   "loader": "docsLoader.min.mjs",
   "kit": {
     "repo": "Jeff-Aporta/is-webcomponents",
-    "sha": "cdada0caa90addd486967538e29685e0fb2ac17f"
+    "sha": "bf4028d1d8f538a32ad7b5b30e16e8fb465c581b"
   },
   "tags": {
     "docs-method": "js/components/docs/docs-method.js",
@@ -79,7 +79,7 @@
     "js/components/docs/docs-export.js": "b8e1a6",
     "js/components/docs/docs-doc-reload.js": "b82420",
     "js/components/docs/docs-doc-actions.js": "f98481",
-    "js/components/docs/docs-layout.js": "8f559e",
+    "js/components/docs/docs-layout.js": "ed5972",
     "js/components/docs/docs-book.js": "0f3255",
     "js/components/docs/docs-driver-switch.js": "1df408",
     "js/components/docs/docs-viewer.js": "c26f41",
@@ -164,5 +164,5 @@
     "/docs": "app",
     "/docs/minidoc": "minidoc"
   },
-  "build": "2026-12-17T12:35:23Z"
+  "build": "2026-12-17T15:25:21Z"
 }

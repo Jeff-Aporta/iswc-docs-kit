@@ -68,7 +68,12 @@ export function convertIsCodeToFences(md: string): string {
 }
 
 function waitFrame(): Promise<void> {
-  return new Promise((r) => requestAnimationFrame(() => r()));
+  // Sin `requestAnimationFrame` (jsdom en las pruebas) se espera un temporizador: el mismo
+  // resultado (un turno de pintado) sin depender del API de pintado.
+  return new Promise((r) => {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => r());
+    else setTimeout(() => r(), 0);
+  });
 }
 
 async function waitForSvg(host: Element, ms = 4000): Promise<SVGSVGElement | null> {
