@@ -29,7 +29,7 @@ const LOADER = 'docsLoader.min.mjs';
 /** Raíces donde vive el pin del kit (las mismas que barre `deno task pin`). */
 const RAICES_PIN = ['index.html', 'src', 'docs', 'view'];
 
-/** Hash de contenido de un fichero publicado (6 caracteres): el sello `?v=` y el `hashes` del manifiesto. */
+/** Hash de contenido de un fichero publicado (6 caracteres): el mapa `hashes` del manifiesto. */
 function hashDe(ruta: string): string {
   return createHash('sha256').update(readFileSync(ruta)).digest('hex').slice(0, 6);
 }
@@ -101,7 +101,11 @@ function tagsPublicados(): Record<string, string> {
   for (const [tag, ruta] of Object.entries(RUTAS)) {
     const publicado = join(OUT, `${ruta}.js`);
     if (!existsSync(publicado)) throw new Error(`plugin: el tag ${tag} no está publicado en ${relative(ROOT, publicado)}`);
-    salida[tag] = `${ruta}.js?v=${hashDe(publicado)}`;
+    // La URL va SIN sello: los modulos publicados se importan entre si por ruta RELATIVA
+    // (sin `?v=`), asi que con el sello el loader y los imports internos pedirian el
+    // mismo modulo dos veces y el navegador evaluaria DOS instancias. La URL tiene que
+    // ser UNA para todos; el SHA del repo ya rompe la cache.
+    salida[tag] = `${ruta}.js`;
   }
   return salida;
 }

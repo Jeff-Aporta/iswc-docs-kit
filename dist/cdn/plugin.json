@@ -11,32 +11,32 @@
     "sha": "cdada0caa90addd486967538e29685e0fb2ac17f"
   },
   "tags": {
-    "docs-method": "js/components/docs/docs-method.js?v=cfe1ac",
-    "docs-path": "js/components/docs/docs-path.js?v=073a34",
-    "docs-json": "js/components/docs/docs-json.js?v=e24e8a",
-    "docs-doc": "js/components/docs/docs-doc.js?v=bc24a0",
-    "docs-home": "js/components/docs/docs-home.js?v=4efd4b",
-    "docs-params": "js/components/docs/docs-params.js?v=8b6226",
-    "docs-body": "js/components/docs/docs-body.js?v=963583",
-    "docs-try": "js/components/docs/docs-try.js?v=86d72d",
-    "docs-auth": "js/components/docs/docs-auth.js?v=5b129e",
-    "docs-export": "js/components/docs/docs-export.js?v=b8e1a6",
-    "docs-doc-reload": "js/components/docs/docs-doc-reload.js?v=b82420",
-    "docs-doc-actions": "js/components/docs/docs-doc-actions.js?v=f98481",
-    "docs-layout": "js/components/docs/docs-layout.js?v=8f559e",
-    "docs-book": "js/components/docs/docs-book.js?v=0f3255",
-    "docs-driver-switch": "js/components/docs/docs-driver-switch.js?v=1df408",
-    "docs-viewer": "js/components/docs/docs-viewer.js?v=c26f41",
-    "docs-responses": "js/components/docs/docs-responses.js?v=5b268b",
-    "docs-operation": "js/components/docs/docs-operation.js?v=b55982",
-    "docs-tag-group": "js/components/docs/docs-tag-group.js?v=b661fc",
-    "docs-info": "js/components/docs/docs-info.js?v=0cd43e",
-    "docs-server": "js/components/docs/docs-server.js?v=1b03ea",
-    "docs-nav": "js/components/docs/docs-nav.js?v=718b51",
-    "docs-app": "js/components/docs/docs-app.js?v=4d1964",
-    "docs-minidoc-code": "js/components/docs/docs-minidoc-code.js?v=baf108",
-    "docs-minidoc-view": "js/components/docs/docs-minidoc-view.js?v=a8b8c0",
-    "docs-minidoc": "js/components/docs/docs-minidoc.js?v=6d6d80"
+    "docs-method": "js/components/docs/docs-method.js",
+    "docs-path": "js/components/docs/docs-path.js",
+    "docs-json": "js/components/docs/docs-json.js",
+    "docs-doc": "js/components/docs/docs-doc.js",
+    "docs-home": "js/components/docs/docs-home.js",
+    "docs-params": "js/components/docs/docs-params.js",
+    "docs-body": "js/components/docs/docs-body.js",
+    "docs-try": "js/components/docs/docs-try.js",
+    "docs-auth": "js/components/docs/docs-auth.js",
+    "docs-export": "js/components/docs/docs-export.js",
+    "docs-doc-reload": "js/components/docs/docs-doc-reload.js",
+    "docs-doc-actions": "js/components/docs/docs-doc-actions.js",
+    "docs-layout": "js/components/docs/docs-layout.js",
+    "docs-book": "js/components/docs/docs-book.js",
+    "docs-driver-switch": "js/components/docs/docs-driver-switch.js",
+    "docs-viewer": "js/components/docs/docs-viewer.js",
+    "docs-responses": "js/components/docs/docs-responses.js",
+    "docs-operation": "js/components/docs/docs-operation.js",
+    "docs-tag-group": "js/components/docs/docs-tag-group.js",
+    "docs-info": "js/components/docs/docs-info.js",
+    "docs-server": "js/components/docs/docs-server.js",
+    "docs-nav": "js/components/docs/docs-nav.js",
+    "docs-app": "js/components/docs/docs-app.js",
+    "docs-minidoc-code": "js/components/docs/docs-minidoc-code.js",
+    "docs-minidoc-view": "js/components/docs/docs-minidoc-view.js",
+    "docs-minidoc": "js/components/docs/docs-minidoc.js"
   },
   "deps": {
     "docs-method": [],
@@ -93,7 +93,7 @@
     "js/components/docs/docs-minidoc-code.js": "baf108",
     "js/components/docs/docs-minidoc-view.js": "a8b8c0",
     "js/components/docs/docs-minidoc.js": "6d6d80",
-    "docsLoader.min.mjs": "2bbaf4"
+    "docsLoader.min.mjs": "3934e4"
   },
   "vistas": {
     "app": {
@@ -164,5 +164,5 @@
     "/docs": "app",
     "/docs/minidoc": "minidoc"
   },
-  "build": "2026-12-17T10:45:46Z"
+  "build": "2026-12-17T12:06:11Z"
 }
