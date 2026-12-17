@@ -23,8 +23,12 @@
   display: flex;
   align-items: center;
   gap: t.esp(2);
-  padding: t.esp(3) t.esp(4);
-  border-bottom: 1px solid var(--iswc-border);
+  min-block-size: 2.75em;
+  box-sizing: border-box;
+  padding: 0.25em t.esp(3);
+  /* Una franja fina con el color de la variante: la marca se ve sin pintar la cabecera entera. */
+  border-block-start: 0.1875em solid var(--iswc-docs-layout-color);
+  border-block-end: 1px solid var(--iswc-border);
   background: var(--iswc-bg-soft);
 }
 
@@ -43,13 +47,16 @@
   min-height: 0;
   /* El componente del kit expone estas variables para el divisor. Un divisor visible y con
      zona de agarre generosa: 1 px se ve fino pero es imposible de coger con el ratón. */
-  --divider-width: 0.625em;
+  --divider-width: 0.375em;
   --divider-hit-area: 0.875em;
 }
 
 .split-interno {
   height: 100%;
-  --divider-width: 0.625em;
+  /* Ningún lateral pasa de 1/3 de la ventana (autor, 16-dic-2026): el externo lo hace con
+     max-size="33%" (su ancho ES la ventana); el interno mide solo el resto, así que se topa aquí. */
+  --iswc-split-panel-max: 33.333vw;
+  --divider-width: 0.375em;
   --divider-hit-area: 0.875em;
 }
 
@@ -65,7 +72,7 @@
 /* Los laterales van pegados al borde de la ventana: el ancho lo decide quien arrastra, y
    robarle sitio con márgenes contradice eso. El aire va por dentro. */
 .lateral {
-  padding-block: t.esp(5);
+  padding-block: t.esp(3);
   background: var(--iswc-bg-soft);
 }
 
@@ -87,7 +94,7 @@
 }
 
 .centro {
-  padding: t.esp(6) t.esp(8) t.esp(10);
+  padding: t.esp(5) t.esp(6) t.esp(8);
   background: var(--iswc-bg);
 }
 
@@ -121,7 +128,7 @@ iswc-drawer {
     background: none;
   }
   .centro {
-    padding: t.esp(5) t.esp(4) t.esp(8);
+    padding: t.esp(4) t.esp(3) t.esp(6);
   }
 }
 

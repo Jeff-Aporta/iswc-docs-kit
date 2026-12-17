@@ -76,7 +76,9 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
 
 | Atributo | Qué es |
 | --- | --- |
-| `brand` | Lo que se ve en la cabecera. |
+| `brand` | El nombre de la app en la cabecera (una sola vez, junto al logo). |
+| `logo` | URL de la imagen del logo. Gana sobre `icon`. |
+| `icon` | Icono de Iconify para el logo si no hay `logo` (p. ej. `mdi:database`); por defecto `mdi:book-open-page-variant`. Toda app lleva logo: identidad siempre. Un hijo `slot="logo"` reemplaza ambos. |
 | `main` | Hoja inicial (si la URL no pide otra). |
 | `base` | Carpeta donde están las hojas; por defecto, la de la página. |
 | `adjuntos` | Mapa `prefijo:carpeta` para los embeds: `er:999-Adjuntos`. |

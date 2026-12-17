@@ -391,13 +391,21 @@ test('docs-layout trae un cajón y una hamburguesa por lateral', () => {
   l.remove();
 });
 
-test('docs-layout esconde las hamburguesas mientras los paneles caben', () => {
+test('docs-layout muestra siempre el botón de cada lateral y en escritorio pliega el panel', () => {
   // jsdom no implementa matchMedia con umbrales reales: sin coincidencia, ambos laterales
-  // están al lado y ninguna hamburguesa debe verse. Es el caso de escritorio.
+  // están al lado (escritorio). El botón se ve siempre; pulsarlo pliega y despliega el panel.
   const l = dom.window.document.createElement('docs-layout') as any;
   dom.window.document.body.append(l);
   for (const lado of ['inicio', 'fin']) {
-    assert.equal(l.shadowRoot!.querySelector(`.hamburguesa-${lado}`).hidden, true, `hamburguesa ${lado} visible de más`);
+    const boton = l.shadowRoot!.querySelector(`.hamburguesa-${lado}`);
+    const split = l.shadowRoot!.querySelector(`iswc-split-panel[data-zona="${lado}"]`);
+    assert.equal(boton.hidden, false, `botón ${lado} oculto`);
+    assert.equal(split.hasAttribute('collapse'), false, `${lado} nace plegado en escritorio`);
+    l.alternar(lado);
+    assert.equal(split.getAttribute('collapse'), lado === 'inicio' ? 'start' : 'end', `${lado} no se pliega`);
+    assert.equal(boton.getAttribute('aria-pressed'), 'false');
+    l.alternar(lado);
+    assert.equal(split.hasAttribute('collapse'), false, `${lado} no se despliega`);
   }
   l.remove();
 });

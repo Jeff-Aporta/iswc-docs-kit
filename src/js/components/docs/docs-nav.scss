@@ -1,4 +1,5 @@
 @use "mixins" as m;
+@use "iswc-mixins" as core;
 /* docs-nav — barra superior. */
 :host {
   display: block;
@@ -9,15 +10,17 @@
   backdrop-filter: blur(0.625em);
   border-bottom: 1px solid var(--iswc-border-soft);
   font-family: var(--iswc-font-sans);
+  /* Variantes estándar del kit: el brand de la paleta activa por defecto. */
+  @include core.variantes('iswc-docs-nav');
 }
 
 .barra {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1em;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0.6rem clamp(0.75rem, 2vw, 1.5rem);
+  padding: 0.375em clamp(0.75em, 2vw, 1.5em);
 }
 
 /* ── Marca ──────────────────────────────────────────────────── */
@@ -25,11 +28,11 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 0.55rem;
+  gap: 0.55em;
   min-width: 0;
-  padding: 0.2rem 0.4rem;
+  padding: 0.2em 0.4em;
   border: 0;
-  border-radius: 0.45rem;
+  border-radius: 0.45em;
   background: none;
   color: inherit;
   font: inherit;
@@ -40,14 +43,14 @@
     background: color-mix(in srgb, currentColor 6%, transparent);
   }
   &:focus-visible {
-    outline: 2px solid var(--iswc-accent);
+    outline: 2px solid var(--iswc-docs-nav-color);
     outline-offset: 2px;
   }
 }
 
 .marca-icono {
-  color: var(--iswc-accent);
-  font-size: 1.35rem;
+  color: var(--iswc-docs-nav-color);
+  font-size: 1.35em;
 }
 
 .marca-texto {
@@ -56,16 +59,16 @@
 }
 
 .marca-titulo {
-  color: var(--iswc-text);
-  font-size: 0.9375rem;
-  font-weight: 640;
+  color: var(--iswc-docs-nav-color-text);
+  font-size: 0.9375em;
+  font-weight: 700;
   letter-spacing: -0.012em;
   @include m.una-linea;
 }
 
 .marca-sub {
   color: var(--iswc-text);
-  font-size: 0.6875rem;
+  font-size: 0.6875em;
   opacity: 0.5;
   @include m.una-linea;
 }
@@ -73,25 +76,25 @@
 /* ── Búsqueda y acciones ────────────────────────────────────── */
 .busqueda {
   flex: 1;
-  min-width: 12rem;
-  max-width: 36rem;
+  min-width: 12em;
+  max-width: 36em;
 }
 
 .acciones {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 0.5rem;
+  gap: 0.5em;
   margin-left: auto;
 }
 
 /* ── Secciones ──────────────────────────────────────────────── */
 .secciones {
   display: flex;
-  gap: 0.15rem;
+  gap: 0.15em;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+  padding: 0 clamp(0.75em, 2vw, 1.5em);
   overflow-x: auto;
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -103,27 +106,27 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 0.35rem;
-  padding: 0.4rem 0.7rem;
+  gap: 0.35em;
+  padding: 0.4em 0.7em;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
   color: var(--iswc-text);
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.8125em;
   opacity: 0.6;
   transition: opacity 120ms ease, border-color 120ms ease;
   &:hover {
     opacity: 0.9;
   }
   &:focus-visible {
-    outline: 2px solid var(--iswc-accent);
+    outline: 2px solid var(--iswc-docs-nav-color);
     outline-offset: -2px;
-    border-radius: 0.25rem 0.25rem 0 0;
+    border-radius: 0.25em 0.25em 0 0;
   }
   &[selected] {
-    border-bottom-color: var(--iswc-accent);
+    border-bottom-color: var(--iswc-docs-nav-color);
     font-weight: 600;
     opacity: 1;
   }
@@ -133,13 +136,13 @@
 .busqueda-titulo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  max-width: var(--docs-ancho, 92rem);
+  gap: 0.6em;
+  max-width: var(--docs-ancho, 92em);
   margin: 0 auto;
-  padding: 0.55rem clamp(0.75rem, 2vw, 1.5rem) 0.65rem;
+  padding: 0.55em clamp(0.75em, 2vw, 1.5em) 0.65em;
   border-top: 1px solid var(--iswc-border-soft);
   color: var(--iswc-text);
-  font-size: 0.875rem;
+  font-size: 0.875em;
   font-weight: 600;
   letter-spacing: -0.012em;
 }
@@ -147,16 +150,16 @@
 .busqueda-titulo__q {
   font-family: var(--iswc-font-mono);
   font-weight: 650;
-  font-size: 0.8125rem;
+  font-size: 0.8125em;
   padding: 0.05em 0.45em;
-  border-radius: 0.3rem;
+  border-radius: 0.3em;
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 .busqueda-titulo__meta {
   margin-left: auto;
   color: var(--iswc-text);
-  font-size: 0.75rem;
+  font-size: 0.75em;
   font-weight: 500;
   opacity: 0.5;
   font-variant-numeric: tabular-nums;
@@ -165,15 +168,15 @@
 .busqueda-limpiar {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.3rem 0.55rem;
+  gap: 0.3em;
+  padding: 0.3em 0.55em;
   border: 0;
-  border-radius: 0.35rem;
+  border-radius: 0.35em;
   background: none;
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.75em;
   opacity: 0.7;
   &:hover {
     opacity: 1;
@@ -181,11 +184,11 @@
 }
 
 /* En móvil la búsqueda baja a su propia fila: en la misma que la marca y las
-   acciones queda con 4rem útiles y deja de servir para buscar. */
+   acciones queda con 4em útiles y deja de servir para buscar. */
 @media (max-width: 760px) {
   .barra {
     flex-wrap: wrap;
-    row-gap: 0.5rem;
+    row-gap: 0.5em;
   }
   .busqueda {
     order: 3;

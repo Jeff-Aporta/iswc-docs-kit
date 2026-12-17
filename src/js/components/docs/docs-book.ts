@@ -204,11 +204,12 @@ class DocsBook extends HTMLElement {
 
   /** El visor mira la variante para repintarla en el armazón. */
   static get observedAttributes(): string[] {
-    return ['color'];
+    return ['color', 'logo', 'icon'];
   }
 
   attributeChangedCallback(): void {
     this.#sincronizarColor();
+    this.#pintarLogo();
   }
 
   connectedCallback(): void {
@@ -242,9 +243,9 @@ class DocsBook extends HTMLElement {
 
   /** Pone el cursor en el buscador del índice. */
   enfocarBusqueda(): void {
-    const input = this.#root.querySelector<HTMLInputElement>('.buscar input');
+    const input = this.#root.querySelector<HTMLElement & { value: string; focus(): void }>('.buscar iswc-input');
     input?.focus();
-    input?.select();
+    (input as { select?: () => void } | null)?.select?.();
   }
 
   /* ── Arranque ─────────────────────────────────────────────── */
@@ -257,7 +258,7 @@ class DocsBook extends HTMLElement {
     this.#desuscribir = subscribeUrlState(() => {
       void this.#desdeUrl();
     });
-    await this.#asegurar(['iswc-md-render', 'iswc-split-panel', 'iswc-drawer', 'iswc-icon', 'iswc-button']);
+    await this.#asegurar(['iswc-md-render', 'iswc-split-panel', 'iswc-drawer', 'iswc-icon', 'iswc-button', 'iswc-input', 'iswc-details']);
     const estado = readSState();
     const ruta = this.#rutaInicial(typeof estado[PARAM_HOJA] === 'string' ? estado[PARAM_HOJA] : '');
     const ancla = typeof estado[PARAM_ANCLA] === 'string' ? estado[PARAM_ANCLA] : '';
@@ -548,7 +549,9 @@ class DocsBook extends HTMLElement {
       const hoja = trozos[0] ?? '';
       const ancla = slugAncla(trozos[1] ?? '');
       const hallada = this.#rutaDeHoja(hoja);
-      if (!hallada) return m;
+      // Sin hoja en el libro queda su texto: dejar `[[a|b]]` crudo metía un `|` que, dentro de
+      // una tabla, partía la celda y creaba una tercera columna fantasma.
+      if (!hallada) return etiqueta || destino;
       const url = rutaRelativa(this.#dirPagina().pathname, new URL(hallada, base).pathname) + (ancla ? '#' + ancla : '');
       const textoEnlace = etiqueta || hoja.split('/').pop() || hoja;
       return '[' + textoEnlace + '](' + url + ')';
@@ -593,14 +596,16 @@ class DocsBook extends HTMLElement {
     this.#root.append(html`
       <docs-layout class="armazon">
         <div slot="cabecera" class="cabecera">
-          <span class="marca"></span>
+          <span class="logo" part="logo" aria-hidden="true"><slot name="logo"><img class="logo-img" alt="" hidden><iswc-icon class="logo-icono"></iswc-icon></slot></span>
+          <span class="marca" part="marca"></span>
+          <span class="separador" aria-hidden="true"></span>
           <span class="titulo"></span>
           <span class="hueco"></span>
           <slot name="cabecera"></slot>
         </div>
         <nav slot="inicio" class="lateral inicio" aria-label="Índice de la documentación">
           <div class="buscar">
-            <input type="search" autocomplete="off" spellcheck="false" placeholder="Buscar…" aria-label="Buscar en la documentación">
+            <iswc-input type="search" size="sm" autocomplete="off" placeholder="Buscar…" aria-label="Buscar en la documentación"></iswc-input>
           </div>
           <p class="resumen" hidden></p>
           <nav class="lista" aria-label="Hojas"></nav>
@@ -634,6 +639,26 @@ class DocsBook extends HTMLElement {
     else layout.removeAttribute('color');
   }
 
+  /**
+   * El logo de la cabecera: toda app tiene identidad, así que SIEMPRE hay uno.
+   * `logo` (URL de una imagen) gana; sin él, `icon` (un nombre de Iconify,
+   * p. ej. `mdi:database`) pintado con el color de la variante; sin ninguno,
+   * un libro de Iconify. Un hijo con slot="logo" reemplaza todo.
+   */
+  #pintarLogo(): void {
+    const img = this.#root.querySelector<HTMLImageElement>('.logo-img');
+    const icono = this.#root.querySelector<HTMLElement>('.logo-icono');
+    const url = (this.getAttribute('logo') ?? '').trim();
+    if (img) {
+      img.hidden = !url;
+      if (url && img.getAttribute('src') !== url) img.src = url;
+    }
+    if (icono) {
+      icono.hidden = Boolean(url);
+      icono.setAttribute('icon', (this.getAttribute('icon') ?? '').trim() || 'mdi:book-open-page-variant');
+    }
+  }
+
   #pintarCabecera(titulo: string): void {
     const marca = this.#root.querySelector('.marca');
     const hueco = this.#root.querySelector('.titulo');
@@ -644,6 +669,7 @@ class DocsBook extends HTMLElement {
       ? titulo.slice(brand.length).replace(/^[\s·:—-]+/, '')
       : titulo;
     if (marca) marca.textContent = brand;
+    this.#pintarLogo();
     if (hueco) hueco.textContent = limpio;
     document.title = brand
       ? brand + ' · ' + (limpio || 'Documentación')
@@ -696,10 +722,14 @@ class DocsBook extends HTMLElement {
         bloques.push(...items);
         continue;
       }
-      const details = document.createElement('details');
+      // El grupo es un <iswc-details> del kit: el plegado, el teclado y el aria son suyos.
+      const details = document.createElement('iswc-details');
       details.className = 'grupo';
-      details.open = true;
-      const summary = document.createElement('summary');
+      details.setAttribute('variant', 'plain');
+      details.setAttribute('open', '');
+      const summary = document.createElement('span');
+      summary.slot = 'summary';
+      summary.className = 'resumen-grupo';
       summary.textContent = grupo;
       const cuenta = document.createElement('span');
       cuenta.className = 'cuenta';
@@ -978,11 +1008,21 @@ class DocsBook extends HTMLElement {
     const siguiente = indice >= 0 && indice < this.#hojas.length - 1 ? this.#hojas[indice + 1] : undefined;
     const boton = (hoja: Hoja | undefined, clase: string, rotulo: string): HTMLElement | null => {
       if (!hoja) return null;
+      // Tarjeta de paso: el sentido arriba (pequeño, atenuado) y el título de la hoja abajo con el
+      // color de la variante. Es un iswc-button del kit: el foco, el teclado y el ripple son suyos.
       const btn = document.createElement('iswc-button');
-      btn.className = clase;
-      btn.setAttribute('variant', 'plain');
+      btn.className = 'paso ' + clase;
+      btn.setAttribute('variant', 'outlined');
+      btn.setAttribute('color', (this.getAttribute('color') ?? '').trim() || 'brand');
       btn.dataset.ruta = hoja.ruta;
-      btn.textContent = rotulo + ' · ' + hoja.titulo;
+      btn.setAttribute('aria-label', rotulo + ': ' + hoja.titulo);
+      const sentido = document.createElement('span');
+      sentido.className = 'sentido';
+      sentido.textContent = rotulo;
+      const titulo = document.createElement('span');
+      titulo.className = 'destino';
+      titulo.textContent = hoja.titulo;
+      btn.append(sentido, titulo);
       return btn;
     };
     const nodos: HTMLElement[] = [];
@@ -1150,7 +1190,7 @@ class DocsBook extends HTMLElement {
   /* ── Eventos ──────────────────────────────────────────────── */
 
   #escuchar(): void {
-    const input = this.#root.querySelector<HTMLInputElement>('.buscar input');
+    const input = this.#root.querySelector<HTMLElement & { value: string; focus(): void }>('.buscar iswc-input');
     input?.addEventListener('input', () => {
       this.#consulta = input.value;
       this.#pintarIndice();
@@ -1186,7 +1226,7 @@ class DocsBook extends HTMLElement {
         const enlace = evento.composedPath().find((n) => n instanceof HTMLAnchorElement) as HTMLAnchorElement | undefined;
         if (!enlace) return;
         const url = new URL(enlace.href, location.href);
-        if (/\.svg$/i.test(url.pathname)) {
+        if (/\.(svg|png|jpe?g|gif|webp|avif|bmp|ico)$/i.test(url.pathname)) {
           evento.preventDefault();
           globalThis.open(url.href, '_blank', 'noopener');
           return;
