@@ -34,7 +34,7 @@ caducarPrefsSiCambioBuild();
  *  el viewport ese ancho se mantiene y el centro es quien se ajusta. */
 const PROPORCIONES: Array<{ sel: string; pct: number }> = [
   { sel: '.split-externo', pct: 18 },
-  { sel: '.split-interno', pct: 36 },
+  { sel: '.split-interno', pct: 22 },
 ];
 
 /** Por debajo de esto un panel no es «estrecho», es un accidente: se recalcula el reparto. */
@@ -108,10 +108,29 @@ class DocsLayout extends HTMLElement {
   get #finEsCajon(): boolean { return this.#mqFin?.matches ?? false; }
   get #inicioEsCajon(): boolean { return this.#mqInicio?.matches ?? false; }
 
+  /** Laterales que el lector plegó en modo panel (pantalla ancha). */
+  #plegados = new Set<'inicio' | 'fin'>();
+
   /** Abre el lateral que esté en modo cajón. */
   abrir(lado: 'inicio' | 'fin'): void {
     const cajon = this.#root.querySelector(`iswc-drawer[data-lado="${lado}"]`) as (HTMLElement & { open?: boolean }) | null;
     if (cajon) cajon.open = true;
+  }
+
+  /**
+   * El botón de cada lateral: SIEMPRE visible (autor, 16-dic-2026). En pantalla ancha pliega o
+   * despliega el panel; en pantalla pequeña el panel ya nace plegado (cajón) para no robarle
+   * ancho a la lectura, y el botón lo abre encima.
+   */
+  alternar(lado: 'inicio' | 'fin'): void {
+    const esCajon = lado === 'inicio' ? this.#inicioEsCajon : this.#finEsCajon;
+    if (esCajon) {
+      this.abrir(lado);
+      return;
+    }
+    if (this.#plegados.has(lado)) this.#plegados.delete(lado);
+    else this.#plegados.add(lado);
+    this.#sincronizarModo();
   }
 
   /**
@@ -131,12 +150,13 @@ class DocsLayout extends HTMLElement {
       if (destino && ranura && ranura.parentElement !== destino) destino.append(ranura);
       // El split oculta el panel vacío: si no, dejaría una franja muerta y un divisor inútil.
       const split = this.#root.querySelector(`iswc-split-panel[data-zona="${lado}"]`) as (HTMLElement & { collapse?: string | null }) | null;
+      const plegado = esCajon || this.#plegados.has(lado);
       if (split) {
-        if (esCajon) split.setAttribute('collapse', lado === 'inicio' ? 'start' : 'end');
+        if (plegado) split.setAttribute('collapse', lado === 'inicio' ? 'start' : 'end');
         else split.removeAttribute('collapse');
       }
       const boton = this.#root.querySelector(`.hamburguesa-${lado}`) as HTMLElement | null;
-      if (boton) boton.hidden = !esCajon;
+      if (boton) boton.setAttribute('aria-pressed', String(!plegado));
     }
     emitir(this, 'docs-layout-modo', { inicio: this.#inicioEsCajon ? 'cajon' : 'panel', fin: this.#finEsCajon ? 'cajon' : 'panel' });
   }
@@ -149,10 +169,9 @@ class DocsLayout extends HTMLElement {
           class="hamburguesa hamburguesa-inicio"
           variant="plain"
           size="small"
-          hidden
-          aria-label="Abrir el índice de endpoints"
-          oniswc-click=${() => this.abrir('inicio')}
-        ><iswc-icon icon="mdi:menu"></iswc-icon></iswc-button>
+          aria-label="Mostrar u ocultar el panel izquierdo"
+          oniswc-click=${() => this.alternar('inicio')}
+        ><iswc-icon icon="mdi:dock-left"></iswc-icon></iswc-button>
 
         <div class="cabecera-slot"><slot name="cabecera"></slot></div>
 
@@ -160,23 +179,22 @@ class DocsLayout extends HTMLElement {
           class="hamburguesa hamburguesa-fin"
           variant="plain"
           size="small"
-          hidden
-          aria-label="Abrir la petición y la respuesta"
-          oniswc-click=${() => this.abrir('fin')}
-        ><iswc-icon icon="mdi:code-braces"></iswc-icon></iswc-button>
+          aria-label="Mostrar u ocultar el panel derecho"
+          oniswc-click=${() => this.alternar('fin')}
+        ><iswc-icon icon="mdi:dock-right"></iswc-icon></iswc-button>
       </header>
 
-      <iswc-split-panel class="split-externo" data-zona="inicio" position="18" snap="14% 18% 24%" snap-threshold="16" storage-key="docs:split:inicio">
+      <iswc-split-panel class="split-externo" data-zona="inicio" position="18" snap="14% 18% 24%" snap-threshold="16" max-size="33%" storage-key="docs:split:inicio">
         <div slot="start" class="lateral hueco-inicio"><slot name="inicio"></slot></div>
         <div slot="end" class="resto">
           <iswc-split-panel
             class="split-interno"
             data-zona="fin"
             primary="end"
-            position="36"
-            snap="28% 36% 44%"
+            position="22"
+            snap="18% 22% 30%"
             snap-threshold="16"
-            storage-key="docs:split:fin:v2"
+            storage-key="docs:split:fin:v3"
           >
             <div slot="start" class="centro"><slot name="centro"></slot></div>
             <div slot="end" class="lateral hueco-fin"><slot name="fin"></slot></div>

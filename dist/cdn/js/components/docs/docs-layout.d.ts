@@ -28,5 +28,11 @@ declare class DocsLayout extends HTMLElement {
     disconnectedCallback(): void;
     /** Abre el lateral que esté en modo cajón. */
     abrir(lado: 'inicio' | 'fin'): void;
+    /**
+     * El botón de cada lateral: SIEMPRE visible (autor, 16-dic-2026). En pantalla ancha pliega o
+     * despliega el panel; en pantalla pequeña el panel ya nace plegado (cajón) para no robarle
+     * ancho a la lectura, y el botón lo abre encima.
+     */
+    alternar(lado: 'inicio' | 'fin'): void;
 }
 export { DocsLayout };

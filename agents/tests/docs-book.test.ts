@@ -80,7 +80,13 @@ await import('../../dist/cdn/js/components/docs/docs-book.js');
 
 /** Las hojas del libro de prueba: una por grupo, con su título y su cuerpo. */
 const hojas = [
-  { ruta: 'README.md', titulo: 'Inicio', cuerpo: '# Inicio\n\nEl punto de entrada del libro.' },
+  {
+    ruta: 'README.md',
+    titulo: 'Inicio',
+    // La tabla lleva un wikilink a algo que NO es una hoja del libro, con alias: su `|` no puede
+    // partir la celda (antes quedaba crudo y creaba una tercera columna fantasma).
+    cuerpo: '# Inicio\n\nEl punto de entrada del libro.\n\n| Doc | Uso |\n|---|---|\n| Avisos | Ver la skill [[avisos|agents/skills/avisos.md]]. |',
+  },
   {
     ruta: '010-General/010-Arquitectura.md',
     titulo: 'Arquitectura',
@@ -137,7 +143,8 @@ function montar(): { book: any; root: ShadowRoot } {
 
 /** Escribe en el buscador del visor. */
 const buscar = (root: ShadowRoot, texto: string): void => {
-  const input = root.querySelector<HTMLInputElement>('.buscar input')!;
+  // El buscador es un <iswc-input> del kit (reuso estricto): su `value` y su evento `input`.
+  const input = root.querySelector<HTMLElement & { value: string }>('.buscar iswc-input')!;
   input.value = texto;
   input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
 };
@@ -226,6 +233,20 @@ test('B-5 — el contrato público sigue igual', async () => {
     ruta: '010-General/010-Arquitectura.md',
     titulo: 'Arquitectura',
   });
+  // jsdom no define <iswc-input>: se comprueba que el foco se le pide al campo del kit.
+  const campo = root.querySelector<HTMLElement>('.buscar iswc-input')!;
+  let enfocado = false;
+  campo.focus = () => { enfocado = true; };
   book.enfocarBusqueda();
-  assert.equal(root.activeElement, root.querySelector('.buscar input'));
+  assert.equal(enfocado, true);
+});
+
+test('W-1 — un wikilink que no es hoja queda como texto y no parte la celda de una tabla', async () => {
+  const { root } = montar();
+  await asentar(30);
+  const md = String((root.querySelector('iswc-md-render') as any).value ?? '');
+  assert.ok(!md.includes('[['), 'el wikilink quedó crudo');
+  const fila = md.split('\n').find((l) => l.startsWith('| Avisos'))!;
+  assert.equal(fila.split('|').length - 2, 2, 'la fila tiene más celdas que la cabecera');
+  assert.match(fila, /agents\/skills\/avisos\.md/);
 });
