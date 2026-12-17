@@ -103,7 +103,7 @@
   // Todo el kit (CSS base + tags) sale del loader ISWC: el loader aplica host + mirrors +
   // sheet-cache. El consumer fija origen/bust y solo espera assets; así el CSS
   // resuelve la ruta correcta (raíz o core/) y se invalidan caches viejos al cambiar el `v`.
-  const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@586fbe2a4e7bf58f7942e6e4cebbc91ba29f6057/dist/cdn';
+  const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn';
   const { iswcLoader: L } = await import(`${KIT}/core/loader.min.js`);
   const { DOCS_KIT_TAGS } = await import('./dist/cdn/js/kit-tags.js');
   // host + mirrors por el loader; los overrides de test (host/v/mirrors/ref) van en ?iswc=<b64url-json>.
