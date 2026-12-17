@@ -6,7 +6,7 @@
   <title>docs-book · preview</title>
   <script src="../preview-boot.js"></script>
   <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@67caa2039e04bdcb5b516b84e0d3bc608d84112d/dist/cdn/core/loader.min.mjs');
+    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7ff6601e3368d25865d4d5e8173731fba60ecf0c/dist/cdn/core/loader.min.mjs');
     const { DOCS_KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.js');
     await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
     await L.load(...DOCS_KIT_TAGS);
