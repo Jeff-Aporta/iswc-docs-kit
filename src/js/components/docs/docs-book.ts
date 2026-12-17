@@ -258,7 +258,7 @@ class DocsBook extends HTMLElement {
     this.#desuscribir = subscribeUrlState(() => {
       void this.#desdeUrl();
     });
-    await this.#asegurar(['iswc-md-render', 'iswc-split-panel', 'iswc-drawer', 'iswc-icon', 'iswc-button', 'iswc-input', 'iswc-details']);
+    await this.#asegurar(['iswc-md-render', 'iswc-split-panel', 'iswc-drawer', 'iswc-icon', 'iswc-button', 'iswc-input']);
     const estado = readSState();
     const ruta = this.#rutaInicial(typeof estado[PARAM_HOJA] === 'string' ? estado[PARAM_HOJA] : '');
     const ancla = typeof estado[PARAM_ANCLA] === 'string' ? estado[PARAM_ANCLA] : '';
@@ -722,13 +722,13 @@ class DocsBook extends HTMLElement {
         bloques.push(...items);
         continue;
       }
-      // El grupo es un <iswc-details> del kit: el plegado, el teclado y el aria son suyos.
-      const details = document.createElement('iswc-details');
+      // El grupo es plano (autor, 16-dic-2026): un título y sus hojas, sin acordeón. Así el panel
+      // izquierdo es el mismo de los demos y todo el índice se ve de un vistazo.
+      const details = document.createElement('div');
       details.className = 'grupo';
-      details.setAttribute('variant', 'plain');
-      details.setAttribute('open', '');
-      const summary = document.createElement('span');
-      summary.slot = 'summary';
+      details.setAttribute('role', 'group');
+      details.setAttribute('aria-label', grupo);
+      const summary = document.createElement('p');
       summary.className = 'resumen-grupo';
       summary.textContent = grupo;
       const cuenta = document.createElement('span');
@@ -824,9 +824,9 @@ class DocsBook extends HTMLElement {
         : 'Resultados por titulo y cuerpo';
       return;
     }
-    const modulos = new Set(this.#hojas.map((h) => h.grupo)).size;
-    resumen.hidden = false;
-    resumen.textContent = this.#hojas.length + ' hojas \u00b7 ' + modulos + ' modulos';
+    // Sin búsqueda no hay resumen (autor, 16-dic-2026): «70 hojas · 6 módulos» no le aporta al lector.
+    resumen.hidden = true;
+    resumen.textContent = '';
   }
 
   #itemHoja(hoja: Hoja): HTMLElement {
