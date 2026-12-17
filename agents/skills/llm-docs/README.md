@@ -82,7 +82,7 @@ const md = issDocsToMarkdown({ meta, paths, config, general });
 ```html
 <script type="module">
   import { iswcLoader as L } from
-    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7ff6601e3368d25865d4d5e8173731fba60ecf0c/dist/cdn/core/loader.min.mjs";
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7cf2dd0cde45ec6bcce871f9163768ec20a2374a/dist/cdn/core/loader.min.mjs";
   import { DOCS_KIT_TAGS } from
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/js/kit-tags.js";
   await L.load(...DOCS_KIT_TAGS);
@@ -115,7 +115,7 @@ Cargar el plugin desde una página:
 
 ```ts
 const { iswcLoader: L } = await import(
-  "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7ff6601e3368d25865d4d5e8173731fba60ecf0c/dist/cdn/core/loader.min.js"
+  "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@7cf2dd0cde45ec6bcce871f9163768ec20a2374a/dist/cdn/core/loader.min.js"
 );
 await L.loadPlugin({
   app: "iswc-docs-kit",
