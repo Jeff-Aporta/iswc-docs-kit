@@ -57,7 +57,7 @@
   <div class="shell-fondo" id="fondoNav" hidden></div>
 
   <script type="module">
-    import catalogo, { categorias } from './manifest.js';
+    import catalogo, { categories } from './manifest.js';
 
     const raiz = document.documentElement;
     const nav = document.getElementById('nav');
@@ -147,7 +147,7 @@
       return btn;
     };
 
-    for (const cat of categorias) {
+    for (const cat of categories) {
       const lista = catalogo.filter((c) => c.category === cat.id);
       if (!lista.length) continue;
       const grupo = document.createElement('div');

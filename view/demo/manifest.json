@@ -1,106 +1,106 @@
 [
   {
     "tag": "docs-method",
-    "file": "../../src/js/components/docs/docs-method.json?v=05ae0214"
+    "file": "../../src/js/components/docs/operation/docs-method.json?v=05ae0214"
   },
   {
     "tag": "docs-path",
-    "file": "../../src/js/components/docs/docs-path.json?v=f3ef3684"
+    "file": "../../src/js/components/docs/operation/docs-path.json?v=f3ef3684"
   },
   {
     "tag": "docs-json",
-    "file": "../../src/js/components/docs/docs-json.json?v=0bb60623"
+    "file": "../../src/js/components/docs/document/docs-json.json?v=0bb60623"
   },
   {
     "tag": "docs-doc",
-    "file": "../../src/js/components/docs/docs-doc.json?v=a746db2a"
+    "file": "../../src/js/components/docs/document/docs-doc.json?v=a746db2a"
   },
   {
     "tag": "docs-params",
-    "file": "../../src/js/components/docs/docs-params.json?v=6b7c7328"
+    "file": "../../src/js/components/docs/operation/docs-params.json?v=6b7c7328"
   },
   {
     "tag": "docs-body",
-    "file": "../../src/js/components/docs/docs-body.json?v=ef20f222"
+    "file": "../../src/js/components/docs/operation/docs-body.json?v=ef20f222"
   },
   {
     "tag": "docs-responses",
-    "file": "../../src/js/components/docs/docs-responses.json?v=91762b1b"
+    "file": "../../src/js/components/docs/operation/docs-responses.json?v=91762b1b"
   },
   {
     "tag": "docs-try",
-    "file": "../../src/js/components/docs/docs-try.json?v=5a57f6d4"
+    "file": "../../src/js/components/docs/operation/docs-try.json?v=5a57f6d4"
   },
   {
     "tag": "docs-operation",
-    "file": "../../src/js/components/docs/docs-operation.json?v=14137802"
+    "file": "../../src/js/components/docs/operation/docs-operation.json?v=14137802"
   },
   {
     "tag": "docs-tag-group",
-    "file": "../../src/js/components/docs/docs-tag-group.json?v=d0eb36b2"
+    "file": "../../src/js/components/docs/shell/docs-tag-group.json?v=d0eb36b2"
   },
   {
     "tag": "docs-info",
-    "file": "../../src/js/components/docs/docs-info.json?v=37ae6a92"
+    "file": "../../src/js/components/docs/shell/docs-info.json?v=37ae6a92"
   },
   {
     "tag": "docs-home",
-    "file": "../../src/js/components/docs/docs-home.json?v=330d5490"
+    "file": "../../src/js/components/docs/shell/docs-home.json?v=330d5490"
   },
   {
     "tag": "docs-server",
-    "file": "../../src/js/components/docs/docs-server.json?v=e9055d03"
+    "file": "../../src/js/components/docs/session/docs-server.json?v=e9055d03"
   },
   {
     "tag": "docs-auth",
-    "file": "../../src/js/components/docs/docs-auth.json?v=9bb9fb18"
+    "file": "../../src/js/components/docs/session/docs-auth.json?v=9bb9fb18"
   },
   {
     "tag": "docs-export",
-    "file": "../../src/js/components/docs/docs-export.json?v=a6bec590"
+    "file": "../../src/js/components/docs/document/docs-export.json?v=a6bec590"
   },
   {
     "tag": "docs-doc-reload",
-    "file": "../../src/js/components/docs/docs-doc-reload.json?v=1c357c4c"
+    "file": "../../src/js/components/docs/document/docs-doc-reload.json?v=1c357c4c"
   },
   {
     "tag": "docs-doc-actions",
-    "file": "../../src/js/components/docs/docs-doc-actions.json?v=1cc1dafe"
+    "file": "../../src/js/components/docs/document/docs-doc-actions.json?v=1cc1dafe"
   },
   {
     "tag": "docs-nav",
-    "file": "../../src/js/components/docs/docs-nav.json?v=346bcb58"
+    "file": "../../src/js/components/docs/shell/docs-nav.json?v=346bcb58"
   },
   {
     "tag": "docs-layout",
-    "file": "../../src/js/components/docs/docs-layout.json?v=d9676f36"
+    "file": "../../src/js/components/docs/shell/docs-layout.json?v=d9676f36"
   },
   {
     "tag": "docs-driver-switch",
-    "file": "../../src/js/components/docs/docs-driver-switch.json?v=05ae8aeb"
+    "file": "../../src/js/components/docs/shell/docs-driver-switch.json?v=05ae8aeb"
   },
   {
     "tag": "docs-viewer",
-    "file": "../../src/js/components/docs/docs-viewer.json?v=a53998d9"
+    "file": "../../src/js/components/docs/shell/docs-viewer.json?v=a53998d9"
   },
   {
     "tag": "docs-app",
-    "file": "../../src/js/components/docs/docs-app.json?v=99a3cf82"
+    "file": "../../src/js/components/docs/shell/docs-app.json?v=99a3cf82"
   },
   {
     "tag": "docs-minidoc",
-    "file": "../../src/js/components/docs/docs-minidoc.json?v=e87c9a63"
+    "file": "../../src/js/components/docs/minidoc/docs-minidoc.json?v=e87c9a63"
   },
   {
     "tag": "docs-minidoc-view",
-    "file": "../../src/js/components/docs/docs-minidoc-view.json?v=8f4642d1"
+    "file": "../../src/js/components/docs/minidoc/docs-minidoc-view.json?v=8f4642d1"
   },
   {
     "tag": "docs-minidoc-code",
-    "file": "../../src/js/components/docs/docs-minidoc-code.json?v=a4b49c4e"
+    "file": "../../src/js/components/docs/minidoc/docs-minidoc-code.json?v=a4b49c4e"
   },
   {
     "tag": "docs-book",
-    "file": "../../src/js/components/docs/docs-book.json?v=1cc0ac8b"
+    "file": "../../src/js/components/docs/document/docs-book.json?v=1cc0ac8b"
   }
 ]

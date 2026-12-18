@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" class="theme-dark" data-theme="dark" data-palette="contapyme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>docs-params Â· preview</title>
+  <script src="../../preview-boot.js"></script>
+  <script type="application/json" data-iswc-plugin>
+    [
+      {"usuario":"Jeff-Aporta","repo":"iswc-ui-kit","sha":"2257d8787621ae52d32013181e65a3b1368a90a4","tipo":"componentes","tags":["iswc-button","iswc-button-group","iswc-callout","iswc-checkbox","iswc-code","iswc-copy-button","iswc-details","iswc-dialog","iswc-divider","iswc-drawer","iswc-dropdown","iswc-dropdown-item","iswc-file-input","iswc-input","iswc-option","iswc-palette-selector","iswc-select","iswc-spinner","iswc-split-panel","iswc-tag","iswc-textarea","iswc-theme-toggle","iswc-toast"]},
+      {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"bec352d600e376a9cb9a2188cc4e6f8c4b215f05","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
+    ]
+  </script>
+  <script type="module">
+    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs');
+    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
+    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
+    await L.load(...DOCS_KIT_TAGS);
+    await L.observar();
+  </script>
+  <link rel="stylesheet" href="../../styles/preview.css">
+</head>
+<body>
+  <main class="preview"></main>
+  <iswc-toast placement="bottom-end"></iswc-toast>
+
+  <script type="module">
+    import '../../../dist/cdn/js/components/docs/docs-params.js';
+    import { create, section, montar, registrarEventos } from '../../preview-kit.js';
+
+    const params = [
+      { name: 'itercero', in: 'path', required: true, description: 'Identificador interno.', schema: { type: 'integer' }, example: 810000630 },
+      { name: 'search', in: 'query', description: 'Texto libre sobre nombre y documento.', schema: { type: 'string' } },
+      { name: 'estado', in: 'query', description: 'Filtra por estado.', schema: { type: 'string', enum: ['todos', 'activos', 'inactivos'], default: 'activos' } },
+      { name: 'limit', in: 'query', schema: { type: 'integer', default: 50 } },
+      { name: 'X-Request-Id', in: 'header', description: 'CorrelaciÃ³n en los logs.', schema: { type: 'string' } },
+    ];
+
+    const conLog = (props) => {
+      const nodo = create('docs-params', props);
+      const log = registrarEventos(nodo, ['docs-param-change']);
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:grid;gap:.6rem';
+      wrap.append(nodo, log);
+      return wrap;
+    };
+
+    montar('docs-params', 'Campos de parÃ¡metros. Es controlado: no guarda los valores, los emite en docs-param-change. El enum se pinta como iswc-select, no como campo libre.', [
+      section('Mezcla de ubicaciones', 'Escribe en los campos para ver los eventos que emite.',
+        conLog({ params, values: { itercero: '810000630', estado: 'activos' }, titulo: 'ParÃ¡metros' })),
+      section('Deshabilitado', 'Durante una peticiÃ³n en curso, todos los campos se bloquean a la vez.',
+        create('docs-params', { params: params.slice(0, 3), values: {}, disabled: true, titulo: 'En curso' })),
+      section('Sin parÃ¡metros', 'No pinta nada: un tÃ­tulo de secciÃ³n vacÃ­o es ruido.',
+        create('docs-params', { params: [], values: {}, titulo: 'VacÃ­o' })),
+    ]);
+  </script>
+</body>
+</html>

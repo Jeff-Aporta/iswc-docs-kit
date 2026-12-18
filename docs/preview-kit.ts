@@ -14,39 +14,39 @@ const $ = (sel: string) => document.querySelector<HTMLElement>(sel);
  * `props` se asigna por propiedad, nunca por atributo: los payloads del visor
  * llevan objetos anidados.
  */
-export function crear(tag: string, props?: unknown): HTMLElement {
+export function create(tag: string, props?: unknown): HTMLElement {
   const node = document.createElement(tag) as HTMLElement & { props?: unknown };
   if (props !== undefined) node.props = props;
   return node;
 }
 
 /** Sección con título, nota opcional y contenido. */
-export function caso(
+export function section(
   titulo: string,
   nota: string | null | undefined,
   ...nodos: (Node | null | undefined)[]
 ): HTMLElement {
-  const section = document.createElement('section');
-  section.className = 'caso';
+  const sec = document.createElement('section');
+  sec.className = 'section';
 
   const h = document.createElement('h2');
-  h.className = 'caso__titulo';
+  h.className = 'section__title';
   h.textContent = titulo;
-  section.append(h);
+  sec.append(h);
 
   if (nota) {
     const p = document.createElement('p');
-    p.className = 'caso__nota';
+    p.className = 'section__note';
     p.textContent = nota;
-    section.append(p);
+    sec.append(p);
   }
 
   const cuerpo = document.createElement('div');
-  cuerpo.className = 'caso__cuerpo';
+  cuerpo.className = 'section__body';
   cuerpo.append(...nodos.filter((n): n is Node => n != null));
-  section.append(cuerpo);
+  sec.append(cuerpo);
 
-  return section;
+  return sec;
 }
 
 /** Monta los casos dentro de `<main class="preview">` y sella el encabezado. */

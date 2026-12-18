@@ -5,7 +5,7 @@
  * ficha por componente, con sus secciones y sus bloques. Los bloques `demo` se pintan de verdad:
  * se crea el elemento que declara el markup y se le asignan las `props` de la ficha.
  *
- * Las VISTAS también se presentan aquí: cada vista del registro (`VIEW_TAGS`) sale con su ficha y
+ * Las VIEWS también se presentan aquí: cada vista del registro (`VIEW_TAGS`) sale con su ficha y
  * con su página aislada (`view/demo/<vista>/index.html`), montada en un `iframe` para que se vea entera.
  *
  * Sin framework y sin `eval`: solo DOM y `fetch`.

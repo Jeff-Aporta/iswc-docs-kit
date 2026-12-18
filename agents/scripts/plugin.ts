@@ -14,8 +14,8 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { LAYOUTS, RUTAS, RUTAS_PUBLICAS, VISTAS } from '../../src/js/kit-tags.ts';
+import { basename, dirname, join, relative, resolve } from 'node:path';
+import { SOURCE_FOLDERS, LAYOUTS, ROUTES, PUBLIC_ROUTES, VIEWS } from '../../src/js/kit-tags.ts';
 
 const ROOT = join(import.meta.dirname!, '../..');
 const OUT = join(ROOT, 'dist', 'cdn');
@@ -69,21 +69,28 @@ export function pinDelKit(): string {
   return [...pines][0]!;
 }
 
+/** El fuente de un componente: su carpeta de dominio (`src/js/components/docs/<dominio>/`). */
+function fuenteDe(tag: string): string {
+  const dominio = SOURCE_FOLDERS[tag];
+  return join(FUENTES, dominio ?? '', `${tag}.ts`);
+}
+
 /** Los componentes que importa un componente (sus hermanos `docs-*`), en el orden del fichero. */
 function hermanos(tag: string): string[] {
-  const fuente = join(FUENTES, `${tag}.ts`);
+  const fuente = fuenteDe(tag);
   if (!existsSync(fuente)) return [];
   const texto = readFileSync(fuente, 'utf8');
   const salida: string[] = [];
-  for (const m of texto.matchAll(/(?:import|from)\s*['"]\.\/([\w-]+)\.js['"]/g)) {
-    const t = m[1]!;
+  for (const m of texto.matchAll(/(?:import|from)\s*['"](\.[^'"]+)['"]/g)) {
+    const t = basename(resolve(dirname(fuente), m[1]!), '.js');
+    if (!t.startsWith('docs-')) continue;
     if (!salida.includes(t)) salida.push(t);
   }
   return salida;
 }
 
 /** El cierre de componentes que necesita una vista (el componente de entrada y sus imports, transitivos). */
-export function cierreDeVista(entrada: string): string[] {
+export function viewClosure(entrada: string): string[] {
   const vistos = new Set<string>();
   const pila = [entrada];
   while (pila.length) {
@@ -98,7 +105,7 @@ export function cierreDeVista(entrada: string): string[] {
 /** Los tags que publica el visor (los transversales + los de cada vista), con su módulo publicado. */
 function tagsPublicados(): Record<string, string> {
   const salida: Record<string, string> = {};
-  for (const [tag, ruta] of Object.entries(RUTAS)) {
+  for (const [tag, ruta] of Object.entries(ROUTES)) {
     const publicado = join(OUT, `${ruta}.js`);
     if (!existsSync(publicado)) throw new Error(`plugin: el tag ${tag} no está publicado en ${relative(ROOT, publicado)}`);
     // La URL va SIN sello: los modulos publicados se importan entre si por ruta RELATIVA
@@ -136,14 +143,14 @@ export function publicarPlugin(): { tags: number; vistas: number; rutas: number 
   }
   hashes[LOADER] = hashDe(join(OUT, LOADER));
   const vistas: Record<string, { titulo: string; ruta: string; tags: string[]; layout: string }> = {};
-  for (const [nombre, vista] of Object.entries(VISTAS)) {
-    if (!existsSync(join(ROOT, vista.ruta))) throw new Error(`plugin: la vista ${nombre} apunta a ${vista.ruta}, que no existe`);
-    vistas[nombre] = { titulo: vista.titulo, ruta: vista.ruta, tags: cierreDeVista(vista.entrada), layout: vista.layout };
+  for (const [nombre, vista] of Object.entries(VIEWS)) {
+    if (!existsSync(join(ROOT, vista.route))) throw new Error(`plugin: la vista ${nombre} apunta a ${vista.route}, que no existe`);
+    vistas[nombre] = { titulo: vista.title, ruta: vista.route, tags: viewClosure(vista.entry), layout: vista.layout };
   }
   const layouts: Record<string, { titulo: string; tags: string[] }> = {};
-  for (const [nombre, layout] of Object.entries(LAYOUTS)) layouts[nombre] = { titulo: layout.titulo, tags: [...layout.tags] };
+  for (const [nombre, layout] of Object.entries(LAYOUTS)) layouts[nombre] = { titulo: layout.title, tags: [...layout.tags] };
   const rutas: Record<string, string> = {};
-  for (const [ruta, vista] of Object.entries(RUTAS_PUBLICAS)) {
+  for (const [ruta, vista] of Object.entries(PUBLIC_ROUTES)) {
     if (!(vista in vistas)) throw new Error(`plugin: la ruta ${ruta} apunta a la vista ${vista}, que no está declarada`);
     rutas[ruta] = vista;
   }
