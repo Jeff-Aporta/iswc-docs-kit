@@ -1,5 +1,5 @@
 /**
- * _shared.ts — base común de los componentes `docs-*`.
+ * component.ts — base común de los componentes `docs-*`.
  *
  * Tres cosas y nada más: plantillas (`html`), adopción del CSS hermano
  * (`adoptCss`) y la fábrica `createComponent`. Todo lo que sea dominio vive

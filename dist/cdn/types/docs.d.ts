@@ -190,7 +190,7 @@ interface DocsResult {
   ok: boolean;
 }
 
-/* ── Plantillas (`_shared.ts`) ──────────────────────────────── */
+/* ── Plantillas (`component.ts`) ──────────────────────────────── */
 
 type DocsAttributes = Record<string, unknown>;
 type DocsChildren = Array<Node | string | null | undefined> | Node | string | null | undefined;
