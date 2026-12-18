@@ -4,7 +4,7 @@
  * S-PIN1  Todo recurso del kit iswc que el proyecto carga apunta a UN solo SHA de 40 hex.
  * S-PIN2  Ninguna referencia de CDN a un repo de Jeff-Aporta usa una ref mutable
  *         (@main, @master, @latest, SHA corto o rama en raw/githack).
- * S-PIN3  Las herramientas vendorizadas del kit llevan el mismo SHA que el pin del kit.
+ * S-PIN3  El kit NO se vendoriza: sus herramientas se consumen por CDN, al pin del repo.
  *
  * Las URL canónicas del sitio (github.io) no son pines: identifican la página, no cargan código.
  */
@@ -61,12 +61,11 @@ test('S-PIN2 — ninguna referencia de CDN a Jeff-Aporta usa una ref mutable', (
   assert.deepEqual(sucios, [], `refs mutables:\n  ${sucios.join('\n  ')}`);
 });
 
-test('S-PIN3 — las tools vendorizadas del kit van al mismo SHA que el pin', () => {
-  const dir = join(RAIZ, 'src', 'vendor', 'is-webcomponents', 'tools');
-  const pin = TEXTOS.map(({ t }) => t.match(/is-webcomponents@([0-9a-f]{40})/)?.[1]).find(Boolean);
-  for (const f of readdirSync(dir)) {
-    const cabecera = readFileSync(join(dir, f), 'utf8').split('\n')[0] ?? '';
-    const sha = cabecera.match(/is-webcomponents@([0-9a-f]{40})/)?.[1];
-    assert.equal(sha, pin, `${f} vendorizado de ${sha ?? '¿?'}; el pin del kit es ${pin}`);
-  }
+test('S-PIN3 — el kit no se vendoriza: sus herramientas van por CDN, al pin del repo', () => {
+  const tareas = JSON.parse(readFileSync(join(RAIZ, 'deno.json'), 'utf8')).tasks ?? {};
+  const pin = String(tareas['pin'] ?? '');
+  assert.match(pin, /agents\/scripts\/pin\.ts/, `la tarea \`pin\` no llama al script que usa el CDN: ${pin}`);
+  assert.doesNotMatch(pin, /vendor/, `la tarea \`pin\` no puede apuntar a una copia vendorizada: ${pin}`);
+  const tools = join(RAIZ, 'src', 'vendor', 'is-webcomponents', 'tools');
+  assert.ok(!existsSync(tools), 'las herramientas del kit no se vendorizan: se consumen por CDN');
 });

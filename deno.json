@@ -36,8 +36,7 @@
     "test": "deno task build && deno test -A --no-check --ignore=agents/tests/e2e/embedded-viewer.test.ts,agents/tests/e2e/demo-playground.test.ts agents/tests/",
     "test:all": "deno task format && deno test -A --no-check agents/tests/runtime/pines.test.ts && deno task test && deno task test:e2e",
     "format": "node --test agents/herramientas/format.test.mjs",
-    "pin": "deno run -A src/vendor/is-webcomponents/tools/pin-update.mjs --raices=index.html,src,docs,view",
-    "vendor:iswc": "deno run -A agents/scripts/vendor-iswc-tools.mjs",
+    "pin": "deno run -A agents/scripts/pin.ts",
     "vendor:scss": "deno run -A agents/scripts/vendor-iswc-scss.ts",
     "test:e2e": "deno test -A --no-check agents/tests/e2e/embedded-viewer.test.ts agents/tests/e2e/demo-playground.test.ts"
   }
