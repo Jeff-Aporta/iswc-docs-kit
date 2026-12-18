@@ -147,7 +147,7 @@ iswc-docs/
 │   │   └── boot.ts · hojas.ts   (scripts planos)
 │   ├── styles/  · cdn/LLM.md (contrato público)
 │   ├── utils/   build.ts · build-scss
-│   └── vendor/is-webcomponents/{tools,build}   ← vendorizado por SHA, no se edita
+│   └── vendor/is-webcomponents/styles/  ← solo lo que NO se puede consumir por CDN (parcial SCSS)
 ├── view/
 │   ├── app/       driver clásico: docs-app · docs-tag-group · docs-operation · docs-params · docs-body ·
 │   │              docs-responses · docs-nav · docs-info · docs-server · docs-export · docs-doc-actions · docs-doc-reload
@@ -162,7 +162,7 @@ iswc-docs/
 ├── specs/         README · constitution · constraints · flujo-sdd · arquitectura · kit · pines · testing ·
 │                  documento/ · visor/ · probar/ · estado/ · medios/ · exportacion/ · lessons · plantillas/
 ├── tests/         health transversales + e2e/{run.ts, lib/}
-├── scripts/       run-test-all · gate-cooldown · test-health · vendor-iswc-tools · mirror-guardian
+├── scripts/       run-test-all · gate-cooldown · test-health · mirror-guardian
 └── dist/cdn/      artefactos trackeados (lo que sirve jsDelivr)
 ```
 
@@ -272,9 +272,9 @@ Gate `deno task test:all` (como ISW): guardian (pines) → build (cooldown por h
 ## 7. Pines congelados
 
 - Un solo SHA de 40 hex del kit iswc en todo HTML/TS (`index.html`, `view/**`, previews). Nunca `@main`/`@latest`/Pages.
-- `deno task pin` (pin-update.mjs vendorizado): inventario, exit 1 si heterogéneo o mutable;
+- `deno task pin` (la herramienta de pines del kit, por CDN al pin): inventario, exit 1 si heterogéneo o mutable;
   `deno task pin --nuevo=<sha|ultimo>` verifica en jsDelivr y reemplaza en lote.
-- `deno task vendor:iswc`: re-vendoriza `test-cooldown`, `test-queue`, `deno-test`, `pin-update` al mismo SHA.
+- `deno task vendor:scss`: baja el parcial SCSS del núcleo al pin (lo único que no se puede consumir por CDN: Sass no importa URLs).
 - Schema de previews (`component.schemas.ts`) importado por SHA, no por `raw…/main`.
 - Guardián `tests/runtime/pines.test.ts`: homogéneo, sin refs mutables, sin `?h=` en HTML local.
 - El contrato público (`src/cdn/LLM.md`) enseña a los hosts a pinear `iswc-docs@<sha40>`.
@@ -289,7 +289,7 @@ Cada fase cierra con su gate en verde y su commit. Nada se publica (push) sin pe
 |---|---|---|
 | F0 Línea base | Decidir el WIP de 129 archivos; registrar baseline (200/5/2, 232 tsc) | WIP commiteado o descartado por decisión explícita |
 | F1 Deno | `deno.json` (npm:esbuild, npm:zod 4, npm:jsdom, npm:sass, npm:@browserbasehq/stagehand 4.1), build y tests bajo Deno, fuera npm | mismos 207 tests corren con `deno test`; `deno check` |
-| F2 Vendor + pines | `vendor:iswc`, `pin`, un SHA del kit, guardián de pines | `deno task pin` exit 0 |
+| F2 Vendor + pines | `pin` (por CDN), `vendor:scss`, un SHA del kit, guardián de pines | `deno task pin` exit 0 |
 | F3 Zod | schemas de §5, `validarDocumento`, normalizadores, `docs-diagnostico`, JSON Schema, props-registro; borrar `swagger.d.ts`; typecheck 0 | 0 errores de tipo; fixtures (incl. Muéstralo) diagnosticados |
 | F4 Renombre interno | tabla §3 dentro del código (tags, eventos, claves, globals) con legado + advertencias | ningún `sw-`/`swagger` salvo capa legado (guardián) |
 | F5 Estructura | `view/` + `src/js/{base,core,dominio,components/docs}`, SCSS anidado, `kit-tags` + `docs-loader` + `registerApp` | guardián de registro verde |

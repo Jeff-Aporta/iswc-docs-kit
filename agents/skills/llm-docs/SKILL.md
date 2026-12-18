@@ -376,8 +376,9 @@ El contrato lo define el NÚCLEO (`src/styles/_mixins.scss` del kit): el mixin `
 publica `--<prefijo>-color`, `--<prefijo>-color-soft` y `--<prefijo>-color-text` con los tokens
 canónicos del kit, y las variantes `[color="…"]` sobre el mismo prefijo. Un valor inválido cae en
 `brand` sin necesidad de JS (gana el default de `:host`). Este plugin NO lo reescribe: lo consume
-vendorizado al pin (`deno task vendor:scss` deja el parcial en
-`src/vendor/is-webcomponents/styles/_iswc-mixins.scss`), así que hay una sola fuente. Un `docs-*` que
+del núcleo, materializado al pin (`deno task vendor:scss` deja el parcial en
+`src/vendor/is-webcomponents/styles/_iswc-mixins.scss`; Sass no puede importar una URL, así que este
+parcial es lo ÚNICO que queda en `vendor/`), así que hay una sola fuente. Un `docs-*` que
 lo use: `@use "iswc-mixins" as core;` y `@include core.variantes('iswc-docs-book');` dentro de `:host`.
 
 Dos reglas que salen de ahí:
@@ -679,7 +680,8 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `runtime/api-viewer.test.ts` | El visor de API (este repo es su único dueño): contrato estricto del documento, flujo por endpoint y atributos heredados |
 | `runtime/invariants.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
 | `runtime/plugin.test.ts` | El contrato `iswc-plugin/v1`: manifiesto, vistas y carga del plugin |
-| `runtime/pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
+| `runtime/pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, el kit no se vendoriza |
+| `runtime/vendor.test.ts` | Consumo del kit: una sola carpeta `vendor`, con README del porqué, y las herramientas por CDN con SHA |
 | `quality/styles.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `quality/color-standard.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
 | `quality/pie-palette.test.ts` | El markup es el mismo en todas las páginas (W-PIE-01) y la paleta la fija el kit |

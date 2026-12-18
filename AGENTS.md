@@ -14,7 +14,10 @@ Este repo es el **visor de APIs de InSoft** como aplicación ISWC: carga un docu
   (el playground: galería, catálogo y motor).
 - **El sitio documental**: `docs/` (HTML plano que consume `dist/cdn/`).
 - **El CDN**: `dist/cdn/` (build versionado; su `LLM.md` es la copia pública del contrato CDN).
-- **Lo de los agentes**: `agents/scripts/` (build y vendor del kit), `agents/tests/` (la suite de
+- **El kit**: `is-webcomponents` se consume **por CDN con pin por SHA**; sus herramientas se corren
+  online (`deno task pin` → `agents/scripts/pin.ts`). Lo único que no se puede consumir por CDN (el
+  parcial SCSS del núcleo) vive en `src/vendor/`, con su README del porqué.
+- **Lo de los agentes**: `agents/scripts/` (build y pines del kit), `agents/tests/` (la suite de
   pruebas), `agents/skills/` (el contrato `llm-docs`) y `agents/specs/` (los planes).
 
 ## Contrato
@@ -32,7 +35,8 @@ capa; [`agents/skills/llm-docs/README.md`](agents/skills/llm-docs/README.md) es 
 | `view/` | Vistas (páginas HTML) y el playground en `view/demo/` |
 | `docs/` | Sitio documental (HTML plano) |
 | `dist/cdn/` | Build versionado que se sirve por CDN (su `LLM.md` es la copia pública) |
-| `agents/scripts/` | Scripts de los agentes (build, vendor del kit) |
+| `src/vendor/` | Lo único que no se puede consumir por CDN (el parcial SCSS del núcleo); su README dice el porqué |
+| `agents/scripts/` | Scripts de los agentes (build, pines del kit por CDN) |
 | `agents/herramientas/` | Detector y codemods de las reglas de formato del autor (`deno task format`) |
 | `agents/tests/` | Suite de pruebas del repo |
 | `agents/skills/` | Skills del repo (la `llm-docs`) |
@@ -46,6 +50,7 @@ deno task check        # deno check + tsc --noEmit (src y tests)
 deno task test         # build + deno test (sin e2e)
 deno task test:all     # gate completo: formato + pines + test + e2e
 deno task format      # las tres reglas de formato del autor (falla solo si alguien las rompe)
+deno task pin         # inventario de pines del kit (la herramienta va por CDN, al pin del repo)
 ```
 
 **Gate del repo**: `deno task test:all` (pesado: se lanza con `turno-pesado`).
