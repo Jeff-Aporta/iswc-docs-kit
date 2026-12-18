@@ -1,4 +1,4 @@
-import{crearComponente as r,define as i,emitir as a,html as l}from"../../base/componente.js";const o=r(import.meta.url,(c,n,e)=>{c.append(l`
+import{createComponent as i,define as r,emitir as a,html as t}from"../../base/componente.js";const o=i(import.meta.url,(c,l,e)=>{c.append(t`
       <iswc-button
         class="btn"
         variant="plain"
@@ -9,4 +9,4 @@ import{crearComponente as r,define as i,emitir as a,html as l}from"../../base/co
       >
         <iswc-icon icon="mdi:refresh"></iswc-icon>
       </iswc-button>
-    `)},{},"docs-doc-reload");i("docs-doc-reload",o);export{o as DocsDocReload};
+    `)},{},"docs-doc-reload");r("docs-doc-reload",o);export{o as DocsDocReload};

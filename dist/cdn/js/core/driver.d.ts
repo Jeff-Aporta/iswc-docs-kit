@@ -18,12 +18,12 @@ export declare const PARAM_DRIVER = "driver";
 export type DocsDriver = {
     id: 'docs-app' | 'docs-minidoc';
     label: string; /** Una línea para el `title` del selector: qué gana quien lo elige. */
-    detalle: string;
+    detail: string;
 };
 export declare const DRIVERS: readonly DocsDriver[];
 export declare const DRIVER_DEFAULT: DocsDriver['id'];
 /** `true` si el valor es uno de los drivers registrados. */
-export declare function esDriver(v: unknown): v is DocsDriver['id'];
+export declare function isDriver(v: unknown): v is DocsDriver['id'];
 export declare function driverMeta(id: string): DocsDriver;
 /** Driver activo: `?s=.driver`, luego preferencia guardada, luego el de por defecto. */
 export declare function readDriver(): DocsDriver['id'];
@@ -34,3 +34,7 @@ export declare function readDriver(): DocsDriver['id'];
  * a pulsar «atrás» dos veces para volver a la página anterior.
  */
 export declare function writeDriver(id: string): void;
+/**
+ * @deprecated Renombrado a `isDriver` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const esDriver: typeof isDriver;

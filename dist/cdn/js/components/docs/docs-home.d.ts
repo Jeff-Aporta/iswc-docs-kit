@@ -4,6 +4,6 @@
  * La descripción viene en Markdown (con HTML embebido vía `iswc-md-render` en `docs-doc`).
  * Es la misma fuente que OpenAPI `info.description`; el JSON doc del ISS la define.
  */
-import './docs-doc.js';
+import '../document/docs-doc.js';
 declare const DocsHome: CustomElementConstructor;
 export { DocsHome };

@@ -29,5 +29,9 @@ export declare function toOpenApi30(spec: DocsSpec): Record<string, unknown>;
  */
 export declare function toPostmanCollection(spec: DocsSpec, nombre?: string): Promise<Record<string, unknown>>;
 export declare function buildExportFormats(spec: DocsSpec | null, config: DocsConfig): DocsFormatoExport[];
-export declare function descargarTexto(filename: string, contenido: string, mime?: string): void;
+export declare function downloadText(filename: string, contenido: string, mime?: string): void;
 export declare function copiarAlPortapapeles(texto: string): Promise<boolean>;
+/**
+ * @deprecated Renombrado a `downloadText` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const descargarTexto: typeof downloadText;

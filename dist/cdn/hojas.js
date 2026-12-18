@@ -9,7 +9,7 @@
     if (!soporta) return;
     var hojas = /* @__PURE__ */ new Map();
     var cargas = /* @__PURE__ */ new Map();
-    globalThis.__docsHojas = { hojas, cargas };
+    globalThis.__docsSheets = { sheets: hojas, loads: cargas };
     function descargar(href) {
       var enCurso = cargas.get(href);
       if (enCurso) return enCurso;

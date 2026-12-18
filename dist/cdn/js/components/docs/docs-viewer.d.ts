@@ -4,10 +4,10 @@
  * El anfitrión ISS quema el documento en el atributo `doc` (JSON completo).
  * `conn` queda solo para demos / `?conn=`; PatyIA no lo usa.
  */
-import type { DocsConn } from '../../core/conn.js';
-import type { DocsDriver } from '../../core/driver.js';
+import type { DocsConn } from '../../../core/config/conn.js';
+import type { DocsDriver } from '../../../core/config/driver.js';
 import './docs-app.js';
-import './docs-minidoc.js';
+import '../minidoc/docs-minidoc.js';
 declare class DocsViewer extends HTMLElement {
     #private;
     constructor();

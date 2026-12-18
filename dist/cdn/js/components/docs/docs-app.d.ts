@@ -9,10 +9,10 @@
  * Ciclo: leer config → cargar spec → agrupar → pintar. Un fallo en cualquiera
  * de los pasos se enseña en pantalla con la URL que falló, no en la consola.
  */
-import type { DocsConn } from '../../core/conn.js';
+import type { DocsConn } from '../../../core/config/conn.js';
 import './docs-nav.js';
 import './docs-info.js';
-import './docs-server.js';
+import '../session/docs-server.js';
 import './docs-tag-group.js';
 declare class DocsApp extends HTMLElement {
     #private;

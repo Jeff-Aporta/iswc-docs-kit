@@ -11,7 +11,7 @@
 type Props = {
     authEnabled: boolean;
     auth: DocsAuthConfig;
-    session: DocsSesion | null;
+    session: DocsSession | null;
 };
 declare class DocsAuth extends HTMLElement {
     #private;

@@ -19,7 +19,7 @@
  *   config.paths["/x"].get.doc === "systemOpenai"
  *     → x-iss-doc-md: catalog.docs["systemOpenai"]
  */
-import type { InsoftConfig } from './iss-docs-piezas.js';
+import type { InsoftConfig } from '../render/iss-docs-parts.js';
 /** Orquestador que canjea credenciales por JWT. Si el visor no trae
  *  `auth.loginUrl` propio, se cae al orquestador público de InSoft. */
 export declare const DEFAULT_AUTH_LOGIN_URL = "https://main-orchestrator.jeffaporta.workers.dev";

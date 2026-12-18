@@ -1,4 +1,4 @@
-import{adoptCss as m,precargarCss as v,define as $,html as o,emitir as w}from"../../base/componente.js";import{ejemploDeParam as E}from"../../dominio/curl.js";import{jsonPretty as f,operationRequiresBearer as q,resolveParams as y}from"../../dominio/openapi.js";import"./docs-method.js";import"./docs-path.js";import"./docs-json.js";import"./docs-try.js";import"./docs-doc.js";const P=[{in:"path",titulo:"Par\xE1metros de ruta"},{in:"query",titulo:"Par\xE1metros de consulta"},{in:"header",titulo:"Cabeceras"},{in:"cookie",titulo:"Cookies"}];class u extends HTMLElement{#e;#o={op:null,spec:null,grupo:"",serverBase:"",authEnabled:!1,docMd:""};constructor(){super(),this.#e=this.attachShadow({mode:"open"})}connectedCallback(){this.#s()}get props(){return this.#o}set props(e){this.#o={...this.#o,...e??{}},this.isConnected&&this.#s()}#t(e){const s=e.schema,n=[s?.type,s?.format].filter(Boolean).join(" \xB7 ")||"string",t=E(e),a=Array.isArray(s?.enum)?s?.enum??[]:[];return o`
+import{adoptCss as m,precargarCss as v,define as $,html as o,emitir as E}from"../../base/componente.js";import{paramExample as w}from"../../dominio/curl.js";import{jsonPretty as f,operationRequiresBearer as q,resolveParams as y}from"../../dominio/openapi.js";import"./docs-method.js";import"./docs-path.js";import"./docs-json.js";import"./docs-try.js";import"./docs-doc.js";const M=[{in:"path",titulo:"Par\xE1metros de ruta"},{in:"query",titulo:"Par\xE1metros de consulta"},{in:"header",titulo:"Cabeceras"},{in:"cookie",titulo:"Cookies"}];class u extends HTMLElement{#e;#o={op:null,spec:null,grupo:"",serverBase:"",authEnabled:!1,docMd:""};constructor(){super(),this.#e=this.attachShadow({mode:"open"})}connectedCallback(){this.#s()}get props(){return this.#o}set props(e){this.#o={...this.#o,...e??{}},this.isConnected&&this.#s()}#t(e){const s=e.schema,n=[s?.type,s?.format].filter(Boolean).join(" \xB7 ")||"string",t=w(e),a=Array.isArray(s?.enum)?s?.enum??[]:[];return o`
       <article class="param">
         <div class="param-cab">
           <code class="param-nombre">${e.name}</code>
@@ -9,7 +9,7 @@ import{adoptCss as m,precargarCss as v,define as $,html as o,emitir as w}from"..
         ${a.length?o`<p class="param-enum">Valores: ${a.map(r=>o`<code>${String(r)}</code>`)}</p>`:null}
         ${t&&!t.startsWith("<")?o`<p class="param-ej">Ejemplo: <code>${t}</code></p>`:null}
       </article>
-    `}#a(e){return P.flatMap(({in:s,titulo:n})=>{const t=e.filter(a=>a.in===s);return t.length?[o`
+    `}#a(e){return M.flatMap(({in:s,titulo:n})=>{const t=e.filter(a=>a.in===s);return t.length?[o`
           <section class="bloque">
             <h2 class="bloque-titulo">${n}</h2>
             ${t.map(a=>this.#t(a))}
@@ -18,7 +18,7 @@ import{adoptCss as m,precargarCss as v,define as $,html as o,emitir as w}from"..
         <div class="vacio">
           <p>Elige una operación en el índice para ver su documentación.</p>
         </div>
-      `),m(this.#e,import.meta.url,"docs-minidoc-view");return}const r=document.createElement("docs-method");r.props={method:e.method};const p=document.createElement("docs-path");p.props={path:e.path};const h=y(e,s),b=t&&q(e,s),d=e.requestBody?.content?.["application/json"]?.schema;let i=null;d&&(i=document.createElement("docs-json"),i.props={value:f(d),maxHeight:"24rem"});let c=null;a&&(c=document.createElement("docs-doc"),c.props={markdown:a});const l=document.createElement("docs-try");l.props={op:e,spec:s,serverBase:this.#o.serverBase,authEnabled:t},l.addEventListener("docs-need-login",g=>w(this,"docs-need-login",g.detail)),this.#e.append(o`
+      `),m(this.#e,import.meta.url,"docs-minidoc-view");return}const r=document.createElement("docs-method");r.props={method:e.method};const p=document.createElement("docs-path");p.props={path:e.path};const h=y(e,s),b=t&&q(e,s),d=e.requestBody?.content?.["application/json"]?.schema;let i=null;d&&(i=document.createElement("docs-json"),i.props={value:f(d),maxHeight:"24rem"});let c=null;a&&(c=document.createElement("docs-doc"),c.props={markdown:a});const l=document.createElement("docs-try");l.props={op:e,spec:s,serverBase:this.#o.serverBase,authEnabled:t},l.addEventListener("docs-need-login",g=>E(this,"docs-need-login",g.detail)),this.#e.append(o`
       ${n?o`<p class="eyebrow">${n}</p>`:null}
       <h1 class="titulo">${e.summary||e.operationId}</h1>
       ${e.description?o`<p class="entradilla">${e.description}</p>`:null}

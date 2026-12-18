@@ -2,7 +2,7 @@
  * _shared.ts — base común de los componentes `docs-*`.
  *
  * Tres cosas y nada más: plantillas (`html`), adopción del CSS hermano
- * (`adoptCss`) y la fábrica `crearComponente`. Todo lo que sea dominio vive
+ * (`adoptCss`) y la fábrica `createComponent`. Todo lo que sea dominio vive
  * en `js/`; todo lo que sea estilo vive en el `.css` hermano.
  *
  * **El CSS nunca se escribe aquí dentro.** `adoptCss(shadow, import.meta.url)`
@@ -31,11 +31,11 @@ export declare function precargarCss(moduleUrl: string, nombre?: string): void;
  * y `replaceChildren()` se lo llevaría.
  */
 export declare function adoptCss(shadow: ShadowRoot, moduleUrl: string, nombre?: string): void;
-export declare const el: (tag: string, attrs?: DocsAtributos, children?: DocsHijos) => HTMLElement;
+export declare const el: (tag: string, attrs?: DocsAttributes, children?: DocsChildren) => HTMLElement;
 export declare const esc: (s: unknown) => string;
 export declare const rec: (v: unknown) => Record<string, unknown>;
 /** Marca una cadena como HTML de confianza dentro de `html`. */
-export declare const raw: (valor: unknown) => DocsHtmlCrudo;
+export declare const raw: (valor: unknown) => DocsRawHtml;
 /**
  * `html` — plantilla etiquetada que devuelve un DocumentFragment.
  *
@@ -67,10 +67,14 @@ export declare const define: (tag: string, clase: CustomElementConstructor) => v
  * repinta entero; no hay diffing porque una operación es inmutable dentro de
  * su versión del documento, así que no hay estado interno que conservar.
  */
-export declare const crearComponente: <P extends object>(moduleUrl: string, render: (root: ShadowRoot, props: P, host: HTMLElement) => void, inicial: P, 
+export declare const createComponent: <P extends object>(moduleUrl: string, render: (root: ShadowRoot, props: P, host: HTMLElement) => void, inicial: P, 
 /** Nombre de la hoja (`docs-method`). Obligatorio para funcionar dentro del bundle. */
 nombre?: string) => CustomElementConstructor;
 /** Emite un evento que cruza el Shadow DOM (los `is-*` usan el mismo contrato). */
 export declare const emitir: (host: HTMLElement, nombre: string, detail?: unknown) => void;
 /** Notificación con el toaster del kit; si no está montado, no hace nada. */
 export declare function avisar(mensaje: string, color?: 'brand' | 'success' | 'warning' | 'danger'): void;
+/**
+ * @deprecated Renombrado a `createComponent` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const crearComponente: <P extends object>(moduleUrl: string, render: (root: ShadowRoot, props: P, host: HTMLElement) => void, inicial: P, nombre?: string) => CustomElementConstructor;

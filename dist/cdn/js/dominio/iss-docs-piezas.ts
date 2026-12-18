@@ -101,10 +101,10 @@ export function assertIssDocsDocsResuelven(pathsDoc: unknown, catalogDoc: unknow
   return e;
 }
 
-/** Lo que un host Deno pasa a `assertIssDocsPiezas` (ficheros o piezas vivas). */
-export type IssDocsPiezas = { meta?: unknown; paths?: unknown; config?: unknown; general?: unknown; };
+/** Lo que un host Deno pasa a `assertIssDocsParts` (ficheros o piezas vivas). */
+export type IssDocsParts = { meta?: unknown; paths?: unknown; config?: unknown; general?: unknown; };
 
-export function assertIssDocsPiezas(piezas: IssDocsPiezas): string[] {
+export function assertIssDocsParts(piezas: IssDocsParts): string[] {
   const e: string[] = [];
   if (piezas.meta !== undefined) e.push(...assertIssDocsMeta(piezas.meta));
   if (piezas.paths !== undefined) e.push(...assertIssDocsPaths(piezas.paths));
@@ -115,3 +115,15 @@ export function assertIssDocsPiezas(piezas: IssDocsPiezas): string[] {
   }
   return e;
 }
+
+/* ── Alias @deprecated (migración de idioma, 11-dic-2026) ── */
+
+/**
+ * @deprecated Renombrado a `IssDocsParts` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */export type IssDocsPiezas = IssDocsParts;
+
+/**
+ * @deprecated Renombrado a `assertIssDocsParts` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */export const assertIssDocsPiezas = assertIssDocsParts;

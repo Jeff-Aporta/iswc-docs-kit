@@ -7,9 +7,9 @@
  *
  * Eventos: docs-nav-tab { tab } · docs-search { query }
  */
-import './docs-auth.js';
+import '../session/docs-auth.js';
 import './docs-driver-switch.js';
-import './docs-doc-actions.js';
+import '../document/docs-doc-actions.js';
 type Props = {
     brand: DocsBrand;
     tabs: DocsNavTab[];
@@ -19,7 +19,7 @@ type Props = {
     config: DocsConfig;
     authEnabled: boolean;
     auth: DocsAuthConfig;
-    session: DocsSesion | null;
+    session: DocsSession | null;
 };
 declare class DocsNav extends HTMLElement {
     #private;

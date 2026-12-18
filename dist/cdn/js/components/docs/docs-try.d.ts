@@ -12,7 +12,7 @@
  */
 import './docs-params.js';
 import './docs-body.js';
-import './docs-json.js';
+import '../document/docs-json.js';
 type Props = {
     op: DocsOp | null;
     spec: DocsSpec | null;

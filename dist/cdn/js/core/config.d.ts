@@ -25,7 +25,7 @@ export declare function materializeEmbeddedSpec(config: DocsConfig, raw: unknown
  * Se aceptan como puente con fecha (se retiran el 11-ene-2027): `src` es la URL del documento y
  * `api-base` la base contra la que «Probar» sale.
  */
-export type DocsAtributosHeredados = {
+export type DocsInheritedAttributes = {
     src?: string;
     apiBase?: string;
 };
@@ -34,7 +34,7 @@ export type DocsAtributosHeredados = {
  * `src` no pisa un documento embebido (`spec`) ni una conexión (`conn`): solo el `specUrl` del host.
  * `api-base` es la base tal cual la da el host (no se le añade `/api`).
  */
-export declare function applyLegacyAttributes(config: DocsConfig, attrs: DocsAtributosHeredados): DocsConfig;
+export declare function applyLegacyAttributes(config: DocsConfig, attrs: DocsInheritedAttributes): DocsConfig;
 /**
  * Config base, antes de consultar la red.
  *
@@ -49,3 +49,7 @@ export declare function loadViewerDocument(config: DocsConfig, opts?: {
     spec: DocsSpec;
 }>;
 export declare function loadSpec(config: DocsConfig): Promise<DocsSpec>;
+/**
+ * @deprecated Renombrado a `DocsInheritedAttributes` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export type DocsAtributosHeredados = DocsInheritedAttributes;

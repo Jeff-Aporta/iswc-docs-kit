@@ -5,8 +5,8 @@
  * Si hay varios ejemplos de body, un chip cambia el estado del ejemplo: el cURL y
  * el JSON crudo se regeneran con ese cuerpo, listo para copiar y forzar el caso.
  */
-import { toneToIsColor } from '../../dominio/openapi.js';
-import './docs-json.js';
+import { toneToIsColor } from '../../../domain/spec/openapi.js';
+import '../document/docs-json.js';
 type Props = {
     op: DocsOp | null;
     spec: DocsSpec | null;
