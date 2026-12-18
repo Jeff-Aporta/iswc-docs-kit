@@ -19,7 +19,10 @@ import { chromium } from 'playwright';
 
 const ROOT = join(import.meta.dirname!, '..', '..', '..');
 const TAG = 'docs-method';
-const MD = '/docs/docs-method.md';
+// El md REAL del componente: se busca por nombre de fichero, no por carpeta (el md viaja con el
+// componente a la carpeta de su dominio y la carpeta cambia; lo que se comprueba es el QUÉ:
+// el bloque SKILL enlaza el md del componente y lo abre en una pestana nueva).
+const MD = 'docs-method.md';
 const TIPOS: Record<string, string> = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.html': 'text/html', '.md': 'text/markdown', '.svg': 'image/svg+xml' };
 
 const servidor = Deno.serve({ port: 0, hostname: '127.0.0.1', onListen: () => {} }, (req) => {
