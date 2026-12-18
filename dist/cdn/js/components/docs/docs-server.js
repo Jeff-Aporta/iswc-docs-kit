@@ -1,4 +1,4 @@
-import{crearComponente as d,define as v,html as s,emitir as m}from"../../base/componente.js";import{normalizeServerBase as u}from"../../core/server-base.js";const n=d(import.meta.url,(a,{value:c,options:l},p)=>{const o=(l??[]).filter(Boolean),r=String(c??""),i=e=>{const t=u(e);t!==r&&m(p,"docs-server-change",{serverBase:t})};a.append(s`
+import{createComponent as d,define as v,html as o,emitir as m}from"../../base/componente.js";import{normalizeServerBase as u}from"../../core/server-base.js";const n=d(import.meta.url,(a,{value:c,options:l},p)=>{const r=(l??[]).filter(Boolean),s=String(c??""),i=e=>{const t=u(e);t!==s&&m(p,"docs-server-change",{serverBase:t})};a.append(o`
       <div class="barra">
         <label class="etiqueta" for="server">Servidor</label>
         <iswc-input
@@ -7,17 +7,17 @@ import{crearComponente as d,define as v,html as s,emitir as m}from"../../base/co
           full-width
           spellcheck="false"
           placeholder="https://host/api"
-          value="${r}"
+          value="${s}"
           oniswc-change=${e=>i(String(e.target.value??""))}
         ></iswc-input>
-        ${o.length>1?s`
+        ${r.length>1?o`
               <iswc-dropdown
                 class="atajos"
                 oniswc-select=${e=>{const t=e.detail?.item;t&&i(t.getAttribute("value")??"")}}
               >
                 <iswc-button slot="trigger" variant="outlined" color="neutral" with-caret>Conocidos</iswc-button>
-                ${o.map(e=>s`
-                    <iswc-dropdown-item type="checkbox" value="${e}" ${e===r?"checked":""}>
+                ${r.map(e=>o`
+                    <iswc-dropdown-item type="checkbox" value="${e}" ${e===s?"checked":""}>
                       ${e}
                     </iswc-dropdown-item>
                   `)}

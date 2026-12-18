@@ -15,13 +15,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-const RAIZ = join(import.meta.dirname, "..", "..");
+const RAIZ = join(import.meta.dirname!, "..", "..");
 const REPO = "Jeff-Aporta/is-webcomponents";
-const CHECKOUTS = [
+const CHECKOUTS: string[] = [
   process.env.ISWC_KIT_REPO,
   "/root/work/transversales/iswc-full/base/is-webcomponents",
   "D:/VPS/transversales/iswc-full/base/is-webcomponents",
-].filter(Boolean);
+].filter((x): x is string => Boolean(x));
 
 /** `[origen en el kit, destino en src/vendor/is-webcomponents/styles/]`. */
 const ARCHIVOS: [string, string][] = [["src/styles/_mixins.scss", "_iswc-mixins.scss"]];
@@ -70,7 +70,7 @@ function parcialLocal(sha: string, origen: string): string {
   for (const dir of CHECKOUTS) {
     try {
       const salida = execFileSync("git", ["-C", dir, "show", `${sha}:${origen}`], { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
-      if (salida) return salida;
+      if (typeof salida === "string" && salida) return salida;
     } catch {
       /* sin git o sin el checkout: se prueba el siguiente */
     }

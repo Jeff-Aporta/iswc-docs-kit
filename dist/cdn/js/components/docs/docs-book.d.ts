@@ -33,7 +33,7 @@
  *
  * Eventos: `docs-book-page` con { ruta, titulo } al abrir una hoja.
  */
-import './docs-layout.js';
+import '../shell/docs-layout.js';
 declare class DocsBook extends HTMLElement {
     #private;
     constructor();

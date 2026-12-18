@@ -12,7 +12,7 @@ const CDN = join(ROOT, 'dist', 'cdn');
 
 test('dist/cdn/LLM.md es el contrato público de agentes', () => {
   const md = readFileSync(join(CDN, 'LLM.md'), 'utf8');
-  assert.match(md, /assertIssDocsPiezas/);
+  assert.match(md, /assertIssDocsParts/);
   assert.match(md, /iss-docs-piezas/);
   assert.match(md, /issDocsToMarkdown/);
   assert.match(md, /`meta`/);
@@ -35,8 +35,8 @@ test('interfaces de piezas JSON viajan al CDN (js, d.ts, ts)', () => {
   assert.match(tipos, /export (?:interface|type) IssDocsPathsFile/);
   assert.match(tipos, /export (?:interface|type) IssDocsCatalogFile/);
   assert.match(tipos, /export (?:interface|type) IssDocsGeneralFile/);
-  assert.match(tipos, /export type IssDocsPiezas/);
-  assert.match(tipos, /export declare function assertIssDocsPiezas/);
+  assert.match(tipos, /export type IssDocsParts/);
+  assert.match(tipos, /export declare function assertIssDocsParts/);
 });
 
 test('tipos ambiente del visor y kit-tags en el CDN', () => {
@@ -65,7 +65,7 @@ test('el schema Zod del documento viaja al CDN aparte del bundle (zod no infla a
   for (const f of ['js/dominio/documento.schema.js', 'js/dominio/documento.schema.d.ts', 'js/base/zod.js']) {
     assert.ok(existsSync(join(CDN, f)), f);
   }
-  assert.match(readFileSync(join(CDN, 'js', 'dominio', 'documento.schema.d.ts'), 'utf8'), /export declare function validarDocumento/);
+  assert.match(readFileSync(join(CDN, 'js', 'dominio', 'documento.schema.d.ts'), 'utf8'), /export declare function validateDocument/);
   const bundle = readFileSync(join(CDN, 'all.min.js'), 'utf8');
   assert.ok(bundle.length < 160_000, `all.min.js creció a ${bundle.length} bytes`);
   assert.doesNotMatch(bundle, /\$ZodObject/, 'zod entró en all.min.js');

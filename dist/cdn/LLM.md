@@ -48,15 +48,15 @@ Métodos de operación: `get` `post` `put` `patch` `delete` `query` `options` `h
 
 ```ts
 import {
-  assertIssDocsPiezas,
-  type IssDocsPiezas,
+  assertIssDocsParts,
+  type IssDocsParts,
   type IssDocsMetaFile,
   type IssDocsPathsFile,
   type IssDocsCatalogFile,
   type IssDocsGeneralFile,
 } from "https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@<sha40>/dist/cdn/js/iss-docs-piezas.ts";
 
-const errs = assertIssDocsPiezas({ meta, paths, config, general });
+const errs = assertIssDocsParts({ meta, paths, config, general });
 if (errs.length) throw new Error(errs.join("\n"));
 ```
 

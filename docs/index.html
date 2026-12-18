@@ -17,7 +17,7 @@
     ]
   </script>
   <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bf4028d1d8f538a32ad7b5b30e16e8fb465c581b/dist/cdn/core/loader.min.mjs');
+    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs');
     const { DOCS_KIT_TAGS } = await import('../dist/cdn/js/kit-tags.js');
     await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
     await L.load(...DOCS_KIT_TAGS, 'iswc-palette-selector');
@@ -57,7 +57,7 @@
   <div class="shell-fondo" id="fondoNav" hidden></div>
 
   <script type="module">
-    import catalogo, { categorias } from './manifest.js';
+    import catalogo, { categories } from './manifest.js';
 
     const raiz = document.documentElement;
     const nav = document.getElementById('nav');
@@ -147,7 +147,7 @@
       return btn;
     };
 
-    for (const cat of categorias) {
+    for (const cat of categories) {
       const lista = catalogo.filter((c) => c.category === cat.id);
       if (!lista.length) continue;
       const grupo = document.createElement('div');

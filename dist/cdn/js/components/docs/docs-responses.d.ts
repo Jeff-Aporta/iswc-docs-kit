@@ -5,6 +5,6 @@
  * `docs-try`. Se colapsa cada código porque una operación con seis respuestas
  * documentadas ocuparía más que la propia operación.
  */
-import './docs-json.js';
+import '../document/docs-json.js';
 declare const DocsResponses: CustomElementConstructor;
 export { DocsResponses };

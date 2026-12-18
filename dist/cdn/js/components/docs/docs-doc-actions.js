@@ -1,4 +1,4 @@
-import{crearComponente as u,define as p,emitir as w,html as t,avisar as n}from"../../base/componente.js";import{buildExportFormats as g,descargarTexto as b}from"../../dominio/export.js";const a=u(import.meta.url,(s,{spec:r,config:l},d)=>{const c=g(r,l??{});s.append(t`
+import{createComponent as u,define as p,emitir as w,html as t,avisar as n}from"../../base/componente.js";import{buildExportFormats as g,downloadText as b}from"../../dominio/export.js";const a=u(import.meta.url,(s,{spec:r,config:l},d)=>{const c=g(r,l??{});s.append(t`
       <iswc-button-group class="grupo" pill label="Documento" aria-label="Documento">
         ${c.length?t`
               <iswc-dropdown

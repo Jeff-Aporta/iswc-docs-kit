@@ -9,7 +9,7 @@
  * forma de la llamada, no reproduce un intento concreto.
  */
 /** Valor de muestra de un parámetro: el declarado, si no el default, si no el tipo. */
-export declare function ejemploDeParam(p: DocsParam): string;
+export declare function paramExample(p: DocsParam): string;
 export type MuestraCurl = {
     texto: string; /** Cada línea suelta, para pintarla con resaltado sin volver a partir el texto. */
     lineas: string[];
@@ -22,3 +22,7 @@ export type MuestraCurl = {
  * arrastrar credenciales de nadie.
  */
 export declare function buildCurl(op: DocsOp | null | undefined, spec: DocsSpec | null | undefined, serverBase: string, requiereBearer?: boolean, cuerpoOverride?: unknown): MuestraCurl;
+/**
+ * @deprecated Renombrado a `paramExample` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const ejemploDeParam: typeof paramExample;

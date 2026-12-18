@@ -82,11 +82,19 @@ export declare function assertIssDocsCatalogFile(doc: unknown): string[];
 export declare function assertIssDocsGeneral(doc: unknown): string[];
 /** paths.op.doc → catalog.docs[id]. */
 export declare function assertIssDocsDocsResuelven(pathsDoc: unknown, catalogDoc: unknown): string[];
-/** Lo que un host Deno pasa a `assertIssDocsPiezas` (ficheros o piezas vivas). */
-export type IssDocsPiezas = {
+/** Lo que un host Deno pasa a `assertIssDocsParts` (ficheros o piezas vivas). */
+export type IssDocsParts = {
     meta?: unknown;
     paths?: unknown;
     config?: unknown;
     general?: unknown;
 };
-export declare function assertIssDocsPiezas(piezas: IssDocsPiezas): string[];
+export declare function assertIssDocsParts(piezas: IssDocsParts): string[];
+/**
+ * @deprecated Renombrado a `IssDocsParts` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export type IssDocsPiezas = IssDocsParts;
+/**
+ * @deprecated Renombrado a `assertIssDocsParts` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const assertIssDocsPiezas: typeof assertIssDocsParts;

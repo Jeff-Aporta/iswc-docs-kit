@@ -31,11 +31,11 @@ Todos vienen del WIP `is-*` → `iswc-*` a medias: los tests aún vigilan la for
 
 | Test | Motivo |
 |---|---|
-| `app.test.ts:176` | busca `is-code` en `kit-tags.ts` (ya es `iswc-code`) |
+| `runtime/app.test.ts:176` | busca `is-code` en `kit-tags.ts` (ya es `iswc-code`) |
 | `cdn.test.ts:26` | interfaces de piezas JSON en el CDN |
-| `docs.test.ts:119` | `src/LLM.md` ya no documenta la deuda de pestañas |
-| `docs.test.ts:137` | tabla de testing del `LLM.md` desalineada |
-| `postman-md.test.ts:39` | pipeline de conversión exportado |
+| `components/docs.test.ts:119` | `src/LLM.md` ya no documenta la deuda de pestañas |
+| `components/docs.test.ts:137` | tabla de testing del `LLM.md` desalineada |
+| `domain/postman-md.test.ts:39` | pipeline de conversión exportado |
 
 Regla aplicable: se actualiza el test a su intención, no se resucita lo viejo.
 
@@ -276,7 +276,7 @@ Gate `deno task test:all` (como ISW): guardian (pines) → build (cooldown por h
   `deno task pin --nuevo=<sha|ultimo>` verifica en jsDelivr y reemplaza en lote.
 - `deno task vendor:iswc`: re-vendoriza `test-cooldown`, `test-queue`, `deno-test`, `pin-update` al mismo SHA.
 - Schema de previews (`component.schemas.ts`) importado por SHA, no por `raw…/main`.
-- Guardián `tests/pines.test.ts`: homogéneo, sin refs mutables, sin `?h=` en HTML local.
+- Guardián `tests/runtime/pines.test.ts`: homogéneo, sin refs mutables, sin `?h=` en HTML local.
 - El contrato público (`src/cdn/LLM.md`) enseña a los hosts a pinear `iswc-docs@<sha40>`.
 
 ---

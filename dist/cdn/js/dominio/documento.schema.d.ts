@@ -9,10 +9,10 @@
  * Módulo aparte del bundle: `config.ts` lo carga con `import()` solo al validar, así zod no entra
  * en `all.min.js`.
  */
-import { z } from '../base/zod.js';
-export declare const METODOS_DOC: readonly ["get", "post", "put", "patch", "delete", "query", "options", "head"];
+import { z } from '../../base/zod.js';
+export declare const DOC_METHODS: readonly ["get", "post", "put", "patch", "delete", "query", "options", "head"];
 /** Templates de respuesta que `insoft-config.ts::buildResponses` sabe traducir. */
-export declare const TEMPLATES_RESPUESTA: readonly ["ok", "auth", "authForbidden", "authNotFound", "deleteEnvelope", "raw"];
+export declare const RESPONSE_TEMPLATES: readonly ["ok", "auth", "authForbidden", "authNotFound", "deleteEnvelope", "raw"];
 export declare const ZDocServidor: z.ZodObject<{
     url: z.ZodString;
     description: z.ZodOptional<z.ZodString>;
@@ -60,7 +60,7 @@ export declare const ZDocTag: z.ZodObject<{
         icon: z.ZodOptional<z.ZodString>;
     }, z.core.$loose>>>;
 }, z.core.$loose>;
-export declare const ZDocRespuestas: z.ZodObject<{
+export declare const ZDocResponses: z.ZodObject<{
     template: z.ZodEnum<{
         ok: "ok";
         auth: "auth";
@@ -79,7 +79,7 @@ export declare const ZDocRespuestas: z.ZodObject<{
         payload: z.ZodOptional<z.ZodString>;
     }, z.core.$loose>>>;
 }, z.core.$loose>;
-export declare const ZDocOperacion: z.ZodObject<{
+export declare const ZDocOperation: z.ZodObject<{
     summary: z.ZodString;
     description: z.ZodOptional<z.ZodString>;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -249,8 +249,96 @@ export declare const ZInsoftConfig: z.ZodObject<{
 }, z.core.$loose>;
 export type TInsoftConfig = z.infer<typeof ZInsoftConfig>;
 /** Resultado de validar: `errores` trae cada problema con su ruta (`paths › /x › get › doc: …`). */
-export type TValidacionDocumento = {
+export type TDocumentValidation = {
     ok: boolean;
     errores: string[];
 };
-export declare function validarDocumento(doc: unknown): TValidacionDocumento;
+export declare function validateDocument(doc: unknown): TDocumentValidation;
+/**
+ * @deprecated Renombrado a `TDocumentValidation` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export type TValidacionDocumento = TDocumentValidation;
+/**
+ * @deprecated Renombrado a `validateDocument` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const validarDocumento: typeof validateDocument;
+/**
+ * @deprecated Renombrado a `RESPONSE_TEMPLATES` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const TEMPLATES_RESPUESTA: readonly ["ok", "auth", "authForbidden", "authNotFound", "deleteEnvelope", "raw"];
+/**
+ * @deprecated Renombrado a `ZDocOperation` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const ZDocOperacion: z.ZodObject<{
+    summary: z.ZodString;
+    description: z.ZodOptional<z.ZodString>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    subgroup: z.ZodOptional<z.ZodString>;
+    security: z.ZodOptional<z.ZodEnum<{
+        bearer: "bearer";
+        Bearer: "Bearer";
+        none: "none";
+    }>>;
+    doc: z.ZodOptional<z.ZodString>;
+    parameters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        in: z.ZodEnum<{
+            header: "header";
+            path: "path";
+            query: "query";
+            cookie: "cookie";
+        }>;
+    }, z.core.$loose>>>;
+    requestBody: z.ZodOptional<z.ZodObject<{
+        bodyKey: z.ZodOptional<z.ZodString>;
+        content: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        schema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$loose>>;
+    responses: z.ZodOptional<z.ZodObject<{
+        template: z.ZodEnum<{
+            ok: "ok";
+            auth: "auth";
+            raw: "raw";
+            authForbidden: "authForbidden";
+            authNotFound: "authNotFound";
+            deleteEnvelope: "deleteEnvelope";
+        }>;
+        description: z.ZodOptional<z.ZodString>;
+        payload: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodString>;
+        items: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodObject<{
+            description: z.ZodOptional<z.ZodString>;
+            schema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+            example: z.ZodOptional<z.ZodUnknown>;
+            payload: z.ZodOptional<z.ZodString>;
+        }, z.core.$loose>>>;
+    }, z.core.$loose>>;
+    tryitConfirm: z.ZodOptional<z.ZodString>;
+    tryitAttachments: z.ZodOptional<z.ZodUnknown>;
+}, z.core.$loose>;
+/**
+ * @deprecated Renombrado a `ZDocResponses` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const ZDocRespuestas: z.ZodObject<{
+    template: z.ZodEnum<{
+        ok: "ok";
+        auth: "auth";
+        raw: "raw";
+        authForbidden: "authForbidden";
+        authNotFound: "authNotFound";
+        deleteEnvelope: "deleteEnvelope";
+    }>;
+    description: z.ZodOptional<z.ZodString>;
+    payload: z.ZodOptional<z.ZodString>;
+    schema: z.ZodOptional<z.ZodString>;
+    items: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodObject<{
+        description: z.ZodOptional<z.ZodString>;
+        schema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+        example: z.ZodOptional<z.ZodUnknown>;
+        payload: z.ZodOptional<z.ZodString>;
+    }, z.core.$loose>>>;
+}, z.core.$loose>;
+/**
+ * @deprecated Renombrado a `DOC_METHODS` (migración de idioma, 11-dic-2026).
+ * Se retira en la Ola 6. No usar en código nuevo.
+ */ export declare const METODOS_DOC: readonly ["get", "post", "put", "patch", "delete", "query", "options", "head"];

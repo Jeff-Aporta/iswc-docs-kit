@@ -80,8 +80,8 @@ módulo. Están al final de esta página.
 
 1. **`?conn=` ignorado por el `specUrl` del `<script>`** — el visor caía al demo
    local y el usuario veía otra API. Fix: `resolveBootConfig` hace
-   `delete config.specUrl` cuando hay conn. Guardián: `agents/tests/conn.test.ts`,
-   `agents/tests/invariantes.test.ts`.
+   `delete config.specUrl` cuando hay conn. Guardián: `agents/tests/runtime/conn.test.ts`,
+   `agents/tests/runtime/invariants.test.ts`.
 2. **`auth.enabled: false` con `viewer.auth.enabled: true`** — sin `loginUrl`,
    `resolveAuthConfig` desactivaba la sesión y no había forma de entrar. Fix:
    `DEFAULT_AUTH_LOGIN_URL` en `insoft-config.ts`.
@@ -90,7 +90,7 @@ módulo. Están al final de esta página.
 4. **`prefers-color-scheme`** — no se usa. El tema es explícito para que un
    enlace compartido se vea igual en cualquier equipo.
 5. **Cuerpo try-it `"null"`** — `$ref` sin example. `tryit-body.ts`. Tests:
-   `dominio.test.ts`.
+   `domain/domain.test.ts`.
 6. **FileReader en Node** — polyfill con `arrayBuffer` + `btoa`, no FileReader.
 
 ## Los dos archivos en JavaScript plano
@@ -108,9 +108,9 @@ no serviría de nada. El build los copia tal cual a `dist/cdn/`.
 enlazan su CSS con `<link>` y no se puede tocar su fuente. La **primera**
 aparición de cada href se deja pasar tal cual —así ningún componente puede
 quedarse sin estilos por esa capa— y a partir de la segunda adopta la hoja ya
-construida. Publica el caché en `globalThis.__docsHojas`, que `_shared.ts` reusa.
+construida. Publica el caché en `globalThis.__docsSheets`, que `component.ts` reusa.
 
-Guardián: `agents/tests/hojas.test.ts`.
+Guardián: `agents/tests/sheets.test.ts`.
 
 ## Navegación
 

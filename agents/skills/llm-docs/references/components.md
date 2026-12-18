@@ -34,8 +34,8 @@ Confirmar props y eventos en el `.md` del módulo, nunca por el nombre del tag.
 Un `.ts` y un `.css` **hermano**. Nada más, y en ese orden:
 
 ```
-src/js/components/docs/docs-x.ts     ← estructura y eventos
-src/js/components/docs/docs-x.css    ← estilo, siempre aparte
+src/js/components/docs/<dominio>/docs-x.ts     ← estructura y eventos
+src/js/components/docs/<dominio>/docs-x.css    ← estilo, siempre aparte
 ```
 
 El build los copia planos y hermanos a `dist/cdn/`, y ese es todo el contrato
@@ -43,7 +43,7 @@ de `adoptCss(shadow, import.meta.url)`: de `docs-x.js` deriva `docs-x.css`.
 
 ### Dos formas de escribirlo
 
-**`crearComponente(import.meta.url, render, props)`** — por defecto. Asignar
+**`createComponent(import.meta.url, render, props)`** — por defecto. Asignar
 `props` repinta el shadow entero. Correcto para lo inmutable. Se encarga solo
 del CSS (adopción y precarga).
 
@@ -57,7 +57,7 @@ Estos deben, además:
 - `adoptCss(this.#root, import.meta.url)` al final de **cada** salida del render;
 - `precargarCss(import.meta.url)` junto al `define(...)`.
 
-Guardián: `agents/tests/invariantes.test.ts`.
+Guardián: `agents/tests/runtime/invariants.test.ts`.
 
 ### Cuándo NO repintar entero
 
@@ -103,14 +103,14 @@ construibles.
 > `<link>`, sino que aplicarlo jamás es síncrono. Si vuelves a ver ese patrón en
 > el código, es una regresión.
 
-Guardianes: `agents/tests/css-adopcion.test.ts`, `agents/tests/hojas.test.ts`.
+Guardianes: `agents/tests/components/css-adoption.test.ts`, `agents/tests/sheets.test.ts`.
 
 ## Composición y relaciones
 
 `docs-app` es el **único** dueño del estado: config, spec, grupos, sesión,
 servidor, pestaña, operación abierta y búsqueda. Todo lo demás es controlado.
 
-- Escritura de la URL: solo `docs-app`, vía `js/url-state.ts`.
+- Escritura de la URL: solo `docs-app`, vía `js/core/config/url-state.ts`.
 - Un hijo que necesita cambiar algo **emite**. Nunca escribe.
 - `docs-tag-group` reemite sin interpretar: no puede saber qué hay abierto en otro
   grupo.
@@ -121,18 +121,18 @@ Eventos del visor: `docs-op-toggle`, `docs-op-tab`, `docs-param-change`,
 
 ## Dependencias compartidas
 
-`sw/_shared.ts` y nada más:
+`sw/component.ts` y nada más:
 
 | Export | Uso |
 | --- | --- |
 | `adoptCss`, `precargarCss` | CSS del componente (arriba) |
-| `crearComponente` | Fábrica con `props` y repintado entero |
+| `createComponent` | Fábrica con `props` y repintado entero |
 | `define` | Registro idempotente: recargar el mismo fuente no lanza |
 | `html`, `raw`, `esc`, `el`, `rec` | Plantillas y escapado |
 | `emitir` | `CustomEvent` que cruza el Shadow DOM |
 | `avisar` | Toast del kit; si no está montado, no hace nada |
 
-**Lo que `_shared.ts` no debe volver a tener**: formato de fechas, bytes o
+**Lo que `component.ts` no debe volver a tener**: formato de fechas, bytes o
 números. El kit ya los trae y entran con `all.min.js`.
 
 ## Patrones comunes
@@ -153,7 +153,7 @@ números. El kit ya los trae y entran con `all.min.js`.
 - Adoptar el CSS **después** de rellenar el shadow.
 - Registrar el componente nuevo en los **cuatro** sitios: `index.html`,
   `src/js/components/docs/all.ts`, `view/demo/manifest.json` (con la ficha `docs-x.json`) y
-  `docs/previews/docs-x.html`.
+  `docs/previews/<dominio>/docs-x.html`.
 
 ## Qué no hacer
 
@@ -169,16 +169,16 @@ números. El kit ya los trae y entran con `all.min.js`.
 
 ## Errores conocidos y prevención
 
-1. **CSS embebido en el `.ts`** — guardián: `agents/tests/estructura.test.ts`.
+1. **CSS embebido en el `.ts`** — guardián: `agents/tests/components/structure.test.ts`.
 2. **Flicker por `<link>` en el shadow** — arriba, con el intento fallido.
-   Guardianes: `css-adopcion.test.ts`, `hojas.test.ts`.
+   Guardianes: `components/css-adoption.test.ts`, `sheets.test.ts`.
 3. **Diálogo montado en `document.body` con CSS en el shadow** — el diálogo de
    confirmación de `docs-try` vive en light DOM, así que su CSS está en
    `src/css/app.css` (`.docs-confirmar-*`). Un `.css` de componente **nunca**
    alcanza a un nodo fuera de su shadow.
 4. **Un custom element que `createElement` monta sin estar importado** — no hace
    upgrade: el tag queda en el DOM sin shadow y la vista sale vacía, **sin error
-   en consola**. Guardián: `estructura.test.ts`.
+   en consola**. Guardián: `components/structure.test.ts`.
 5. **Valores de enum inventados en un `is-*`** — `variant="ghost"` donde no
    existe no da error, no avisa y no se ve: se pinta con los valores por
    defecto. Verificar el enum en el `.md` del módulo.

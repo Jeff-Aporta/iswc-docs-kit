@@ -19,7 +19,7 @@ Esta skill son las leyes y la historia de errores. El detalle por capa vive en
 | [`references/components-docs.md`](references/components-docs.md) | Necesitas props/eventos de un `docs-*` |
 | [`references/docs-site.md`](references/docs-site.md) | Vas a tocar el sitio documental |
 
-Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
+Guardián de que esas páginas no mienten: `agents/tests/components/docs.test.ts`.
 
 ## Carta de leyes
 
@@ -46,7 +46,7 @@ Guardián de que esas páginas no mienten: `agents/tests/docs.test.ts`.
 | Reload documento: `clearJsonCache` + `loadViewerDocument(..., { force: true })` | Esperar 24 h o pedir al usuario vaciar localStorage a mano |
 | Selector Documento/Clásico: control compacto (~2 rem de alto) | `iswc-select` a altura de campo de formulario grande |
 | Registrar el componente en `all.ts`, `docs/manifest.js` y `view/demo/manifest.json` (con su ficha) | Dejarlo en uno solo (parcial = bug mudo) |
-| Tests en `agents/tests/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
+| Tests en `agents/tests/**/*.test.ts` contra `dist/cdn/` | Importarlos desde `src/`: probaría código que nadie sirve |
 | `?conn=` → `kind: "config"` InSoft pasa por `parseInsoftConfig` | Asumir OpenAPI: el spec sintetizado no lleva `openapi:` en la salida |
 | `auth.loginUrl` por defecto = `DEFAULT_AUTH_LOGIN_URL` (main-orchestrator) | Dejar `auth.enabled: false` cuando el visor trae `viewer.auth.enabled: true` |
 | `index.html` decide `data-modo` (hero vs app) **en `<head>`**, antes del primer pintado | Decidir el modo desde un módulo: el visor parpadea como hero antes de cambiar |
@@ -82,7 +82,7 @@ selector fijo abajo a la izquierda. Cambiarlo destruye y recrea el driver; no ha
 migrar porque lo compartido (operación abierta, servidor, sesión) ya viaja por la URL y el
 almacenamiento, así que la vista nueva aterriza donde estaba la anterior.
 
-La elección vive en `js/driver.ts`, fuera de los dos drivers —es una preferencia del lector, no
+La elección vive en `js/core/config/driver.ts`, fuera de los dos drivers —es una preferencia del lector, no
 del documento— y se resuelve en este orden:
 
 1. `driver` dentro de `?s=`, para que un enlace llegue con la vista que se quiso enseñar.
@@ -102,7 +102,7 @@ estado entre sí. Reglas para que sigan sin pisarse:
 - Montar los dos a la vez funciona; solo duplica la carga del documento. `docs-viewer`
   mantiene uno solo vivo: al cambiar, reemplaza el nodo entero.
 
-Guardián: `agents/tests/minidoc.test.ts`.
+Guardián: `agents/tests/domain/minidoc.test.ts`.
 
 ## Estado persistido y caducidad por build
 
@@ -114,7 +114,7 @@ El visor guarda dos cosas en `localStorage`, y se tratan distinto **a propósito
 | Driver elegido | `docs:driver` | No |
 
 Cada build lleva un sello de fecha y hora (`__DOCS_BUILD__`, lo inyecta `agents/scripts/build.ts` y lo
-expone `js/version.ts`). Al cargar `docs-layout` se compara con el sello que escribió la geometría
+expone `js/core/config/version.ts`). Al cargar `docs-layout` se compara con el sello que escribió la geometría
 guardada; si no coinciden, la geometría se descarta.
 
 Existe por un caso real: una versión con un fallo guardó `0px` de ancho de panel, y a partir de
@@ -124,10 +124,10 @@ corrección y el síntoma parece no arreglarse nunca.
 
 La geometría es barata de rehacer y el reparto por defecto siempre es razonable, así que
 descartarla no cuesta nada. El driver **no** caduca: es una elección deliberada del lector y
-cambiar de versión no debe cambiarle la vista. Por eso `js/prefs.ts` enumera las claves de
+cambiar de versión no debe cambiarle la vista. Por eso `js/core/config/prefs.ts` enumera las claves de
 geometría en vez de vaciar el almacén — también respeta lo que guarden otros componentes del kit.
 
-Al tocar el layout, añadir aquí la clave nueva. Guardián: `agents/tests/minidoc.test.ts`.
+Al tocar el layout, añadir aquí la clave nueva. Guardián: `agents/tests/domain/minidoc.test.ts`.
 
 ## Arquitectura en tres frases
 
@@ -144,8 +144,8 @@ Al tocar el layout, añadir aquí la clave nueva. Guardián: `agents/tests/minid
 `docs-app` guarda config, spec, grupos, sesión, servidor, pestaña, operación
 abierta y búsqueda. Todo lo demás es controlado.
 
-- Escritura de la URL: **solo** `docs-app`, vía `js/url-state.ts`.
-- `?s=` (tema+paleta+q) lo escribe `js/search-state.ts`.
+- Escritura de la URL: **solo** `docs-app`, vía `js/core/config/url-state.ts`.
+- `?s=` (tema+paleta+q) lo escribe `js/core/config/search-state.ts`.
 - Navegar (sección, operación, sub-pestaña) entra en el historial con `pushState`;
   ajustar la vista (tema, driver, servidor, teclear en la búsqueda) usa `replaceState`.
 - Sin `?s=` se abre **siempre** la primera sección y la primera operación: el documento
@@ -157,7 +157,7 @@ abierta y búsqueda. Todo lo demás es controlado.
 
 ## Repintado: cuándo entero y cuándo no
 
-Por defecto, asignar `props` repinta el shadow entero (`crearComponente`). Eso
+Por defecto, asignar `props` repinta el shadow entero (`createComponent`). Eso
 es correcto para lo inmutable. **No** lo es donde el usuario tiene el foco:
 
 - `docs-try` reparte el repintado en tres zonas (URL, aviso, resultado) porque
@@ -183,25 +183,25 @@ de shadow roots, así que se veía la vista entera desordenarse un frame.
 
 La hoja se adopta ahora como `CSSStyleSheet` construida y cacheada por href:
 
-- `adoptCss(shadow, import.meta.url)` (`_shared.ts`) busca la hoja en caché y
+- `adoptCss(shadow, import.meta.url)` (`component.ts`) busca la hoja en caché y
   la aplica con `adoptedStyleSheets` — **síncrono**, y sobrevive a
   `replaceChildren()` porque es propiedad del ShadowRoot, no un hijo.
 - `precargarCss(import.meta.url)` dispara la descarga al **cargar el módulo**,
   no al montar la primera instancia: así el primer pintado tampoco parpadea.
-  `crearComponente` lo hace solo; los `#render()` manuales lo llaman aparte.
+  `createComponent` lo hace solo; los `#render()` manuales lo llaman aparte.
 - El `<link>` sigue como respaldo: solo en la primera aparición de cada href
   (mientras baja el texto) y en navegadores sin hojas construibles.
 
 **El kit `is-*` viene del CDN y enlaza dos `<link>` por shadow root**, sin
-caché. `src/js/hojas.ts` —plano, síncrono en `<head>`, antes que el kit—
+caché. `src/js/sheets.ts` —plano, síncrono en `<head>`, antes que el kit—
 envuelve `ShadowRoot.prototype.prepend` y cambia esos `<link>` por la hoja
 construida a partir de la segunda aparición del href. La primera se deja pasar
 tal cual: ningún componente puede quedarse sin estilos por esa capa. Publica el
-caché en `globalThis.__docsHojas` y `_shared.ts` lo reusa — una sola descarga por
+caché en `globalThis.__docsSheets` y `component.ts` lo reusa — una sola descarga por
 hoja para todo el visor.
 
-Guardianes: `agents/tests/hojas.test.ts` (el parche del kit y el caché compartido) y
-`agents/tests/css-adopcion.test.ts` (adopción síncrona, sin `<link>`, sin segunda
+Guardianes: `agents/tests/sheets.test.ts` (el parche del kit y el caché compartido) y
+`agents/tests/components/css-adoption.test.ts` (adopción síncrona, sin `<link>`, sin segunda
 descarga, y que repintar no se lleve la hoja).
 
 ## Coste diferido
@@ -286,7 +286,7 @@ que el manifiesto es parte del contrato público:
 | `dist/cdn/docsLoader.min.mjs` | El registrador: lo importa `iswcLoader.loadPlugin` y registra los 26 tags como módulos. |
 
 Los escribe `agents/scripts/plugin.ts` (llamado al final del build) y los vigila
-`agents/tests/plugin.test.ts`.
+`agents/tests/runtime/plugin.test.ts`.
 
 Tres reglas que no se rompen:
 
@@ -353,7 +353,7 @@ Toda página del visor (`view/*/index.html` y `view/demo/**/*.html`) lleva al fi
 propios ni botones re-hechos: el selector escribe `data-palette` y el interruptor `data-theme` en
 `<html>`, así que el cambio se ve en **toda** la página.
 
-El markup es **el mismo en todas las páginas** (lo vigila `agents/tests/pie-palette.test.ts`,
+El markup es **el mismo en todas las páginas** (lo vigila `agents/tests/quality/pie-palette.test.ts`,
 W-PIE-01: si dos páginas difieren, el test falla). El estilo vive en `src/styles/app.scss`
 (`.docs-pie`), con tokens `--iswc-*` y medidas en `em`; el aviso flotante (`iswc-toast`) sube
 para no montarse sobre el pie.
@@ -461,7 +461,7 @@ viewer, paths, catalog, docs, tags}`). OpenAPI nunca debe salir a UI:
 - `parseInsoftConfig` no emite `spec.openapi` (sería un campo residual sin
   significado).
 
-Test: `agents/tests/invariantes.test.ts :: "la spec del InSoft no expone openapi"`
+Test: `agents/tests/runtime/invariants.test.ts :: "la spec del InSoft no expone openapi"`
 y `:: "index.html no menciona OpenAPI"`.
 
 ## `?conn=` (autoconexión ISS)
@@ -498,7 +498,7 @@ Al cargar, `loadViewerDocument`:
 Base64url de `{theme, palette, q, ...}`. La escribe `boot.ts` antes del primer
 pintado (tema+paleta). El visor suma `q` (query de búsqueda). F5 restaura todo.
 
-- `js/search-state.ts`: `readSState`, `writeSState(patch, { push })`, `getQuery`, `setQuery`, `clearSState`.
+- `js/core/config/search-state.ts`: `readSState`, `writeSState(patch, { push })`, `getQuery`, `setQuery`, `clearSState`.
 - `setQuery('')` borra la clave; `clearSState()` borra la bolsa entera (reset).
 - `boot.js` no se toca: lee `?s=` y deja `q` en paz al cambiar tema/paleta.
 
@@ -526,12 +526,12 @@ es el contrato del backend. Documentarlo en UI es parte del contrato.
 
 1. **CSS embebido en el `.ts`** — heredado de is-tkts, donde estaba justificado
    por el HTML descargable autocontenido. Aquí no aplica. Guardián:
-   `agents/tests/estructura.test.ts`.
+   `agents/tests/components/structure.test.ts`.
 
 2. **Imports con carpetas en `dist/`** — el aplanado cubría `from"…"` pero no
    `import"…"` (import por efecto secundario). Un `import '../../js/x.js'`
    quedaba apuntando a un directorio inexistente: 404 y el módulo entero no se
-   ejecuta. Guardián: `estructura.test.ts`.
+   ejecuta. Guardián: `components/structure.test.ts`.
 
 3. **Diálogo montado en `document.body` con CSS en el shadow** — el diálogo de
    confirmación de `docs-try` vive en light DOM, así que su CSS está en
@@ -549,14 +549,14 @@ es el contrato del backend. Documentarlo en UI es parte del contrato.
 
 6. **Un CE que `createElement` monta sin estar importado** — no hace upgrade: el
    tag queda en el DOM sin shadow y la vista sale vacía, sin error en consola.
-   Guardián: `estructura.test.ts` cruza componentes ↔ `index.html` ↔ `all.ts`.
+   Guardián: `components/structure.test.ts` cruza componentes ↔ `index.html` ↔ `all.ts`.
 
 7. **`prefers-color-scheme`** — no se usa. El tema es explícito (`data-theme`
    en `<html>`, escrito por `boot.js` antes del primer pintado) para que un
    enlace compartido se vea igual en cualquier equipo.
 
 8. **`?conn=` ignorado por `specUrl` del `<script>`** — el visor mostraba el
-   demo local en vez del server real. Guardián: `invariantes.test.ts`.
+   demo local en vez del server real. Guardián: `runtime/invariants.test.ts`.
 
 9. **Flicker al cambiar pestaña** — el `<link>` dentro del shadow no bloquea el
    pintado de ese shadow, así que cada uno de los decenas de shadow roots que
@@ -565,14 +565,14 @@ es el contrato del backend. Documentarlo en UI es parte del contrato.
    fue el primer intento y **no bastaba**: el problema no era perderlo, era que
    nunca fue síncrono. Fix real: hojas construidas cacheadas por href
    (`adoptedStyleSheets`), más `js/hojas.js` para los shadow roots del kit.
-   Guardianes: `hojas.test.ts`, `css-adopcion.test.ts`, `invariantes.test.ts`.
+   Guardianes: `sheets.test.ts`, `components/css-adoption.test.ts`, `runtime/invariants.test.ts`.
 
 10. **`auth.enabled: false` cuando `viewer.auth.enabled: true`** — el visor no
     tenía `loginUrl`, `resolveAuthConfig` lo desactivaba, no había forma de
     iniciar sesión. Fix: `DEFAULT_AUTH_LOGIN_URL` en `insoft-config.ts`.
 
 11. **OpenAPI en UI** — el visor parsea InSoft, no OpenAPI. Pintar «OpenAPI 3»
-    como marca miente. Guardián: `invariantes.test.ts` (3 tests).
+    como marca miente. Guardián: `runtime/invariants.test.ts` (3 tests).
 
 12. **Búsqueda escondida por la navTab** — con query la pestaña activa filtraba
     los resultados. Fix: con query, `filterGroupsByNavTab` se salta.
@@ -610,7 +610,7 @@ es el contrato del backend. Documentarlo en UI es parte del contrato.
     example (p. ej. `QUERY /voces`). El editor hacía `JSON.stringify` y el usuario
     veía la palabra null, JSON inválido para un objeto. Fix: no volcar skeleton;
     `formatBodyExample` de `null` o `undefined` pinta `{ }` vacío. Guardián:
-    `dominio.test.ts`.
+    `domain/domain.test.ts`.
 
 18. **Adjuntos: picker general** — si la op admite archivos (`tryitAttachments`,
     multipart/octet-stream, schema `dataUrl`/`base64`) se pinta `<iswc-file-input
@@ -624,7 +624,7 @@ es el contrato del backend. Documentarlo en UI es parte del contrato.
 
 20. **`deno task test` completo puede no terminar** — JSDOM + `search-state` a veces
     cuelga tras los asserts. Un hang no es verde. Correr el archivo puntual
-    (`dominio.test.ts`, `invariantes.test.ts`, …).
+    (`domain/domain.test.ts`, `runtime/invariants.test.ts`, …).
 
 ## Seguridad de lo que se pinta
 
@@ -639,16 +639,16 @@ parte del contrato.
 
 ## Añadir un componente `docs-*`
 
-1. `src/js/components/docs/docs-x.ts` + `src/js/components/docs/docs-x.css`.
+1. `src/js/components/docs/<dominio>/docs-x.ts` + `src/js/components/docs/<dominio>/docs-x.css`.
 2. Import en `src/js/components/docs/all.ts` (el build genera `all.min.js`).
-3. Entrada en `docs/manifest.js` + `docs/previews/docs-x.html` (la página del
-   sitio documental) + ficha `src/js/components/docs/docs-x.json` (esquema
+3. Entrada en `docs/manifest.js` + `docs/previews/<dominio>/docs-x.html` (la página del
+   sitio documental) + ficha `src/js/components/docs/<dominio>/docs-x.json` (esquema
    `iswc-preview/v1`) y su línea en `view/demo/manifest.json` (el playground).
 4. Nada de esto va en `view/`: ahí solo hay vistas (páginas).
 5. Si `#render()` es manual: `adoptCss(this.#root, import.meta.url)` al final
    de cada salida del render, y `precargarCss(import.meta.url)` junto al
-   `define(...)`. Con `crearComponente` no hay que hacer nada.
-6. `deno task test` — `estructura.test.ts` + `invariantes.test.ts` + `docs.test.ts`
+   `define(...)`. Con `createComponent` no hay que hacer nada.
+6. `deno task test` — `components/structure.test.ts` + `runtime/invariants.test.ts` + `components/docs.test.ts`
    verifican.
 
 ## Testing
@@ -658,34 +658,36 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 
 | Archivo | Caza |
 |---|---|
-| `openapi.test.ts` | Lectura de la spec: agrupación, orden, `$ref`, seguridad |
-| `dominio.test.ts` | Filtros, URLs, errores HTTP, markdown, Postman, sesión, búsqueda, conn |
-| `postman-md.test.ts` | Conversión MD InSoft → Postman (`iswc-code`→fences; pipeline diagramas) |
-| `render.test.ts` | Que el shadow se llene (jsdom, `is-*` sin registrar) |
-| `app.test.ts` | El ciclo completo de `docs-app` con la spec de demo real |
-| `minidoc.test.ts` | Driver 2: vistas, pestañas de estado, cURL y que los dos drivers convivan |
-| `estructura.test.ts` | Inventario: cada componente ↔ `index.html` ↔ `all.ts` ↔ preview ↔ CSS hermano |
-| `conn.test.ts` | `?conn=`: precedencia, override de paths, default ISS, conn > `<script>` |
-| `insoft-config.test.ts` | Parser InSoft con fixture real + smoke contra la red |
-| `json-cache.test.ts` | Cache local ≥24 h de los JSON del documento; fallback si la API cae |
-| `login-providers.test.ts` | Login por servidor: el orquestador por defecto y los presets (`patyia-portal`) arman la petición que cada backend espera |
-| `css-adopcion.test.ts` | `adoptCss`: hoja síncrona desde caché, una descarga por href, repintar no la pierde |
-| `docs.test.ts` | Que los documentos de la skill `llm-docs` no mienten: catálogo completo, enlaces vivos, reglas que el código sigue cumpliendo |
-| `hojas.test.ts` | El parche de `js/hojas.js` sobre los shadow roots del kit y el caché compartido |
-| `iss-docs-piezas.test.ts` | Piezas JSON `kind` meta/paths/config vs `assertIssDocsPiezas` |
-| `iss-docs-md.test.ts` | JSON → markdown / HTML de `GET /LLM.md` |
-| `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-piezas.ts`, convertidor `.min.js` |
-| `pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
-| `vistas-y-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `view/demo/` es el playground con su catálogo |
-| `visor-embebido.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
-| `demo-playground.test.ts` | El playground (`view/demo/`) abre el demo de un `docs-*`: título = tag, formulario de props, SKILL con el md real y el ojito en modal (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
-| `sin-saltos.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
-| `nomenclatura.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
-| `estilos.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
-| `invariantes.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
-| `api-viewer.test.ts` | El visor de API (este repo es su único dueño): contrato estricto del documento, flujo por endpoint y atributos heredados |
-| `docs-book.test.ts` | El visor de hojas markdown (`docs-book`): índice con buscador, estado `?s=`, índice de la hoja y scroll-spy |
-| `color-estandar.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
+| `domain/openapi.test.ts` | Lectura de la spec: agrupación, orden, `$ref`, seguridad |
+| `domain/domain.test.ts` | Filtros, URLs, errores HTTP, markdown, Postman, sesión, búsqueda, conn |
+| `domain/postman-md.test.ts` | Conversión MD InSoft → Postman (`iswc-code`→fences; pipeline diagramas) |
+| `domain/insoft-config.test.ts` | Parser InSoft con fixture real + smoke contra la red |
+| `domain/minidoc.test.ts` | Driver 2: vistas, pestañas de estado, cURL y que los dos drivers convivan |
+| `domain/iss-docs-md.test.ts` | JSON → markdown / HTML de `GET /LLM.md` |
+| `domain/iss-docs-parts.test.ts` | Piezas JSON `kind` meta/paths/config vs `assertIssDocsParts` |
+| `components/render.test.ts` | Que el shadow se llene (jsdom, `is-*` sin registrar) |
+| `components/docs.test.ts` | Que los documentos de la skill `llm-docs` no mienten: catálogo completo, enlaces vivos, reglas que el código sigue cumpliendo |
+| `components/structure.test.ts` | Inventario: cada componente ↔ `index.html` ↔ `all.ts` ↔ preview ↔ CSS hermano |
+| `components/naming.test.ts` | Renombre a iswc-docs: sin la nomenclatura anterior fuera de la capa de legado y de lo ajeno |
+| `components/views-and-demo.test.ts` | W-VD-01..07: `view/` solo vistas, `view/demo/` es el playground con su catálogo |
+| `components/docs-book.test.ts` | El visor de hojas markdown (`docs-book`): índice con buscador, estado `?s=`, índice de la hoja y scroll-spy |
+| `components/css-adoption.test.ts` | `adoptCss`: hoja síncrona desde caché, una descarga por href, repintar no la pierde |
+| `runtime/app.test.ts` | El ciclo completo de `docs-app` con la spec de demo real |
+| `runtime/conn.test.ts` | `?conn=`: precedencia, override de paths, default ISS, conn > `<script>` |
+| `runtime/json-cache.test.ts` | Cache local ≥24 h de los JSON del documento; fallback si la API cae |
+| `runtime/login-providers.test.ts` | Login por servidor: el orquestador por defecto y los presets (`patyia-portal`) arman la petición que cada backend espera |
+| `runtime/api-viewer.test.ts` | El visor de API (este repo es su único dueño): contrato estricto del documento, flujo por endpoint y atributos heredados |
+| `runtime/invariants.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
+| `runtime/plugin.test.ts` | El contrato `iswc-plugin/v1`: manifiesto, vistas y carga del plugin |
+| `runtime/pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
+| `quality/styles.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
+| `quality/color-standard.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
+| `quality/pie-palette.test.ts` | El markup es el mismo en todas las páginas (W-PIE-01) y la paleta la fija el kit |
+| `quality/no-skips.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
+| `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-parts.ts`, convertidor `.min.js` |
+| `sheets.test.ts` | El parche de `js/sheets.js` sobre los shadow roots del kit y el caché compartido |
+| `e2e/embedded-viewer.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `e2e/demo-playground.test.ts` | El playground (`view/demo/`) abre el demo de un `docs-*`: título = tag, formulario de props, SKILL con el md real y el ojito en modal (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 
 El patrón de fallo de este stack es siempre el mismo: **el artefacto se genera
 bien y el contenido está mal**. Build verde, navegador contento, y el CSS no
@@ -698,13 +700,13 @@ desincronizarse aquí sin que nada se rompa?*
 `agents/tests/` no está ignorado por `.gitignore`: solo `agents/tests/*.tmp`,
 `tests/coverage/` y `tests/.cache/`. El fixture real del ISS
 (`agents/tests/insoft-config.sample.json`, 76 KB) vive dentro del repo
-deliberadamente — `insoft-config.test.ts` lo usa para cazar regresiones sin
+deliberadamente — `domain/insoft-config.test.ts` lo usa para cazar regresiones sin
 necesidad de red.
 
 Si en algún momento se mete el repo a git y el fixture resulta pesado, mover
 solo el fixture a `.gitignore` con `!agents/tests/insoft-config.sample.json`
 si se quiere commitear o `agents/tests/fixtures/*.sample.json` si se regenera en CI.
-No ignorar `agents/tests/*.test.ts`: son contrato ejecutable.
+No ignorar `agents/tests/**/*.test.ts`: son contrato ejecutable.
 
 ## Windows
 
@@ -717,7 +719,7 @@ PowerShell sale UTF-16 y el contenido «desaparece» al parsearlo — usar
 Estado verificado (sin cambios funcionales en esta ronda): consume el kit `is-*`
 por CDN (`@sha40`; hosts RAG = GitHub Pages, ISS = jsDelivr) y su «galería» real
 es el sitio documental (`docs/previews/*.html` + `docs/manifest.js`, HTML plano
-que consume `dist/cdn/`). El e2e es Playwright determinista en Chromium headless (`agents/tests/visor-embebido.test.ts`), sin IA
+que consume `dist/cdn/`). El e2e es Playwright determinista en Chromium headless (`agents/tests/e2e/embedded-viewer.test.ts`), sin IA
 (`src/utils/health/e2e` ausente), ni harness de tests separado, ni demos JSON
 `is-preview/v1` con controles; el playground de `view/demo/` es propio (no el del kit).
 

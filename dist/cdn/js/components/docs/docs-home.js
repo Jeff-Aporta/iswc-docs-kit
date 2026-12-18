@@ -1,4 +1,4 @@
-import{crearComponente as r,define as s,html as o}from"../../base/componente.js";import"./docs-doc.js";const a=r(import.meta.url,(c,{spec:l})=>{const e=l?.info;if(!e){c.append(o`
+import{createComponent as s,define as r,html as o}from"../../base/componente.js";import"./docs-doc.js";const a=s(import.meta.url,(c,{spec:l})=>{const e=l?.info;if(!e){c.append(o`
         <div class="vacio">
           <p>Elige una operación en el índice para ver su documentación.</p>
         </div>
@@ -14,4 +14,4 @@ import{crearComponente as r,define as s,html as o}from"../../base/componente.js"
               </iswc-callout>
             `}
       </article>
-    `)},{spec:null},"docs-home");s("docs-home",a);export{a as DocsHome};
+    `)},{spec:null},"docs-home");r("docs-home",a);export{a as DocsHome};

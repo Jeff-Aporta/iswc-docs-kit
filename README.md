@@ -110,7 +110,7 @@ src/
   types/docs.d.ts          tipos ambiente
 docs/                         sitio documental (no se compila)
   index.html                  shell: barra + índice + iframe
-  paginas/                    prosa: por qué, stack, arquitectura, estrategias
+  pages/                      prosa: por qué, stack, arquitectura, estrategias
   previews/                   una página por `docs-*`, con casos en vivo
   video/                      (reservado; hero → YouTube unlisted)
 dist/cdn/                     artefacto publicado: todo plano y hermano
@@ -122,7 +122,7 @@ En `view/` **no hay componentes**: cada carpeta es una vista y tiene su
 `index.html`; el playground vive en `view/demo/` (el único `.js` de `view/`).
 Los módulos viven en `src/js/components/docs/` y el build publica solo
 `dist/cdn/js/` (nada en `dist/cdn/view/`). El guardián de esta regla es
-`agents/tests/vistas-y-demo.test.ts` (W-VD-01..07).
+`agents/tests/components/views-and-demo.test.ts` (W-VD-01..07).
 
 La raíz del repo es la **portada** (hero + el visor) y `view/demo/` es el
 **playground**: conviven. Desde el hero se llega a la galería.
@@ -136,7 +136,7 @@ Las carpetas están separadas a propósito, igual que en
 Cada componente tiene su `.css` **hermano**, nunca CSS dentro del `.ts`:
 
 ```
-src/js/components/docs/docs-operation.ts
+src/js/components/docs/operation/docs-operation.ts
 src/js/components/docs/docs-operation.css
         ↓ build
 dist/cdn/js/components/docs/docs-operation.js
@@ -149,7 +149,7 @@ de rellenar el shadow, porque vaciarlo se lleva el `<link>`.
 
 Esto corrige el error de `is-tkts`, donde el CSS vivía en constantes del `.ts`:
 así no se puede minificar aparte, no se cachea aparte y ninguna herramienta de
-CSS lo ve. `agents/tests/estructura.test.ts` falla si vuelve a aparecer.
+CSS lo ve. `agents/tests/components/structure.test.ts` falla si vuelve a aparecer.
 
 ## Componentes
 

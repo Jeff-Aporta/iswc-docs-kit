@@ -9,11 +9,11 @@
  * «Probar» abre `docs-try` en un panel anclado al botón (iswc-dropdown), no en un modal
  * centrado: queda pegado al trigger y no compite con la lectura del manual.
  */
-import './docs-method.js';
-import './docs-path.js';
-import './docs-json.js';
-import './docs-try.js';
-import './docs-doc.js';
+import '../operation/docs-method.js';
+import '../operation/docs-path.js';
+import '../document/docs-json.js';
+import '../operation/docs-try.js';
+import '../document/docs-doc.js';
 type Props = {
     op: DocsOp | null;
     spec: DocsSpec | null;

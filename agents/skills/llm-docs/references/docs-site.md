@@ -20,7 +20,7 @@ Dos clases de página, y la distinción importa:
 
 | Clase | Dónde | Para qué |
 | --- | --- | --- |
-| Prosa | `paginas/*.html` | Por qué existe, comparativa, stack, arquitectura, estrategias, empezar. Se **leen** en orden. |
+| Prosa | `pages/*.html` | Por qué existe, comparativa, stack, arquitectura, estrategias, empezar. Se **leen** en orden. |
 | Componente | `previews/*.html` | Un `docs-*` con sus casos en vivo. Se **consultan**. |
 
 ## Anatomía
@@ -41,7 +41,7 @@ Dos clases de página, y la distinción importa:
 ## Reglas de rutas
 
 Todas las páginas viven a **dos niveles** de la raíz
-(`docs/paginas/`, `docs/previews/`), así que:
+(`docs/pages/`, `docs/previews/`), así que:
 
 ```
 ../../dist/cdn/<módulo>.js     los componentes
@@ -53,7 +53,7 @@ Todas las páginas viven a **dos niveles** de la raíz
 
 Con un nivel de más o de menos, el import apunta a un directorio que no existe
 y la página sale en blanco **sin ningún error visible**. Guardián:
-`tests/estructura.test.ts`.
+`tests/components/structure.test.ts`.
 
 ## Cómo se escribe una página de prosa
 
@@ -121,7 +121,7 @@ mirar: un diagrama sin pie obliga a adivinar qué se estaba señalando.
 ## Qué no hacer
 
 - Llamar «OpenAPI» al visor. Es un formato que acepta, no lo que es.
-  Guardián: `tests/invariantes.test.ts`.
+  Guardián: `tests/runtime/invariants.test.ts`.
 - Lógica de página como string o `eval`.
 - Chrome a mano pudiendo usar `caso()` o las clases de `doc.css`.
 - Dejar una entrada del manifest sin su HTML, o al revés.
@@ -130,16 +130,16 @@ mirar: un diagrama sin pie obliga a adivinar qué se estaba señalando.
 ## Errores conocidos y prevención
 
 1. **Componente sin entrada en el manifest** — queda fuera del sitio y nadie lo
-   vuelve a mirar. Guardián: `tests/estructura.test.ts`.
+   vuelve a mirar. Guardián: `tests/components/structure.test.ts`.
 2. **Profundidad de ruta equivocada** — página en blanco, sin error.
-   Guardián: `tests/estructura.test.ts`.
+   Guardián: `tests/components/structure.test.ts`.
 3. **`sw.all.js` dejaba los componentes sin estilos** — dentro del bundle,
    `import.meta.url` vale lo mismo para todos los módulos, así que `adoptCss`
    derivaba `sw.all.css`, que no existe. Afectaba justo a `previews/docs-app.html`,
    la página estrella. Resuelto pasando el nombre de la hoja como tercer
    argumento (`adoptCss(shadow, import.meta.url, 'docs-method')`): el *directorio*
    de `import.meta.url` sí es correcto en los dos casos. Guardianes:
-   `tests/estructura.test.ts` e `tests/invariantes.test.ts`.
+   `tests/components/structure.test.ts` e `tests/runtime/invariants.test.ts`.
 4. **El vídeo del hero pesa** — va con `preload="metadata"` y sin `autoplay`.
    Arrancar sonido sin que nadie lo pida es lo que hace cerrar la pestaña.
 

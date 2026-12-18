@@ -18,9 +18,9 @@ export declare function opIdFromOperation(op: DocsOperation | undefined, method:
 /** Primer ejemplo utilizable de un media type: `example` → `examples` → `schema.example`. */
 export declare function extractJsonExample(media: DocsMediaType | undefined): unknown;
 export declare function listOperations(spec: DocsSpec | null | undefined): DocsOp[];
-export declare function groupOperationsByTag(spec: DocsSpec | null | undefined): DocsGrupo[];
+export declare function groupOperationsByTag(spec: DocsSpec | null | undefined): DocsGroup[];
 /** Grupos en el orden en que `spec.tags` los declara; el resto, alfabético al final. */
-export declare function sortGroupsBySpecOrder(groups: DocsGrupo[], spec: DocsSpec | null | undefined): DocsGrupo[];
+export declare function sortGroupsBySpecOrder(groups: DocsGroup[], spec: DocsSpec | null | undefined): DocsGroup[];
 /** `operationId` → markdown de la pestaña «Doc». */
 export declare function buildDocIndex(spec: DocsSpec | null | undefined): Record<string, string>;
 /** Nombre de parámetro → descriptor de lookup, mirando también `$ref`. */

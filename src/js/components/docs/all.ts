@@ -13,40 +13,40 @@
  * componente registre su tag y precargue su hoja.
  */
 
-import { setCssBase } from '../../base/componente.js';
+import { setCssBase } from '../../base/component.js';
 
 setCssBase(new URL('./', import.meta.url).href);
 
-await import('./docs-method.js');
-await import('./docs-path.js');
-await import('./docs-json.js');
-await import('./docs-doc.js');
-await import('./docs-home.js');
-await import('./docs-params.js');
-await import('./docs-body.js');
-await import('./docs-responses.js');
-await import('./docs-try.js');
-await import('./docs-operation.js');
-await import('./docs-tag-group.js');
-await import('./docs-info.js');
-await import('./docs-server.js');
-await import('./docs-auth.js');
-await import('./docs-export.js');
-await import('./docs-doc-reload.js');
-await import('./docs-doc-actions.js');
-await import('./docs-nav.js');
-await import('./docs-app.js');
+await import('./operation/docs-method.js');
+await import('./operation/docs-path.js');
+await import('./document/docs-json.js');
+await import('./document/docs-doc.js');
+await import('./shell/docs-home.js');
+await import('./operation/docs-params.js');
+await import('./operation/docs-body.js');
+await import('./operation/docs-responses.js');
+await import('./operation/docs-try.js');
+await import('./operation/docs-operation.js');
+await import('./shell/docs-tag-group.js');
+await import('./shell/docs-info.js');
+await import('./session/docs-server.js');
+await import('./session/docs-auth.js');
+await import('./document/docs-export.js');
+await import('./document/docs-doc-reload.js');
+await import('./document/docs-doc-actions.js');
+await import('./shell/docs-nav.js');
+await import('./shell/docs-app.js');
 
 // Segundo driver: mismo documento, presentación por vistas. Se registra junto al de acordeones
 // para que una página pueda montar cualquiera de los dos sin pedir otro bundle.
-await import('./docs-minidoc-code.js');
-await import('./docs-minidoc-view.js');
-await import('./docs-minidoc.js');
+await import('./minidoc/docs-minidoc-code.js');
+await import('./minidoc/docs-minidoc-view.js');
+await import('./minidoc/docs-minidoc.js');
 
 // Armazon de tres zonas y selector de presentacion, compartidos por los dos drivers.
-await import('./docs-layout.js');
-await import('./docs-book.js');
-await import('./docs-driver-switch.js');
+await import('./shell/docs-layout.js');
+await import('./document/docs-book.js');
+await import('./shell/docs-driver-switch.js');
 
 // Envoltura que monta uno u otro.
-await import('./docs-viewer.js');
+await import('./shell/docs-viewer.js');

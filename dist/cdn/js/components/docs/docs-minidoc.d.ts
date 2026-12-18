@@ -17,15 +17,15 @@
  * El estado vive aquí, igual que en `docs-app`: la operación abierta se refleja en `?s=.op` para que
  * un enlace lleve a la página exacta que alguien quiere enseñar.
  */
-import type { DocsConn } from '../../core/conn.js';
-import './docs-method.js';
-import './docs-auth.js';
-import './docs-layout.js';
-import './docs-driver-switch.js';
-import './docs-doc-actions.js';
+import type { DocsConn } from '../../../core/config/conn.js';
+import '../operation/docs-method.js';
+import '../session/docs-auth.js';
+import '../shell/docs-layout.js';
+import '../shell/docs-driver-switch.js';
+import '../document/docs-doc-actions.js';
 import './docs-minidoc-view.js';
 import './docs-minidoc-code.js';
-import './docs-home.js';
+import '../shell/docs-home.js';
 declare class DocsMinidoc extends HTMLElement {
     #private;
     constructor();

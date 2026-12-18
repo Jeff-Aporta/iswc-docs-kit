@@ -13,7 +13,7 @@
  *
  * Dueño: este repo (iswc-docs-kit) es el único dueño del visor de API; el contrato va con él.
  */
-import { z } from '../base/zod.js';
+import { z } from '../../base/zod.js';
 /** Documento estricto: iswc `kind:"config"` versión 2 (el de los endpoints) con integridad referencial. */
 export declare const STRICT_DOCUMENT_SCHEMA: z.ZodObject<{
     kind: z.ZodLiteral<"config">;

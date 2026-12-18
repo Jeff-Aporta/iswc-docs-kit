@@ -14,19 +14,19 @@
  * el build **no deja nada** en `dist/cdn/view/`.
  *
  * Excepciones, todas explícitas:
- *   - `boot.ts`, `hojas.ts`: scripts planos (IIFE) en la raíz de `dist/cdn/`; corren síncronos en
+ *   - `boot.ts`, `sheets.ts`: scripts planos (IIFE) en la raíz de `dist/cdn/`; corren síncronos en
  *     `<head>` antes que ningún módulo.
  *   - `js/base/zod.ts`: se empaqueta con zod dentro (el navegador no resuelve `import "zod"`).
  *   - `js/components/docs/all.ts`: barril → `dist/cdn/all.min.js` (bundle de compatibilidad).
- *   - `js/dominio/iss-docs-md.ts`: además, `iss-docs-md.min.js` en un solo ESM para hosts Deno/Workers.
+ *   - `js/domain/render/iss-docs-md.ts`: además, `iss-docs-md.min.js` en un solo ESM para hosts Deno/Workers.
  *
  * El plugin del ecosistema: `dist/cdn/plugin.json` (contrato `iswc-plugin/v1`) y `dist/cdn/docsLoader.min.mjs`
  * (el registrador que importa el enrutador del kit). Los escribe `agents/scripts/plugin.ts`.
  *
  * `.d.ts` de todo lo publicado (tsc a `.tmp-dts/` y se espeja igual que los `.js`).
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, relative, sep } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import esbuild from 'esbuild';
 import * as sass from 'sass';
 import { publicarPlugin } from './plugin.ts';
@@ -40,8 +40,9 @@ const DTS = join(ROOT, '.tmp-dts');
 
 const BARRIL = join(JS, 'components', 'docs', 'all.ts');
 const ZOD = join(JS, 'base', 'zod.ts');
-const MD = join(JS, 'dominio', 'iss-docs-md.ts');
-const PLANOS = new Set(['boot.ts', 'hojas.ts']);
+const MD = join(JS, 'domain', 'render', 'iss-docs-md.ts');
+const PIEZAS = join(JS, 'domain', 'render', 'iss-docs-parts.ts');
+const PLANOS = new Set(['boot.ts', 'sheets.ts']);
 /** Fuentes que no se publican como módulo (barriles y tipos). */
 const NO_MODULO = (f: string) => f === BARRIL || f.endsWith('.d.ts') || f.endsWith('.test.ts') || f.includes(`${sep}tests${sep}`) || f.includes(`${sep}stagehand${sep}`);
 
@@ -56,12 +57,70 @@ const listar = (dir: string, ext: string): string[] =>
     return e.name.endsWith(ext) ? [p] : [];
   });
 
+/**
+ * RUTA PÚBLICA: el árbol de fuentes se reorganiza (dominios, inglés), pero la ruta publicada NO
+ * cambia en esta ola (plan de idioma §3.1: primero se publica el SHA nuevo con los nombres viejos;
+ * el nombre nuevo se publica en la ola siguiente). Estos mapas son el puente fuente → publicado.
+ *
+ * - Las carpetas por dominio se aplanan al publicar: `src/js/core/config/nav.ts` → `js/core/nav.js`.
+ * - Los ficheros con nombre heredado conservan su nombre público: `component.ts` → `componente.js`.
+ */
+const PUBLIC_PATHS: [RegExp, string][] = [
+  [/^js\/domain\/diagrams\//, 'js/dominio/diagramas/'],
+  [/^js\/domain\/[^/]+\//, 'js/dominio/'],
+  [/^js\/core\/[^/]+\//, 'js/core/'],
+  [/^js\/components\/docs\/[^/]+\//, 'js/components/docs/'],
+];
+const PUBLIC_NAMES: Record<string, string> = {
+  'js/base/component.ts': 'js/base/componente.ts',
+  'js/core/config/legacy.ts': 'js/core/legado.ts',
+  'js/sheets.ts': 'js/hojas.ts',
+  'js/domain/spec/document.schema.ts': 'js/dominio/documento.schema.ts',
+  'js/domain/spec/document-strict.schemas.ts': 'js/dominio/documento-estricto.schemas.ts',
+  'js/domain/ops/operation-sequence.ts': 'js/dominio/operacion-secuencia.ts',
+  'js/domain/render/iss-docs-parts.ts': 'js/dominio/iss-docs-piezas.ts',
+  'js/domain/diagrams/tk-diagram2mmd.ts': 'js/dominio/diagramas/tk-diagrama2mmd.ts',
+  'js/domain/diagrams/tk-diagram2webcomponents.ts': 'js/dominio/diagramas/tk-diagrama2webcomponents.ts',
+};
+
+/** Ruta publicada de un fuente, relativa a `src/` (misma extensión que el fuente). */
+function rutaPublicada(fuente: string): string {
+  const rel = relative(SRC, fuente).split(sep).join('/');
+  const nombre = PUBLIC_NAMES[rel] ?? rel;
+  for (const [re, destino] of PUBLIC_PATHS) if (re.test(nombre)) return nombre.replace(re, destino);
+  return nombre;
+}
+
 /** Ruta publicada de una fuente (`src/js/x.ts` → `dist/cdn/js/x.js`). */
 function destino(fuente: string, ext?: string): string {
-  const rel = relative(SRC, fuente);
+  const rel = rutaPublicada(fuente);
   const salida = join(OUT, ext ? rel.replace(/\.[^.]+$/, ext) : rel);
   mkdirSync(dirname(salida), { recursive: true });
   return salida;
+}
+
+/** El fuente que apunta a un import relativo (`../../base/component.js` → el `.ts` real). */
+function resolverFuente(fuente: string, spec: string): string | null {
+  const base = resolve(dirname(fuente), spec);
+  for (const cand of [base.replace(/\.js$/, '.ts'), base, base.replace(/\.js$/, '.d.ts'), join(base, 'index.ts')]) {
+    if (existsSync(cand) && statSync(cand).isFile()) return cand;
+  }
+  return null;
+}
+
+/**
+ * Reescribe los import relativos de un módulo publicado: la ruta pública no es la del fuente.
+ * Sin esto, un módulo movido de carpeta dejaría de encontrar a sus hermanos en `dist/cdn`.
+ */
+function reescribirImports(codigo: string, fuente: string, ext: string): string {
+  return codigo.replace(/((?:from|import)\s*\(?\s*")(\.[^"]+)(")/g, (todo, antes, spec, despues) => {
+    const destinoFuente = resolverFuente(fuente, spec);
+    if (!destinoFuente) return todo;
+    const publicado = rutaPublicada(destinoFuente).replace(/\.ts$/, ext);
+    let rel = relative(dirname(destino(fuente, ext)), join(OUT, publicado)).split(sep).join('/');
+    if (!rel.startsWith('.')) rel = './' + rel;
+    return `${antes}${rel}${despues}`;
+  });
 }
 
 /** SCSS → `.tmp-scss/<ruta>.css` (expandido; esbuild minifica después). */
@@ -105,12 +164,14 @@ async function compilar() {
       loader: { '.ts': 'ts' },
     });
     const codigo = r.outputFiles![0]!.text;
-    writeFileSync(destino(f, '.js'), codigo);
+    writeFileSync(destino(f, '.js'), reescribirImports(codigo, f, '.js'));
   }
 
   for (const f of planos) {
     const r = await esbuild.transform(readFileSync(f, 'utf8'), { loader: 'ts', target: 'es2019', format: 'iife', legalComments: 'none' });
-    writeFileSync(join(OUT, basename(f).replace(/\.ts$/, '.js')), r.code);
+    // Los scripts planos viven en la RAÍZ del CDN; su nombre público es el heredado (`hojas.js`).
+    const nombrePlano = basename(rutaPublicada(f)).replace(/\.ts$/, '.js');
+    writeFileSync(join(OUT, nombrePlano), r.code);
   }
 
   // Hojas: SCSS compilado + `.css` que aún no se haya migrado (los hermanos de componentes y estilos).
@@ -132,7 +193,9 @@ async function compilar() {
   copyFileSync(join(ROOT, 'agents', 'skills', 'llm-docs', 'README.md'), join(OUT, 'LLM.md'));
   mkdirSync(join(OUT, 'types'), { recursive: true });
   copyFileSync(join(SRC, 'docs.d.ts'), join(OUT, 'types', 'docs.d.ts'));
-  copyFileSync(join(JS, 'dominio', 'iss-docs-piezas.ts'), destino(join(JS, 'dominio', 'iss-docs-piezas.ts')));
+  // El `.ts` de las piezas se publica tal cual (lo consumen hosts Deno): sus import se reescriben
+  // a la ruta pública, que no es la del fuente.
+  writeFileSync(destino(PIEZAS), reescribirImports(readFileSync(PIEZAS, 'utf8'), PIEZAS, '.ts'));
 
   await declaraciones();
   const docs = await compilarDocs();
@@ -157,7 +220,7 @@ async function declaraciones() {
     const fuente = join(ROOT, rel.replace(/\.d\.ts$/, '.ts'));
     if (!rel.startsWith(`src${sep}js`)) continue;
     const salida = destino(fuente, '.d.ts');
-    writeFileSync(salida, readFileSync(d, 'utf8'));
+    writeFileSync(salida, reescribirImports(readFileSync(d, 'utf8'), fuente, '.d.ts'));
   }
   rmSync(DTS, { recursive: true, force: true });
 }

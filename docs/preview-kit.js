@@ -1,27 +1,27 @@
 const $ = (sel) => document.querySelector(sel);
-function crear(tag, props) {
+function create(tag, props) {
   const node = document.createElement(tag);
   if (props !== void 0) node.props = props;
   return node;
 }
-function caso(titulo, nota, ...nodos) {
-  const section = document.createElement("section");
-  section.className = "caso";
+function section(titulo, nota, ...nodos) {
+  const sec = document.createElement("section");
+  sec.className = "section";
   const h = document.createElement("h2");
-  h.className = "caso__titulo";
+  h.className = "section__title";
   h.textContent = titulo;
-  section.append(h);
+  sec.append(h);
   if (nota) {
     const p = document.createElement("p");
-    p.className = "caso__nota";
+    p.className = "section__note";
     p.textContent = nota;
-    section.append(p);
+    sec.append(p);
   }
   const cuerpo = document.createElement("div");
-  cuerpo.className = "caso__cuerpo";
+  cuerpo.className = "section__body";
   cuerpo.append(...nodos.filter((n) => n != null));
-  section.append(cuerpo);
-  return section;
+  sec.append(cuerpo);
+  return sec;
 }
 function montar(tag, descripcion, casos) {
   const main = $(".preview") ?? document.body;
@@ -55,8 +55,8 @@ function registrarEventos(nodo, eventos) {
   return log;
 }
 export {
-  caso,
-  crear,
+  create,
   montar,
-  registrarEventos
+  registrarEventos,
+  section
 };

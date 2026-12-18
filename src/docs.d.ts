@@ -9,7 +9,7 @@
 
 /** `query` incluido: es método HTTP estándar (RFC 9110 + draft QUERY) y el API lo usa para
  *  filtrar con cuerpo JSON donde una query string no da abasto. */
-type DocsMetodo = 'get' | 'post' | 'put' | 'patch' | 'delete' | 'query' | 'options' | 'head';
+type DocsHttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete' | 'query' | 'options' | 'head';
 
 interface DocsSchema {
   type?: string;
@@ -69,7 +69,7 @@ interface DocsOperation {
 /** Operación ya aplanada: el visor siempre trabaja con `path` y `method`. */
 interface DocsOp extends DocsOperation {
   path: string;
-  method: DocsMetodo;
+  method: DocsHttpMethod;
   operationId: string;
 }
 
@@ -77,7 +77,7 @@ interface DocsTag {
   name: string;
   description?: string;
   /** `x-isa-subgroups` — subcarpetas declaradas por el tag. */
-  'x-isa-subgroups'?: DocsSubgrupoDef[];
+  'x-isa-subgroups'?: DocsSubgroupDef[];
   [k: string]: unknown;
 }
 
@@ -103,23 +103,23 @@ interface DocsSpec {
 
 /* ── Agrupación ─────────────────────────────────────────────── */
 
-interface DocsSubgrupoDef {
+interface DocsSubgroupDef {
   id: string;
   name?: string;
   icon?: string;
 }
 
-interface DocsSubgrupo extends DocsSubgrupoDef {
+interface DocsSubgroup extends DocsSubgroupDef {
   operations: DocsOp[];
 }
 
-interface DocsGrupo {
+interface DocsGroup {
   name: string;
   description: string;
   meta: DocsTag | Record<string, never>;
   operations: DocsOp[];
   /** Vacío cuando el tag no declara subgrupos con nombre. */
-  subgroups: DocsSubgrupo[];
+  subgroups: DocsSubgroup[];
 }
 
 /* ── Configuración del visor ────────────────────────────────── */
@@ -172,17 +172,17 @@ interface DocsConfig {
 
 /* ── Sesión ─────────────────────────────────────────────────── */
 
-interface DocsSesion {
+interface DocsSession {
   token: string;
   username?: string;
-  nombre?: string;
+  name?: string;
   expiresAt?: string;
   [k: string]: unknown;
 }
 
 /* ── Resultado de Try it out ────────────────────────────────── */
 
-interface DocsResultado {
+interface DocsResult {
   status: number;
   statusText: string;
   elapsed: number;
@@ -190,29 +190,29 @@ interface DocsResultado {
   ok: boolean;
 }
 
-/* ── Plantillas (`_shared.ts`) ──────────────────────────────── */
+/* ── Plantillas (`component.ts`) ──────────────────────────────── */
 
-type DocsAtributos = Record<string, unknown>;
-type DocsHijos = Array<Node | string | null | undefined> | Node | string | null | undefined;
-interface DocsHtmlCrudo {
+type DocsAttributes = Record<string, unknown>;
+type DocsChildren = Array<Node | string | null | undefined> | Node | string | null | undefined;
+interface DocsRawHtml {
   readonly __crudo: unique symbol;
 }
 
 /**
  * Caché de hojas construidas que `js/hojas.js` monta en `<head>`. Lo comparten
  * los shadow roots del kit `is-*` (vía el parche de `ShadowRoot.prototype.
- * prepend`) y el `adoptCss` de `_shared.ts`: una sola descarga por hoja.
+ * prepend`) y el `adoptCss` de `component.ts`: una sola descarga por hoja.
  */
-interface DocsCacheHojas {
-  hojas: Map<string, CSSStyleSheet>;
-  cargas: Map<string, Promise<CSSStyleSheet | null>>;
+interface DocsSheetCache {
+  sheets: Map<string, CSSStyleSheet>;
+  loads: Map<string, Promise<CSSStyleSheet | null>>;
 }
 
 /* ── Globales inyectadas por el host ────────────────────────── */
 
 interface Window {
   __DOCS_CONFIG__?: DocsConfig;
-  __docsHojas?: DocsCacheHojas;
+  __docsSheets?: DocsSheetCache;
   IsToast?: {
     host(): { create(msg: string, opts?: Record<string, unknown>): Promise<unknown> } | null;
     error(msg: string, duration?: number): unknown;

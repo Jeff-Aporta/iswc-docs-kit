@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" class="theme-dark" data-theme="dark" data-palette="contapyme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>docs-export Â· preview</title>
+  <script src="../../preview-boot.js"></script>
+  <script type="application/json" data-iswc-plugin>
+    [
+      {"usuario":"Jeff-Aporta","repo":"iswc-ui-kit","sha":"2257d8787621ae52d32013181e65a3b1368a90a4","tipo":"componentes","tags":["iswc-button","iswc-button-group","iswc-callout","iswc-checkbox","iswc-code","iswc-copy-button","iswc-details","iswc-dialog","iswc-divider","iswc-drawer","iswc-dropdown","iswc-dropdown-item","iswc-file-input","iswc-input","iswc-option","iswc-palette-selector","iswc-select","iswc-spinner","iswc-split-panel","iswc-tag","iswc-textarea","iswc-theme-toggle","iswc-toast"]},
+      {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"bec352d600e376a9cb9a2188cc4e6f8c4b215f05","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
+    ]
+  </script>
+  <script type="module">
+    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/core/loader.min.mjs');
+    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
+    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
+    await L.load(...DOCS_KIT_TAGS);
+    await L.observar();
+  </script>
+  <link rel="stylesheet" href="../../styles/preview.css">
+</head>
+<body>
+  <main class="preview"></main>
+  <iswc-toast placement="bottom-end"></iswc-toast>
+
+  <script type="module">
+    import '../../../dist/cdn/js/components/docs/docs-export.js';
+    import { create, section, montar, registrarEventos } from '../../preview-kit.js';
+
+    const spec = {
+      openapi: '3.0.3',
+      info: { title: 'API de ejemplo', version: '1.4.0' },
+      servers: [{ url: 'https://httpbin.org' }],
+      tags: [{ name: 'Terceros' }],
+      paths: {
+        '/get': { get: { tags: ['Terceros'], summary: 'Listar', parameters: [{ name: 'search', in: 'query', schema: { type: 'string' } }], responses: { 200: { description: 'OK.' } } } },
+        '/post': { post: { tags: ['Terceros'], summary: 'Crear', requestBody: { content: { 'application/json': { example: { nombre: 'InSoft' } } } }, responses: { 201: { description: 'Creado.' } } } },
+      },
+    };
+
+    montar('docs-export', 'Descargas del documento. Todo se genera en el navegador: no hay endpoint de exportaciÃ³n, y una descarga que dependiera del host dejarÃ­a de funcionar al abrir el HTML suelto.', [
+      section('Tres formatos', 'Las descargas son reales: documento JSON, colecciÃ³n Postman v2.1 y documento IS.',
+        create('docs-export', { spec, config: { ns: 'ISA', brand: { title: 'ISWC Docs' } } })),
+      section('Sin spec', 'No pinta nada mientras el documento no ha cargado.', create('docs-export', { spec: null, config: {} })),
+    ]);
+  </script>
+</body>
+</html>

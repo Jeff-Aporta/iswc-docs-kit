@@ -8,13 +8,13 @@
  * El estado abierto/pestaña se refleja en la URL (`?s=` → `op` / `opt`) para que un
  * enlace lleve a la operación exacta que alguien quiere enseñar.
  */
-import type { DocsOpTab } from '../../core/url-state.js';
+import type { DocsOpTab } from '../../../core/config/url-state.js';
 import './docs-method.js';
 import './docs-path.js';
 import './docs-try.js';
 import './docs-responses.js';
-import './docs-doc.js';
-import './docs-json.js';
+import '../document/docs-doc.js';
+import '../document/docs-json.js';
 type Props = {
     op: DocsOp | null;
     spec: DocsSpec | null;
