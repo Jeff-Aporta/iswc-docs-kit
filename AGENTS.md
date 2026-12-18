@@ -33,7 +33,7 @@ capa; [`agents/skills/llm-docs/README.md`](agents/skills/llm-docs/README.md) es 
 | `docs/` | Sitio documental (HTML plano) |
 | `dist/cdn/` | Build versionado que se sirve por CDN (su `LLM.md` es la copia pública) |
 | `agents/scripts/` | Scripts de los agentes (build, vendor del kit) |
-| `agents/herramientas/` | Detector y codemods de las reglas de formato del autor (`deno task formato`) |
+| `agents/herramientas/` | Detector y codemods de las reglas de formato del autor (`deno task format`) |
 | `agents/tests/` | Suite de pruebas del repo |
 | `agents/skills/` | Skills del repo (la `llm-docs`) |
 | `agents/specs/` | Planes y specs del repo |
@@ -45,7 +45,7 @@ deno task build        # build del visor a dist/cdn
 deno task check        # deno check + tsc --noEmit (src y tests)
 deno task test         # build + deno test (sin e2e)
 deno task test:all     # gate completo: formato + pines + test + e2e
-deno task formato      # las tres reglas de formato del autor (falla solo si alguien las rompe)
+deno task format      # las tres reglas de formato del autor (falla solo si alguien las rompe)
 ```
 
 **Gate del repo**: `deno task test:all` (pesado: se lanza con `turno-pesado`).
@@ -66,7 +66,7 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 ## Skills
 
 - [README](agents/skills/README.md) — Índice de las skills del repo: qué hay en cada una y cuándo se lee.
-- [llm-docs README](agents/skills/llm-docs/README.md) — Cómo consumir el visor de APIs iswc-docs-kit por CDN: URLs, artefactos publicados y endpoints de markdown.
+- [README](agents/skills/llm-docs/README.md) — Visor de APIs InSoft en web components (`docs-*` + kit `is-*`). Sin React, sin MUI, sin Babel.
 - [SKILL](agents/skills/llm-docs/SKILL.md) — Contrato del repo iswc-docs-kit: las leyes, la historia de errores y el índice de cada capa del visor. Úsala antes de tocar código (src/, view/, docs/, dist/cdn/).
 - [components-docs](agents/skills/llm-docs/references/components-docs.md) — Catálogo de los componentes docs-*: qué concepto del documento traduce cada uno.
 - [components](agents/skills/llm-docs/references/components.md) — Contexto de la capa de pintado: cómo se pinta lo que produce el dominio.
@@ -77,9 +77,32 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 ## Subproyectos
 
 - [video](docs/video.md) — Dónde vive el vídeo de presentación del visor y cómo se embebe en el hero y en la portada.
-- [docs-layout](src/js/components/docs/docs-layout.md) — tag: docs-layout
-- [docs-nav](src/js/components/docs/docs-nav.md) — tag: docs-nav
-- [docs-viewer](src/js/components/docs/docs-viewer.md) — tag: docs-viewer
+- [docs-book](src/js/components/docs/document/docs-book.md) — tag: docs-book
+- [docs-doc-actions](src/js/components/docs/document/docs-doc-actions.md) — tag: docs-doc-actions
+- [docs-doc-reload](src/js/components/docs/document/docs-doc-reload.md) — tag: docs-doc-reload
+- [docs-doc](src/js/components/docs/document/docs-doc.md) — tag: docs-doc
+- [docs-export](src/js/components/docs/document/docs-export.md) — tag: docs-export
+- [docs-json](src/js/components/docs/document/docs-json.md) — tag: docs-json
+- [docs-minidoc-code](src/js/components/docs/minidoc/docs-minidoc-code.md) — tag: docs-minidoc-code
+- [docs-minidoc-view](src/js/components/docs/minidoc/docs-minidoc-view.md) — tag: docs-minidoc-view
+- [docs-minidoc](src/js/components/docs/minidoc/docs-minidoc.md) — tag: docs-minidoc
+- [docs-body](src/js/components/docs/operation/docs-body.md) — tag: docs-body
+- [docs-method](src/js/components/docs/operation/docs-method.md) — tag: docs-method
+- [docs-operation](src/js/components/docs/operation/docs-operation.md) — tag: docs-operation
+- [docs-params](src/js/components/docs/operation/docs-params.md) — tag: docs-params
+- [docs-path](src/js/components/docs/operation/docs-path.md) — tag: docs-path
+- [docs-responses](src/js/components/docs/operation/docs-responses.md) — tag: docs-responses
+- [docs-try](src/js/components/docs/operation/docs-try.md) — tag: docs-try
+- [docs-auth](src/js/components/docs/session/docs-auth.md) — tag: docs-auth
+- [docs-server](src/js/components/docs/session/docs-server.md) — tag: docs-server
+- [docs-app](src/js/components/docs/shell/docs-app.md) — tag: docs-app
+- [docs-driver-switch](src/js/components/docs/shell/docs-driver-switch.md) — tag: docs-driver-switch
+- [docs-home](src/js/components/docs/shell/docs-home.md) — tag: docs-home
+- [docs-info](src/js/components/docs/shell/docs-info.md) — tag: docs-info
+- [docs-layout](src/js/components/docs/shell/docs-layout.md) — tag: docs-layout
+- [docs-nav](src/js/components/docs/shell/docs-nav.md) — tag: docs-nav
+- [docs-tag-group](src/js/components/docs/shell/docs-tag-group.md) — tag: docs-tag-group
+- [docs-viewer](src/js/components/docs/shell/docs-viewer.md) — tag: docs-viewer
 
 ## Documentación
 

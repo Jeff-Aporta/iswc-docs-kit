@@ -56,10 +56,10 @@ Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
 `docs-app`, `docs-nav`, `docs-auth`, `docs-operation`, `docs-tag-group`, `docs-try`,
 `docs-viewer`, `docs-layout`, `docs-minidoc`, `docs-minidoc-view`, `docs-minidoc-code`,
 `docs-book`. Los
-demás usan `crearComponente`. Cada uno de los doce debe llamar
+demás usan `createComponent`. Cada uno de los doce debe llamar
 `adoptCss(this.#root, import.meta.url)` al final de **cada** salida del render y
 `precargarCss(import.meta.url)` junto al `define(...)`. Guardián:
-`agents/tests/invariantes.test.ts`.
+`agents/tests/runtime/invariants.test.ts`.
 
 ## Composición y relaciones
 
@@ -116,7 +116,7 @@ Lo que estos componentes **no** deben pintar a mano, porque el kit lo trae:
 | Fecha, bytes, número, tiempo relativo | `<iswc-format-date>`, `<iswc-format-bytes>`, `<iswc-format-number>`, `<iswc-relative-time>` |
 | Tema | `<iswc-theme-toggle>` |
 
-Dependencia interna: `_shared.ts` y nada más.
+Dependencia interna: `component.ts` y nada más.
 
 ## Patrones comunes
 
@@ -131,7 +131,7 @@ Dependencia interna: `_shared.ts` y nada más.
 - Delegar en el `is-*` que ya existe y confirmar su API en el `.md` del módulo.
 - Registrar el componente nuevo en los **cuatro** sitios: `index.html`,
   `src/js/components/docs/all.ts`, `view/demo/manifest.json` (con la ficha `docs-x.json`) y
-  `docs/previews/docs-x.html`.
+  `docs/previews/<dominio>/docs-x.html`.
 - Escapar toda entrada del documento.
 
 ## Qué no hacer
@@ -158,7 +158,7 @@ Los transversales están en [`../SKILL.md`](../SKILL.md). Los propios de esta ca
 - **«OpenAPI» como marca en la UI** — el visor parsea **InSoft**. `docs-info` no
   pinta badge de versión OpenAPI; `docs-export` ofrece **ISWC Docs (config)**,
   **OpenAPI 3** y **Postman** como descargas (conversión local). Guardián:
-  `agents/tests/invariantes.test.ts`.
+  `agents/tests/runtime/invariants.test.ts`.
 - **Barras de pestañas a mano** (`docs-nav` secciones, `docs-operation` pestañas) —
   deuda conocida frente a `<iswc-tab-group>`, con su motivo en
   [`../SKILL.md`](../SKILL.md). No es permiso para añadir una tercera.
@@ -172,7 +172,7 @@ Los transversales están en [`../SKILL.md`](../SKILL.md). Los propios de esta ca
 
 ## Módulos internos
 
-`_shared.ts` no es un componente y no se registra. Es la única dependencia
+`component.ts` no es un componente y no se registra. Es la única dependencia
 compartida de esta carpeta.
 
 ## Navegación
