@@ -58,6 +58,8 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 
 ## Índice maestro
 
+> **Diseño:** todo cambio visual cumple los lineamientos canónicos del kit: [agents/specs/diseno.md](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/agents/specs/diseno.md) (color solo derivado de la paleta, texto por superficie con `bg2font`, Panda, `prefers-reduced-motion`, `ratio` en imágenes, paletas como plugin, 375 px y OG).
+
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
 ## Especificaciones
 
