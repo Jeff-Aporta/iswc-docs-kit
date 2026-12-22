@@ -23,6 +23,7 @@ Las leyes del repo y la historia de errores viven en la skill
 [`agents/skills/llm-docs/SKILL.md`](agents/skills/llm-docs/SKILL.md): **léelo antes de tocar código**.
 Lo que rompa el contrato se revierte. Los documentos por capa (`references/`) son el índice de esa
 capa; [`agents/skills/llm-docs/README.md`](agents/skills/llm-docs/README.md) es el resumen que viaja al CDN.
+- **HTML sin comentarios y con JS/CSS inline mínimo** (regla del autor, 22-dic-2026): ningún HTML fuente lleva `<!-- -->`, ni `/* */` en su `<style>`, ni comentarios en su `<script>`; la documentación va en .md o en comentarios del .ts/.scss. Las anclas del build son elementos (`<template data-iswc="precarga:inicio">`), no comentarios. La lógica o el estilo de peso (más de ~15 líneas) vive en un componente del kit o en su hoja y el HTML queda declarativo. Lo vigila `html-sin-comentarios.test.ts`.
 
 ## Estructura
 

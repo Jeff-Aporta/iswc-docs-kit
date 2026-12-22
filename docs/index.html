@@ -6,8 +6,6 @@
   <title>ISWC Docs · Documentación</title>
   <meta name="description" content="Documentación de ISWC Docs: el visor de APIs de InSoft. Stack, arquitectura, estrategias y catálogo de componentes.">
 
-  <!-- Tema antes del primer pintado: si no, parpadeo entre el default del HTML
-       estático y el valor guardado en localStorage. -->
   <script src="preview-boot.js"></script>
 
   <script type="application/json" data-iswc-plugin>
@@ -53,7 +51,6 @@
     <iframe class="doc-frame" id="marco" title="Contenido de la documentación"></iframe>
   </div>
 
-  <!-- Fondo del nav en móvil, donde el nav se convierte en panel deslizante. -->
   <div class="shell-fondo" id="fondoNav" hidden></div>
 
   <script type="module">
@@ -73,7 +70,6 @@
     const PALETAS = new Set(['insoft', 'contapyme', 'agrowin']);
     const INICIO = catalogo.find((c) => c.tag === 'inicio');
 
-    /* ── base64url (mismo patrón que el kit y que `?conn=`) ── */
 
     const b64urlEncode = (input) => {
       const bytes = new TextEncoder().encode(input);
@@ -97,7 +93,6 @@
       try { return JSON.parse(b64urlDecode(raw)); } catch { return null; }
     })();
 
-    /* ── Estado ─────────────────────────────────────────────── */
 
     const guardadoTema = localStorage.getItem('is-theme');
     const guardadaPaleta = localStorage.getItem('is-palette');
@@ -108,7 +103,6 @@
       : (PALETAS.has(guardadaPaleta) ? guardadaPaleta : 'contapyme');
     let actual = catalogo.find((c) => c.tag === estadoUrl?.page) ?? INICIO;
 
-    /* ── Nav ────────────────────────────────────────────────── */
 
     const item = (entrada) => {
       const btn = document.createElement('button');
@@ -131,7 +125,6 @@
       nombre.textContent = entrada.title;
       texto.append(nombre);
 
-      // Solo los componentes muestran su tag: en una página de prosa sobraría.
       if (entrada.category !== 'documentacion') {
         const tag = document.createElement('span');
         tag.className = 'shell-nav__tag';
@@ -161,7 +154,6 @@
       nav.append(grupo);
     }
 
-    /* ── Render ─────────────────────────────────────────────── */
 
     const srcPagina = (page) => `${page}?s=${encodeState({ embed: true, theme: tema, palette: paleta })}`;
 
@@ -186,8 +178,6 @@
       localStorage.setItem('is-theme', tema);
       localStorage.setItem('is-palette', paleta);
 
-      // Solo la página viaja en la URL: tema y paleta son preferencia local, y
-      // meterlas en el enlace las congelaría para quien lo reciba.
       const url = new URL(location.href);
       url.search = actual.tag === 'inicio' ? '' : `?s=${encodeState({ page: actual.tag })}`;
       history.replaceState(null, '', url);
@@ -204,7 +194,6 @@
       pintar();
     }
 
-    /** Centra el ítem activo cuando el nav tiene scroll (móvil: horizontal). */
     function desplazarNavAlActivo() {
       const activo = nav.querySelector('.shell-nav__item[aria-current="true"]');
       if (!activo) return;
@@ -220,7 +209,6 @@
       }
     }
 
-    /* ── Nav deslizante (móvil) ─────────────────────────────── */
 
     const navAbierto = () => document.body.classList.contains('nav-abierto');
 
@@ -244,7 +232,6 @@
       if (e.key === 'Escape') cerrarNav();
     });
 
-    /* ── Eventos ────────────────────────────────────────────── */
 
     marco.addEventListener('load', mandarContexto);
 
@@ -255,8 +242,6 @@
       pintar();
     });
 
-    // <iswc-palette-selector> ya aplica data-palette y persiste; aquí solo se
-    // sincroniza el iframe, que no ve el <html> del shell.
     selectorPaleta.addEventListener('iswc-palette-change', (e) => {
       paleta = PALETAS.has(e.detail?.value) ? e.detail.value : 'contapyme';
       pintar();
@@ -266,7 +251,6 @@
       window.open(`${actual.page}?s=${encodeState({ theme: tema, palette: paleta })}`, '_blank', 'noopener');
     });
 
-    // Las páginas piden navegación con el mismo mensaje que usa el kit.
     window.addEventListener('message', (e) => {
       if (e.origin !== location.origin) return;
       if (e.data?.type === 'iswc-select' && typeof e.data.tag === 'string') seleccionar(e.data.tag);
