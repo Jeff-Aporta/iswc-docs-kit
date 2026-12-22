@@ -18,6 +18,8 @@ segunda familia que vivía en el plugin de interfaz: `iswc-doc-layout`, `iswc-do
 Cómo se escribe uno, cómo se adopta el CSS y qué está prohibido:
 [`../SKILL.md`](../SKILL.md). Leer eso **antes** que esta tabla.
 
+Antes de crear un componente, revisa el catálogo del ecosistema (https://github.com/Jeff-Aporta/is-webcomponents/blob/main/agents/skills/iswc-base/references/ecosistema.md) y reutiliza por plugin con SHA fijado; crear, cambiar o borrar un componente regenera ese catálogo (vigilante del VPS).
+
 ## Componentes
 
 `props` se asigna siempre por **propiedad**, nunca por atributo.
