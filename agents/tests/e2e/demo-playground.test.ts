@@ -72,7 +72,11 @@ test('W-PG-05 el ojito abre un modal con el md formateado y no se ve gris', asyn
   assert.ok(color !== '' && color !== 'neutral', `color="${color}"`);
   // El ojito puede pintarse antes de que su manejador esté conectado: se pulsa hasta que el diálogo abre.
   for (let intento = 0; intento < 20; intento++) {
-    await pagina.evaluate(() => (document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-ver-md]') as HTMLElement).click());
+    // Solo se pulsa si el diálogo sigue cerrado: un segundo clic sobre uno ya abierto lo cerraría.
+    await pagina.evaluate(() => {
+      const raiz = document.querySelector('iswc-cdn-snippet')?.shadowRoot;
+      if ((raiz?.querySelector('[data-slot="md-dialog"]') as (HTMLElement & { open: boolean }) | null)?.open !== true) (raiz?.querySelector('[data-ver-md]') as HTMLElement).click();
+    });
     const abierto = await pagina.waitForFunction(() => (document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-slot="md-dialog"]') as (HTMLElement & { open: boolean }) | null)?.open === true, null, { timeout: 2_000 }).then(() => true, () => false);
     if (abierto) break;
   }
