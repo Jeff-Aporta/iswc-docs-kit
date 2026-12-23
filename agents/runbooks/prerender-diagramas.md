@@ -30,6 +30,16 @@ Por cada bloque, junto a su `.md`, en `adjuntos/diagramas/`: `<hoja>-<NN>.json` 
 ` ```iswc-figura ` con `tipo`, `src`, `alt`, `ancho`, `alto` y, si la fence traía atributos (`diagram-style=paradigm …`), `atributos`.
 El render lo pinta `<docs-book>` (ver [docs-book.md](../../src/js/components/docs/document/docs-book.md)).
 
+## El SVG sale optimizado
+
+El componente vivo mete en su SVG todo el CSS de su shadow root (tooltips, fichas, `@import` de Google Fonts, `@keyframes`) y repite `font-family`, `class` y `data-*` en cada elemento: ~25 KB de ruido por diagrama que, como `<img>`, el navegador no usa (como imagen no carga fuentes ni responde a eventos). Con 40 diagramas en una hoja eso pesaba ~1 MB. El script (`agents/scripts/svg-estilos.ts`) deja el SVG así:
+
+- un solo `<style>` minificado, sin `@import`, sin reglas cuyo selector no coincide con ningún elemento, sin reglas ni `@keyframes` repetidos o sin uso;
+- sin el `font-family` de cada `<text>` (lo dice la regla `svg text` una vez) y sin los `class` y `data-*` que ninguna regla usa;
+- el atributo `data-opt="<versión>"` en la raíz: el formato vigente (`VERSION_SVG`). Un SVG de un formato anterior cuenta como desactualizado: la siguiente corrida lo regenera solo (sin tocar el json ni el PNG de más) y `--solo-revisar` lo avisa. Para cambiar el formato, subir `VERSION_SVG` y volver a correr el paso 3.
+
+Medido en DER (com-notificaciones, 42 diagramas): 1 017 KB → 600 KB. En `<docs-book>` la figura ya va con `loading="lazy" decoding="async"`.
+
 ## Errores
 
 | Salida | Causa | Qué hacer |

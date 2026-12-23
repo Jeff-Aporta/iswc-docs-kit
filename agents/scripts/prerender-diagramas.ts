@@ -14,6 +14,7 @@ import { chromium } from 'npm:playwright@1.64.1';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { optimizarSvg, VERSION_SVG } from './svg-estilos.ts';
 import { kindDeTipo } from '../../src/js/components/docs/document/figura.ts';
 
 export const TAGS_POR_KIND: Record<string, string> = {
@@ -40,6 +41,9 @@ const CARPETA_ADJUNTOS = 'adjuntos/diagramas';
 const FENCE = /^```(iswc-[a-z-]+)([^\r\n]*)\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
 
 export const sha = (texto: string): string => createHash('sha256').update(texto).digest('hex');
+
+/** El SVG sale del json actual y con el formato optimizado vigente. */
+export const svgAlDia = (svg: string, fuente: string): boolean => svg.includes(`data-fuente="${fuente}"`) && svg.includes(`data-opt="${VERSION_SVG}"`);
 
 export type BloqueVivo = { inicio: number, fin: number, tag: string, atributos: string, cuerpo: string };
 
@@ -68,6 +72,7 @@ async function servir(kit: string): Promise<{ base: string, apagar: () => Promis
 <script type="module">
 const { iswcLoader: L } = await import('${kit}/core/loader.min.js');
 await L.loadPageStyles(['iswc-palettes-default']);
+const optimizarSvg = ${optimizarSvg.toString()};
 window.__listo = async (tag) => { await L.load(tag); await customElements.whenDefined(tag); return true; };
 window.__pintar = async (tag, atributos, payload) => {
   const sitio = document.getElementById('escenario');
@@ -90,8 +95,8 @@ window.__pintar = async (tag, atributos, payload) => {
   const caja = svg.getBoundingClientRect();
   const clon = svg.cloneNode(true);
   clon.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  const estilos = [...(el.shadowRoot?.querySelectorAll('style') ?? [])].map((s) => s.textContent).join('\\n');
-  if (estilos) { const st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = estilos; clon.insertBefore(st, clon.firstChild); }
+  const css = optimizarSvg(clon, [...(el.shadowRoot?.querySelectorAll('style') ?? [])].map((s) => s.textContent).join('\\n'));
+  if (css) { const st = document.createElementNS('http://www.w3.org/2000/svg', 'style'); st.textContent = css; clon.insertBefore(st, clon.firstChild); }
   return { svg: clon.outerHTML, ancho: Math.ceil(caja.width), alto: Math.ceil(caja.height) };
 };
 window.__pagina = true;
@@ -134,6 +139,7 @@ export async function prerender(carpeta: string, opciones: { soloRevisar?: boole
   const srv = opciones.soloRevisar ? null : await servir(kitDelRepo(opciones.kit));
   const browser = opciones.soloRevisar ? null : await chromium.launch({ headless: true });
   const page = browser ? await browser.newPage({ viewport: { width: 1100, height: 800 }, deviceScaleFactor: 2 }) : null;
+  page?.on('pageerror', (e) => console.error('[prerender] error en la página: ' + e.message));
   const listos = new Set<string>();
   const pintar = async (tag: string, atributos: Record<string, string>, payload: unknown): Promise<Medidas | null> => {
     if (!page) return null;
@@ -163,7 +169,7 @@ export async function prerender(carpeta: string, opciones: { soloRevisar?: boole
         const rutaSvg = join(adjuntos, `${idBase}.svg`);
         const rutaPng = join(adjuntos, `${idBase}.png`);
         const fuente = sha(json);
-        const al_dia = existsSync(rutaSvg) && existsSync(rutaPng) && readFileSync(rutaSvg, 'utf8').includes(`data-fuente="${fuente}"`);
+        const al_dia = existsSync(rutaSvg) && existsSync(rutaPng) && svgAlDia(readFileSync(rutaSvg, 'utf8'), fuente);
         if (al_dia) return false;
         if (opciones.soloRevisar) {
           res.errores.push(`${relative(carpeta, rutaSvg)}: falta o está desactualizado`);
@@ -176,7 +182,7 @@ export async function prerender(carpeta: string, opciones: { soloRevisar?: boole
         }
         mkdirSync(adjuntos, { recursive: true });
         writeFileSync(rutaJson, json);
-        writeFileSync(rutaSvg, medidas.svg.replace(/^<svg /, `<svg data-fuente="${fuente}" `));
+        writeFileSync(rutaSvg, medidas.svg.replace(/^<svg /, `<svg data-fuente="${fuente}" data-opt="${VERSION_SVG}" `));
         const png = await page!.locator('#escenario > *').first().screenshot({ omitBackground: false });
         writeFileSync(rutaPng, png);
         spec.ancho = medidas.ancho;
