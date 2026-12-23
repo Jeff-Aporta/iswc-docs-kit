@@ -20,3 +20,9 @@ export type ResolverFigura = (src: string) => RutasFigura;
 export declare function figuraHtml(cuerpo: string, resolver: ResolverFigura, visor?: string): string;
 /** Si la parte es un bloque ```iswc-figura devuelve su HTML; si no, la deja igual. */
 export declare function traducirFigura(parte: string, resolver: ResolverFigura, visor?: string): string;
+/**
+ * Los bloques de pestañas del markdown (`---` … `---` con al menos dos fences iswc-figura dentro) pasan a un
+ * `<iswc-tab-group>`; la etiqueta de cada pestaña es el `tab` de su figura (sin él, «Diagrama N»).
+ * Todo lo que no sea una figura dentro del par de `---` lo deja como estaba.
+ */
+export declare function traducirTabsFigura(md: string, resolver: ResolverFigura, visor?: string): string;

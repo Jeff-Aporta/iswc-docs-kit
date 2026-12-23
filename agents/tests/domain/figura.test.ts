@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { figuraHtml, kindDeTipo, traducirFigura } = await import('../../../dist/cdn/js/components/docs/figura.js');
+const { figuraHtml, kindDeTipo, traducirFigura, traducirTabsFigura } = await import('../../../dist/cdn/js/components/docs/figura.js');
 const resolver = (src: string) => ({ rel: `a/${src}`, abs: `https://x.test/a/${src}` });
 
 test('kindDeTipo acepta etiquetas iswc, iswd y el nombre pelado', () => {
@@ -36,4 +36,22 @@ test('traducirFigura solo toca los bloques iswc-figura', () => {
   assert.match(traducirFigura('```iswc-figura\n{"tipo":"er","src":"m.json"}\n```', resolver), /<figure/);
   const otro = '```js\nconsole.log(1)\n```';
   assert.equal(traducirFigura(otro, resolver), otro);
+});
+
+test('traducirTabsFigura: dos figuras entre --- forman un grupo de pestañas con su etiqueta', () => {
+  const fig = (tab: string) => '```iswc-figura\n' + JSON.stringify({ tipo: 'er', src: 'm.json', tab }) + '\n```';
+  const md = `Antes\n\n---\n${fig('Uno')}\n\n${fig('Dos')}\n---\n\nDespués`;
+  const h = traducirTabsFigura(md, resolver);
+  assert.match(h, /<iswc-tab-group class="md-tabs" id="figtabs-1" state active="figtabs-1-0">/);
+  assert.match(h, /<iswc-tab slot="nav" panel="figtabs-1-0">Uno<\/iswc-tab><iswc-tab slot="nav" panel="figtabs-1-1">Dos<\/iswc-tab>/);
+  assert.equal((h.match(/<figure/g) ?? []).length, 2);
+  assert.match(h, /^Antes/);
+  assert.match(h, /Después$/);
+});
+
+test('traducirTabsFigura: una sola figura, o algo que no es figura, deja el texto igual', () => {
+  const fig = '```iswc-figura\n{"tipo":"er","src":"m.json"}\n```';
+  for (const md of [`---\n${fig}\n---`, `---\n${fig}\n\ntexto suelto\n${fig}\n---`, '```md\n---\n' + fig + '\n' + fig + '\n---\n```']) {
+    assert.equal(traducirTabsFigura(md, resolver), md);
+  }
 });

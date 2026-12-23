@@ -193,7 +193,11 @@ export async function prerender(carpeta: string, opciones: { soloRevisar?: boole
           continue;
         }
         const spec: Record<string, unknown> = { tipo: b.tag, src: `${CARPETA_ADJUNTOS}/${id}.json`, alt: `Diagrama ${b.tag.replace('iswc-', '')} ${i + 1} de ${nombre}` };
-        if (b.atributos) spec.atributos = b.atributos;
+        const atributos = leerAtributos(b.atributos);
+        if (atributos.tab) spec.tab = atributos.tab;
+        delete atributos.tab;
+        const restantes = Object.entries(atributos).map(([k, v]) => (/\s/.test(v) ? `${k}="${v}"` : `${k}=${v}`)).join(' ');
+        if (restantes) spec.atributos = restantes;
         try {
           if (await figura(id, spec, cuerpo)) {
             res.convertidos++;

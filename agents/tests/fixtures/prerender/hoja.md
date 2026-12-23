@@ -116,7 +116,7 @@ Texto previo.
 
 Entre bloques.
 
-```iswc-er
+```iswc-er tab="Entidades y relaciones"
 {
   "erDiagram": {
     "title": "Facturación electrónica",

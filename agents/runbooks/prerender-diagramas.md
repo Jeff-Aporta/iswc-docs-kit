@@ -39,5 +39,5 @@ El render lo pinta `<docs-book>` (ver [docs-book.md](../../src/js/components/doc
 
 ## Límites conocidos
 
-- Las pestañas de bloques contiguos (`tab="…"`) no se conservan: cada diagrama queda como figura independiente.
+- Las pestañas (`---` … `---` con fences que llevan `tab="…"`) se conservan: el `tab` pasa al bloque `iswc-figura` y `<docs-book>` las pinta como `<iswc-tab-group>`.
 - Hace falta red hacia jsDelivr (el script carga el kit por su pin de `index.html`).
