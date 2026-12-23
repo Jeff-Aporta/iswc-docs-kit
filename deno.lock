@@ -563,6 +563,9 @@
       "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ=="
     }
   },
+  "remote": {
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@fe87c2665bda03376f7b57d7dc3f34ae403aaaf4/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs": "d64901f87a7082b73553a6dcd82a9107ba2dcde1fcf821d23512193a8a3f7b54"
+  },
   "workspace": {
     "dependencies": [
       "npm:@types/jsdom@^21.1.7",
