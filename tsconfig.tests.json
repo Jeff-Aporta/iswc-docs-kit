@@ -10,7 +10,9 @@
     "agents/tests/**/*.ts"
   ],
   "exclude": [
-    "agents/tests/e2e/embedded-viewer.test.ts"
+    "agents/tests/e2e/embedded-viewer.test.ts",
+    "agents/tests/e2e/demo-playground.test.ts",
+    "agents/tests/e2e/figura.test.ts"
   ],
-  "//": "agents/tests/e2e/embedded-viewer.test.ts corre bajo Deno (Deno.serve, Playwright): lo revisa `deno check agents/tests/` en la task check."
+  "//": "agents/tests/e2e/embedded-viewer.test.ts y los e2e demo-playground y figura corren bajo Deno (Deno.serve, Playwright): lo revisa `deno check agents/tests/` en la task check."
 }

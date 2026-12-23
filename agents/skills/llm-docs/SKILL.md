@@ -661,6 +661,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `domain/openapi.test.ts` | Lectura de la spec: agrupación, orden, `$ref`, seguridad |
 | `domain/domain.test.ts` | Filtros, URLs, errores HTTP, markdown, Postman, sesión, búsqueda, conn |
 | `domain/postman-md.test.ts` | Conversión MD InSoft → Postman (`iswc-code`→fences; pipeline diagramas) |
+| `domain/figura.test.ts` | El bloque `iswc-figura`: tipo, rutas del SVG y PNG, enlaces y avisos de error (puro, sin DOM) |
 | `domain/insoft-config.test.ts` | Parser InSoft con fixture real + smoke contra la red |
 | `domain/minidoc.test.ts` | Driver 2: vistas, pestañas de estado, cURL y que los dos drivers convivan |
 | `domain/iss-docs-md.test.ts` | JSON → markdown / HTML de `GET /LLM.md` |
@@ -689,6 +690,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `sheets.test.ts` | El parche de `js/sheets.js` sobre los shadow roots del kit y el caché compartido |
 | `e2e/embedded-viewer.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `e2e/demo-playground.test.ts` | El playground (`view/demo/`) abre el demo de un `docs-*`: título = tag, formulario de props, SKILL con el md real y el ojito en modal (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `e2e/figura.test.ts` | Un bloque `iswc-figura` en `<docs-book>`: img perezosa con tamaño reservado y tres enlaces en pestaña nueva (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 
 El patrón de fallo de este stack es siempre el mismo: **el artefacto se genera
 bien y el contenido está mal**. Build verde, navegador contento, y el CSS no

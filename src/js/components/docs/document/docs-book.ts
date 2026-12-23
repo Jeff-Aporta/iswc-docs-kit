@@ -38,6 +38,7 @@ import { adoptCss, precargarCss, define, html, emitir } from '../../../base/comp
 import { readSState, writeSState } from '../../../core/config/search-state.js';
 import { subscribeUrlState } from '../../../core/config/url-state.js';
 import '../shell/docs-layout.js';
+import { traducirFigura, type RutasFigura } from './figura.js';
 
 /** Hoja abierta: `p`. */
 const PARAM_HOJA = 'p';
@@ -471,8 +472,15 @@ class DocsBook extends HTMLElement {
   #traducir(cuerpo: string, ruta: string): string {
     const partes = cuerpo.split(PARTES_FENCE);
     return partes
-      .map((parte, i) => (i % 2 === 1 ? parte : this.#traducirTexto(parte, ruta)))
+      .map((parte, i) => (i % 2 === 1 ? traducirFigura(parte, (src) => this.#resolverFigura(src, ruta)) : this.#traducirTexto(parte, ruta)))
       .join('');
+  }
+
+  /** La ruta del .json de una figura: relativa a la página (para el SVG y el PNG) y absoluta (para el visor). */
+  #resolverFigura(src: string, ruta: string): RutasFigura {
+    const base = this.#base();
+    const url = new URL(src, new URL(ruta, base));
+    return { rel: rutaRelativa(this.#dirPagina().pathname, url.pathname), abs: url.href };
   }
 
   #traducirTexto(texto: string, ruta: string): string {

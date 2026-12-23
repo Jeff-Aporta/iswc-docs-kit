@@ -80,7 +80,7 @@
     "js/components/docs/docs-doc-reload.js": "f650bc",
     "js/components/docs/docs-doc-actions.js": "7b9bc7",
     "js/components/docs/docs-layout.js": "ed5972",
-    "js/components/docs/docs-book.js": "1a4090",
+    "js/components/docs/docs-book.js": "a361be",
     "js/components/docs/docs-driver-switch.js": "b025f1",
     "js/components/docs/docs-viewer.js": "859cf0",
     "js/components/docs/docs-responses.js": "192fcc",
@@ -164,5 +164,5 @@
     "/docs": "app",
     "/docs/minidoc": "minidoc"
   },
-  "build": "2026-12-23T01:35:09Z"
+  "build": "2026-12-23T01:56:57Z"
 }

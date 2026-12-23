@@ -120,3 +120,10 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
   desde CSS.
 - El `<docs-layout>` de dentro va en otro shadow root: no ve los atributos del
   host, así que el visor le pasa la variante a mano.
+- **Figuras (`iswc-figura`).** Un bloque cercado ```` ```iswc-figura ```` con
+  `{ "tipo": "iswc-er", "src": "adjuntos/id.json", "alt": "…", "ancho": 960, "alto": 540 }` se pinta como un
+  `<img>` del `id.svg` (hermano del JSON) con `loading="lazy"`, `decoding="async"` y el tamaño reservado, más una
+  barra con tres enlaces que abren en pestaña nueva (`rel=noopener`): SVG, PNG e Interactivo. El interactivo es el
+  visor por URL del data-kit con `?kind=<tipo>&src=<URL absoluta del JSON>`. `src` se resuelve contra la hoja. Un tipo
+  desconocido o un `src` que no acabe en `.json` muestra un aviso (`role=alert`) y no pinta imagen. La lógica pura vive
+  en `figura.ts`; la prueba e2e es `agents/tests/e2e/figura.test.ts`.
