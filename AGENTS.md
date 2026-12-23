@@ -87,6 +87,7 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 
 - [plan](agents/specs/plan.md) — Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
 - [plan de diagramas estáticos](agents/specs/PLAN-diagramas-estaticos.md) — los diagramas de los `.md` como SVG estático con botones SVG/PNG/Interactivo.
+- [auditoría de diagramas estáticos](agents/specs/AUDITORIA-diagramas-estaticos.md) — qué cumple y qué no el contrato en DER, con evidencia.
 - [runbook prerender-diagramas](agents/runbooks/prerender-diagramas.md) — convertir los bloques de diagrama vivos de una carpeta en figuras estáticas (PC y VPS).
 
 ## Skills
