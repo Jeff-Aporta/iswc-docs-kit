@@ -21,6 +21,8 @@ Convierte los bloques de diagrama vivos de una carpeta de `.md` en figuras está
 4. Verificar: la salida dice `convertidos=N regenerados=M intactos=K errores=0` y el código de salida es 0. Repetir el paso 3: debe decir `convertidos=0 regenerados=0` y no cambiar ningún archivo (`git status` sin diferencias nuevas).
 5. Mirar al menos un PNG por tipo nuevo y commitear los `.md` y la carpeta `adjuntos/diagramas/` del repo de la documentación.
 
+Desde otro repo (por ejemplo DER) se corre el mismo script por URL al SHA de iswc-docs-kit: `deno run -A --no-check https://raw.githubusercontent.com/Jeff-Aporta/iswc-docs-kit/<sha>/agents/scripts/prerender-diagramas.ts --carpeta <dir> --kit=https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn` (`--kit` es el núcleo con el que se renderiza; sin él se usa el pin del `index.html` de este repo).
+
 ## Qué produce
 
 Por cada bloque, junto a su `.md`, en `adjuntos/diagramas/`: `<hoja>-<NN>.json` (la fuente, con la que se edita),
