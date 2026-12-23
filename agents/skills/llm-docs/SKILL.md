@@ -680,6 +680,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `runtime/invariants.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
 | `runtime/plugin.test.ts` | El contrato `iswc-plugin/v1`: manifiesto, vistas y carga del plugin |
 | `runtime/pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
+| `runtime/html-sin-comentarios.test.ts` | Ningún HTML fuente lleva comentarios `<!-- -->` ni comentarios CSS en su `<style>` |
 | `quality/styles.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `quality/color-standard.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
 | `quality/pie-palette.test.ts` | El markup es el mismo en todas las páginas (W-PIE-01) y la paleta la fija el kit |
