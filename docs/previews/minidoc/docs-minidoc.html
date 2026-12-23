@@ -28,8 +28,6 @@
     import '../../../dist/cdn/js/components/docs/docs-minidoc.js';
     import { caso, montar } from '../../preview-kit.js';
 
-    // El shell carga su documento por red, así que la preview lo apunta al demo del repo
-    // en vez de inyectarle una spec: es el mismo camino que recorre en producción.
     const visor = document.createElement('docs-minidoc');
     visor.conn = null;
     visor.style.cssText = 'display:block;min-height:70vh;border:1px solid var(--iswc-border);border-radius:12px;overflow:hidden';

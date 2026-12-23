@@ -6,12 +6,6 @@
 <title>Playground · ISWC Docs</title>
 <meta name="description" content="Playground de los componentes del visor de documentación (docs-*) y de sus vistas.">
 <meta name="robots" content="index, follow">
-<!--
-  El PLAYGROUND de TODO (regla del autor, 10-dic-2026): la MISMA galería del kit (shell <iswc-doc-demo> +
-  montarGaleria, SPA con la selección en ?s=) alimentada con el catálogo de la lib (`view/demo/manifest.json`
-  → fichas `iswc-preview/v1`). Las VISTAS, cada una con su página aislada, salen listadas debajo.
-  La raíz del repo (`index.html`) redirige aquí conservando `?s=` y el ancla.
--->
 <link rel="icon" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/../assets/favicon.svg" type="image/svg+xml">
 <script type="application/json" data-iswc-plugin>
   [
@@ -21,19 +15,15 @@
 </script>
 <script type="module">
   const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9c60537221ee77c69cea876345bb2d0516ddf8e5/dist/cdn/';
-  // 1. El loader del kit (publica `globalThis.iswcLoader`) y los tags `iswc-*` que usan los `docs-*`.
   const { iswcLoader: L } = await import(kit + 'core/loader.min.mjs');
   const { DOCS_KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.js');
   await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
   await L.load(...DOCS_KIT_TAGS);
   await L.observar();
-  // 2. Los componentes propios: el bundle define los 25 (los transversales y los de cada vista).
   await import('../../dist/cdn/all.min.js');
-  // 3. Host del kit: tema/paleta y el shell <iswc-doc-demo>.
   await import(kit + 'preview/doc-demo-host.min.mjs');
   await customElements.whenDefined('iswc-doc-demo');
   await document.querySelector('iswc-doc-demo').whenReady();
-  // 4. La galería compartida con el catálogo de la lib.
   const { montarGaleria } = await import(kit + 'preview/doc-demo-galeria.min.mjs');
   await montarGaleria({ manifest: new URL('manifest.json', location.href), categorias: {} });
 </script>

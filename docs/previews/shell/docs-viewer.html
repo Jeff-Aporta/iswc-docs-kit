@@ -29,8 +29,6 @@
     import { caso, montar } from '../../preview-kit.js';
     import { DRIVERS, readDriver } from '../../../dist/cdn/js/core/driver.js';
 
-    // La envoltura monta un driver de verdad, y sin servidor detras cada uno ensena su estado
-    // de error. Eso es justo lo que hay que poder ver aqui: que el conmutador cambia la vista.
     const visor = document.createElement('docs-viewer');
     visor.setAttribute('conn', JSON.stringify({ apiBase: location.origin + '/api' }));
     visor.style.cssText = 'display:block;min-height:60vh;border:1px solid var(--iswc-border);border-radius:12px;overflow:hidden;position:relative';
