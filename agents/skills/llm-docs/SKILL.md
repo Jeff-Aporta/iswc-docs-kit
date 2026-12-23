@@ -691,6 +691,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `e2e/embedded-viewer.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `e2e/demo-playground.test.ts` | El playground (`view/demo/`) abre el demo de un `docs-*`: título = tag, formulario de props, SKILL con el md real y el ojito en modal (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `e2e/figura.test.ts` | Un bloque `iswc-figura` en `<docs-book>`: img perezosa con tamaño reservado y tres enlaces en pestaña nueva (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `e2e/prerender-diagramas.test.ts` | El script `prerender-diagramas`: convierte una hoja de tres tipos, es idempotente y regenera solo el json que cambió (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 
 El patrón de fallo de este stack es siempre el mismo: **el artefacto se genera
 bien y el contenido está mal**. Build verde, navegador contento, y el CSS no
