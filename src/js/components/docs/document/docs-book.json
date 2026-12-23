@@ -21,6 +21,15 @@
         {
           "kind": "html",
           "html": "<p>El visor no pinta colores literales: pide tokens al kit. La paleta activa (<code>data-palette</code>) da el color al <code>brand</code> y el atributo <code>color</code> elige la familia: <code>brand</code> (por defecto), <code>neutral</code>, <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code> o <code>error</code>.</p>"
+        },
+        {
+          "kind": "html",
+          "html": "<p>Los diagramas van como figuras estáticas: un bloque <code>iswc-figura</code> pinta el SVG perezoso y tres botones (SVG, PNG, Interactivo) que abren en pestaña nueva.</p>"
+        },
+        {
+          "kind": "code",
+          "code": "```iswc-figura\n{ \"tipo\": \"iswc-er\", \"src\": \"adjuntos/modelo.json\", \"alt\": \"Modelo de datos\" }\n```",
+          "lang": "markdown"
         }
       ]
     }
