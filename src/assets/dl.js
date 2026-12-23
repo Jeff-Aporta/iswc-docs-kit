@@ -1,0 +1,13 @@
+// src/assets/dl.js — íconos de iswc-docs-kit: SOLO configuración de rutas (`deno task icons`).
+// Baja a src/assets/iconify/<set>/<nombre>.svg los íconos que usa el plugin, poda los que ya nadie usa y escribe
+// `src/assets/iconify/icons.json` (el índice de ids que lee el icon-loader: pide cada ícono a la base que lo lista, sin sondear).
+// Herramienta ONLINE del kit, siempre @main (la tarea `icons` lleva --reload del origen: Deno cachea los módulos remotos).
+import { descargarIconos } from 'https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs';
+
+await descargarIconos({
+  // La raíz del repo: el fichero vive en `src/assets/` (los assets van dentro de `src/`).
+  raiz: new URL('../..', import.meta.url),
+  // La salida (los SVG) es `src/assets/iconify/`.
+  salida: 'src/assets',
+  roots: ['index.html', 'src', 'view'],
+});
