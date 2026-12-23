@@ -1,5 +1,6 @@
 /**
- * html-sin-comentarios.test.ts — regla del autor (2026-12-22): ningún HTML FUENTE del repo lleva `<!-- -->` ni
+ * html-sin-comentarios.test.ts
+ * regla del autor (2026-12-22): ningún HTML FUENTE del repo lleva `<!-- -->` ni
  * comentarios CSS en su <style> inline. La documentación va en un .md o en comentarios del .ts/.scss; las anclas
  * del build son elementos (`<template data-iswc="…">`), no comentarios. Se ignoran los HTML generados
  * (dist/, vendor/, node_modules/).
@@ -15,7 +16,10 @@ const SALTAR = new Set(['node_modules', 'dist', 'vendor', '.git', '.worktrees', 
 function htmls(dir: string, out: string[] = []): string[] {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
-    if (statSync(p).isDirectory()) { if (!SALTAR.has(n) && !n.startsWith('.tmp')) htmls(p, out); continue; }
+    if (statSync(p).isDirectory()) {
+      if (!SALTAR.has(n) && !n.startsWith('.tmp')) htmls(p, out);
+      continue;
+    }
     if (n.endsWith('.html')) out.push(p);
   }
   return out;
