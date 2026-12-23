@@ -38,6 +38,9 @@ test('convierte, es idempotente y regenera solo el json que cambió', { timeout:
     const md = readFileSync(join(DIR, 'hoja.md'), 'utf8');
     assert.equal((md.match(/```iswc-figura/g) ?? []).length, 3);
     assert.doesNotMatch(md, /```iswc-(flowchart|er|mindmap)/);
+    assert.match(md, /"tab":"Entidades y relaciones"/, 'la etiqueta de pestaña pasa al bloque iswc-figura');
+    assert.match(md, /"atributos":"diagram-style=paradigm"/, 'los atributos del bloque se conservan');
+    assert.doesNotMatch(md, /"atributos":"[^"]*tab=/, 'tab no viaja como atributo del componente');
     assert.equal(readdirSync(ADJ).length, 9, 'json, svg y png por cada diagrama');
     for (const f of readdirSync(ADJ).filter((x) => x.endsWith('.svg'))) assert.match(readFileSync(join(ADJ, f), 'utf8'), /^<svg data-fuente="[0-9a-f]{64}"/);
     for (const f of readdirSync(ADJ).filter((x) => x.endsWith('.png'))) assert.ok(statSync(join(ADJ, f)).size > 2000, `${f} con contenido`);

@@ -38,7 +38,7 @@ import { adoptCss, precargarCss, define, html, emitir } from '../../../base/comp
 import { readSState, writeSState } from '../../../core/config/search-state.js';
 import { subscribeUrlState } from '../../../core/config/url-state.js';
 import '../shell/docs-layout.js';
-import { traducirFigura, type RutasFigura } from './figura.js';
+import { traducirFigura, traducirTabsFigura, type RutasFigura } from './figura.js';
 
 /** Hoja abierta: `p`. */
 const PARAM_HOJA = 'p';
@@ -431,6 +431,7 @@ class DocsBook extends HTMLElement {
     }
     const md = this.#traducir(cuerpo, hoja.ruta);
     await this.#asegurar(['iswc-md-render']);
+    if (md.includes('<iswc-tab-group')) await this.#asegurar(['iswc-tab-group', 'iswc-tab', 'iswc-tab-panel']);
     const render = this.#root.querySelector('iswc-md-render') as RenderHoja | null;
     if (render) {
       this.#prepararRender(render);
@@ -470,9 +471,10 @@ class DocsBook extends HTMLElement {
   /* ── Traducción del markdown ──────────────────────────────── */
 
   #traducir(cuerpo: string, ruta: string): string {
-    const partes = cuerpo.split(PARTES_FENCE);
+    const resolver = (src: string): RutasFigura => this.#resolverFigura(src, ruta);
+    const partes = traducirTabsFigura(cuerpo, resolver).split(PARTES_FENCE);
     return partes
-      .map((parte, i) => (i % 2 === 1 ? traducirFigura(parte, (src) => this.#resolverFigura(src, ruta)) : this.#traducirTexto(parte, ruta)))
+      .map((parte, i) => (i % 2 === 1 ? traducirFigura(parte, resolver) : this.#traducirTexto(parte, ruta)))
       .join('');
   }
 

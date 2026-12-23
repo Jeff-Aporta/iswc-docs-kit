@@ -26,6 +26,16 @@ const HOJA = [
   '```iswc-figura',
   '{ "tipo": "iswc-nada", "src": "diagrama.json", "alt": "x" }',
   '```',
+  '',
+  '---',
+  '```iswc-figura',
+  '{ "tipo": "iswc-flowchart", "src": "diagrama.json", "alt": "Uno", "tab": "Enriquecido", "ancho": 96, "alto": 54 }',
+  '```',
+  '',
+  '```iswc-figura',
+  '{ "tipo": "iswc-er", "src": "diagrama.json", "alt": "Dos", "tab": "Entidades", "ancho": 96, "alto": 54 }',
+  '```',
+  '---',
 ].join('\n');
 
 const pagina = `<!doctype html>
@@ -70,8 +80,9 @@ const LEER = `(() => {
       enlaces: [...f.querySelectorAll('a')].map((a) => ({ texto: a.textContent, href: a.href, target: a.target, rel: a.rel, nombre: a.getAttribute('aria-label') })),
     };
   });
+  const pestanas = hallar(document, 'iswc-tab-group .md-tabs, iswc-tab', []).map((t) => t.textContent);
   const avisos = hallar(document, '.iswc-figura--error', []).map((p) => p.textContent);
-  return { figuras, avisos };
+  return { figuras, avisos, pestanas };
 })()`;
 
 test('iswc-figura: img perezosa con tamaño y tres enlaces en pestaña nueva', { timeout: 120_000 }, async () => {
@@ -80,8 +91,8 @@ test('iswc-figura: img perezosa con tamaño y tres enlaces en pestaña nueva', {
     const page = await browser.newPage();
     await page.goto(`${BASE}${CARPETA}/pagina.html`);
     await page.waitForFunction(`(${LEER}).figuras.length > 0`, null, { timeout: 90_000 });
-    const r = await page.evaluate(LEER) as { figuras: Array<{ img: Record<string, string> | null; enlaces: Array<Record<string, string>> }>; avisos: string[] };
-    assert.equal(r.figuras.length, 1, 'solo el bloque válido pinta figura');
+    const r = await page.evaluate(LEER) as { figuras: Array<{ img: Record<string, string> | null; enlaces: Array<Record<string, string>> }>; avisos: string[]; pestanas: string[] };
+    assert.equal(r.figuras.length, 3, 'el bloque válido y las dos figuras de las pestañas pintan figura');
     const f = r.figuras[0]!;
     assert.deepEqual(f.img, { src: 'diagrama.svg', loading: 'lazy', decoding: 'async', width: '96', height: '54', alt: 'Flujo de prueba' });
     assert.deepEqual(f.enlaces.map((a) => a.texto), ['SVG', 'PNG', 'Interactivo']);
@@ -96,6 +107,7 @@ test('iswc-figura: img perezosa con tamaño y tres enlaces en pestaña nueva', {
     assert.equal(visor.origin + visor.pathname, 'https://jeff-aporta.github.io/iswc-data-kit/dist/cdn/view/demo/estudio/view.html');
     assert.equal(visor.searchParams.get('kind'), 'flowchart');
     assert.equal(visor.searchParams.get('src'), `${BASE}${CARPETA}/diagrama.json`);
+    assert.deepEqual(r.pestanas.filter(Boolean), ['Enriquecido', 'Entidades'], 'las pestañas conservan su etiqueta');
     assert.equal(r.avisos.length, 1, 'el tipo desconocido avisa y no monta imagen');
     assert.match(r.avisos[0]!, /tipo desconocido/);
   } finally {

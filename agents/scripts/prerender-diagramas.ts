@@ -10,7 +10,7 @@
  * Uso: deno run -A agents/scripts/prerender-diagramas.ts --carpeta <dir con .md> [--solo-revisar]
  * Runbook: agents/runbooks/prerender-diagramas.md
  */
-import { chromium } from 'playwright';
+import { chromium } from 'npm:playwright@1.64.1';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
@@ -36,7 +36,6 @@ export const TAGS_POR_KIND: Record<string, string> = {
   journey: 'iswd-journey-map',
 };
 
-const RAIZ = resolve(import.meta.dirname!, '..', '..');
 const CARPETA_ADJUNTOS = 'adjuntos/diagramas';
 const FENCE = /^```(iswc-[a-z-]+)([^\r\n]*)\r?\n([\s\S]*?)\r?\n```[ \t]*$/gm;
 
@@ -105,10 +104,13 @@ window.__pagina = true;
   } };
 }
 
-/** El pin del kit núcleo que usa este repo (el de index.html). */
-export function kitDelRepo(): string {
-  const html = readFileSync(join(RAIZ, 'index.html'), 'utf8');
-  return html.match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
+const KIT_RE = /https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/;
+
+/** El kit núcleo: `--kit=<url de dist/cdn>` o, sin él, el pin del index.html de iswc-docs-kit (solo corriendo desde su checkout). */
+export function kitDelRepo(kit?: string): string {
+  if (kit) return kit.replace(/\/$/, '');
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  return html.match(KIT_RE)![0];
 }
 
 function listarMd(carpeta: string): string[] {
@@ -124,12 +126,12 @@ function listarMd(carpeta: string): string[] {
 
 export type Resultado = { convertidos: number, regenerados: number, intactos: number, errores: string[] };
 
-export async function prerender(carpeta: string, opciones: { soloRevisar?: boolean } = {}): Promise<Resultado> {
+export async function prerender(carpeta: string, opciones: { soloRevisar?: boolean, kit?: string } = {}): Promise<Resultado> {
   const res: Resultado = { convertidos: 0, regenerados: 0, intactos: 0, errores: [] };
   const hojas = listarMd(carpeta);
   const trabajo = hojas.filter((h) => /```iswc-[a-z-]+/.test(readFileSync(h, 'utf8')));
   if (!trabajo.length) return res;
-  const srv = opciones.soloRevisar ? null : await servir(kitDelRepo());
+  const srv = opciones.soloRevisar ? null : await servir(kitDelRepo(opciones.kit));
   const browser = opciones.soloRevisar ? null : await chromium.launch({ headless: true });
   const page = browser ? await browser.newPage({ viewport: { width: 1100, height: 800 }, deviceScaleFactor: 2 }) : null;
   const listos = new Set<string>();
@@ -193,7 +195,11 @@ export async function prerender(carpeta: string, opciones: { soloRevisar?: boole
           continue;
         }
         const spec: Record<string, unknown> = { tipo: b.tag, src: `${CARPETA_ADJUNTOS}/${id}.json`, alt: `Diagrama ${b.tag.replace('iswc-', '')} ${i + 1} de ${nombre}` };
-        if (b.atributos) spec.atributos = b.atributos;
+        const atributos = leerAtributos(b.atributos);
+        if (atributos.tab) spec.tab = atributos.tab;
+        delete atributos.tab;
+        const restantes = Object.entries(atributos).map(([k, v]) => (/\s/.test(v) ? `${k}="${v}"` : `${k}=${v}`)).join(' ');
+        if (restantes) spec.atributos = restantes;
         try {
           if (await figura(id, spec, cuerpo)) {
             res.convertidos++;
@@ -249,10 +255,11 @@ if (import.meta.main) {
   const args = Deno.args;
   const i = args.indexOf('--carpeta');
   if (i < 0 || !args[i + 1]) {
-    console.error('Uso: deno run -A agents/scripts/prerender-diagramas.ts --carpeta <dir con .md> [--solo-revisar]');
+    console.error('Uso: deno run -A agents/scripts/prerender-diagramas.ts --carpeta <dir con .md> [--solo-revisar] [--kit=<url>]');
     Deno.exit(2);
   }
-  const r = await prerender(resolve(args[i + 1]!), { soloRevisar: args.includes('--solo-revisar') });
+  const kit = args.find((a) => a.startsWith('--kit='))?.slice(6);
+  const r = await prerender(resolve(args[i + 1]!), { soloRevisar: args.includes('--solo-revisar'), kit });
   console.log(`[prerender] convertidos=${r.convertidos} regenerados=${r.regenerados} intactos=${r.intactos} errores=${r.errores.length}`);
   for (const e of r.errores) console.error(`[prerender] ${e}`);
   Deno.exit(r.errores.length ? 1 : 0);

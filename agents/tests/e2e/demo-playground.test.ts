@@ -70,10 +70,21 @@ test('W-PG-04 el bloque SKILL enlaza el md real y lo abre en una pestaña nueva'
 test('W-PG-05 el ojito abre un modal con el md formateado y no se ve gris', async () => {
   const color = await pagina.evaluate(() => document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-ver-md]')?.getAttribute('color') ?? '');
   assert.ok(color !== '' && color !== 'neutral', `color="${color}"`);
-  await pagina.evaluate(() => (document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-ver-md]') as HTMLElement).click());
+  // El ojito puede pintarse antes de que su manejador esté conectado: se pulsa hasta que el diálogo abre.
+  for (let intento = 0; intento < 20; intento++) {
+    // Solo se pulsa si el diálogo sigue cerrado: un segundo clic sobre uno ya abierto lo cerraría.
+    await pagina.evaluate(() => {
+      const raiz = document.querySelector('iswc-cdn-snippet')?.shadowRoot;
+      if ((raiz?.querySelector('[data-slot="md-dialog"]') as (HTMLElement & { open: boolean }) | null)?.open !== true) (raiz?.querySelector('[data-ver-md]') as HTMLElement).click();
+    });
+    const abierto = await pagina.waitForFunction(() => (document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-slot="md-dialog"]') as (HTMLElement & { open: boolean }) | null)?.open === true, null, { timeout: 2_000 }).then(() => true, () => false);
+    if (abierto) break;
+  }
   await pagina.waitForFunction(() => {
     const md = document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-slot="md"]') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
-    return (md?.shadowRoot?.textContent ?? md?.textContent ?? '').length > 200;
+    const dialogo = document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-slot="md-dialog"]') as (HTMLElement & { open: boolean }) | null;
+    const titulos = md ? (md.shadowRoot ?? md).querySelectorAll('h1, h2, h3').length : 0;
+    return !!dialogo?.open && titulos > 0 && (md?.shadowRoot?.textContent ?? md?.textContent ?? '').length > 200;
   }, null, { timeout: 30_000 });
   const estado = await pagina.evaluate(() => {
     const raiz = document.querySelector('iswc-cdn-snippet')!.shadowRoot!;

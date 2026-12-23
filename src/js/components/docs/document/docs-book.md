@@ -127,3 +127,4 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
   visor por URL del data-kit con `?kind=<tipo>&src=<URL absoluta del JSON>`. `src` se resuelve contra la hoja. Un tipo
   desconocido o un `src` que no acabe en `.json` muestra un aviso (`role=alert`) y no pinta imagen. La lógica pura vive
   en `figura.ts`; la prueba e2e es `agents/tests/e2e/figura.test.ts`.
+  Varias figuras entre dos `---` seguidos forman un `<iswc-tab-group>`: la etiqueta de cada pestaña es el `tab` de su figura (sin él, «Diagrama N»).
