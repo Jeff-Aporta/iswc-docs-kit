@@ -73,7 +73,9 @@ test('W-PG-05 el ojito abre un modal con el md formateado y no se ve gris', asyn
   await pagina.evaluate(() => (document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-ver-md]') as HTMLElement).click());
   await pagina.waitForFunction(() => {
     const md = document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-slot="md"]') as (HTMLElement & { shadowRoot: ShadowRoot | null }) | null;
-    return (md?.shadowRoot?.textContent ?? md?.textContent ?? '').length > 200;
+    const dialogo = document.querySelector('iswc-cdn-snippet')?.shadowRoot?.querySelector('[data-slot="md-dialog"]') as (HTMLElement & { open: boolean }) | null;
+    const titulos = md ? (md.shadowRoot ?? md).querySelectorAll('h1, h2, h3').length : 0;
+    return !!dialogo?.open && titulos > 0 && (md?.shadowRoot?.textContent ?? md?.textContent ?? '').length > 200;
   }, null, { timeout: 30_000 });
   const estado = await pagina.evaluate(() => {
     const raiz = document.querySelector('iswc-cdn-snippet')!.shadowRoot!;
