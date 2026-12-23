@@ -60,11 +60,19 @@ export function optimizarSvg(clon: SVGElement, texto: string): string {
 
   const fam = (Array.from(hoja.cssRules).find((r) => r instanceof CSSStyleRule && r.selectorText.split(',').some((s) => s.trim() === 'svg text')) as CSSStyleRule | undefined)?.style.fontFamily;
   const norm = (x: string | null): string => (x ?? '').replace(/["'\s]/g, '');
+  let familia = fam;
+  if (!familia) {
+    const attrs = Array.from(clon.querySelectorAll('text'), (t) => t.getAttribute('font-family'));
+    if (attrs.length > 1 && attrs[0] && attrs.every((v) => v === attrs[0])) {
+      familia = attrs[0];
+      css += 'svg text{font-family:' + attrs[0] + '}';
+    }
+  }
   const usadas = new Set(Array.from(css.matchAll(/\.([\w-]+)/g), (m) => m[1]));
   const datos = new Set(Array.from(css.matchAll(/\[(data-[\w-]+)/g), (m) => m[1]));
   const todos = [clon, ...Array.from(clon.querySelectorAll('*'))];
   for (const e of todos) {
-    if (fam && e.localName === 'text' && norm(e.getAttribute('font-family')) === norm(fam)) e.removeAttribute('font-family');
+    if (familia && e.localName === 'text' && norm(e.getAttribute('font-family')) === norm(familia)) e.removeAttribute('font-family');
     if (e.hasAttribute('class')) {
       const quedan = (e.getAttribute('class') ?? '').split(/\s+/).filter((c) => c && usadas.has(c));
       if (quedan.length) e.setAttribute('class', quedan.join(' '));

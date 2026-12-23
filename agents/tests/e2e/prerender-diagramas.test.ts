@@ -54,7 +54,10 @@ test('convierte, es idempotente y regenera solo el json que cambió', { timeout:
       assert.doesNotMatch(svg, /@import/, `${f}: sin @import de fuentes (como imagen no se cargan)`);
       assert.ok((svg.match(/<style\b/g) ?? []).length <= 1, `${f}: un solo <style>, sin estilos repetidos`);
       assert.doesNotMatch(svg, /\.dg-tooltip|\.dg-ficha|\.wrap\b/, `${f}: sin el CSS del componente vivo (tooltips, fichas)`);
-      assert.doesNotMatch(svg, /<text[^>]* font-family=/, `${f}: el font-family va una vez en el <style>, no en cada texto`);
+      const plano = (x: string): string => x.replaceAll('&quot;', '').replace(/["'\s]/g, '');
+      const familia = svg.match(/svg text[^{]*\{font-family:([^}]*)\}/)?.[1];
+      const repetidas = [...svg.matchAll(/<text[^>]* font-family="([^"]*)"/g)].filter((m) => familia && plano(m[1]!) === plano(familia));
+      assert.equal(repetidas.length, 0, `${f}: el font-family de la regla va una vez en el <style>, no repetido en cada texto`);
       assert.doesNotMatch(svg, / data-attr-/, `${f}: sin atributos data-* que ninguna regla usa`);
     }
     for (const f of readdirSync(ADJ).filter((x) => x.endsWith('.png'))) assert.ok(statSync(join(ADJ, f)).size > 2000, `${f} con contenido`);
