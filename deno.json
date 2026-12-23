@@ -32,7 +32,7 @@
     "build": "deno run -A agents/scripts/build.ts",
     "dev": "deno run -A agents/scripts/build.ts --watch",
     "serve": "deno run -A jsr:@std/http@1/file-server -p 4190 --host 127.0.0.1",
-    "check": "deno check agents/scripts/ agents/tests/e2e/embedded-viewer.test.ts && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.json && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.tests.json",
+    "check": "deno check agents/scripts/ agents/tests/e2e/ && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.json && deno run -A npm:typescript@5.9.3/tsc --noEmit -p tsconfig.tests.json",
     "test": "deno task build && deno test -A --no-check --ignore=agents/tests/e2e/embedded-viewer.test.ts,agents/tests/e2e/demo-playground.test.ts agents/tests/",
     "test:all": "deno task format && deno test -A --no-check agents/tests/runtime/pines.test.ts && deno task test && deno task test:e2e",
     "format": "node --test agents/herramientas/format.test.mjs",
