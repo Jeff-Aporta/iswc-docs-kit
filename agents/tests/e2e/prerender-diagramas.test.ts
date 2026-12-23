@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bloquesVivos, leerAtributos, prerender } from '../../scripts/prerender-diagramas.ts';
+import { bloquesVivos, leerAtributos, prerender, svgAlDia } from '../../scripts/prerender-diagramas.ts';
 
 const ROOT = join(import.meta.dirname!, '..', '..', '..');
 const DIR = mkdtempSync(join(tmpdir(), 'prerender-'));
@@ -23,6 +23,12 @@ test('bloquesVivos y leerAtributos', () => {
   const b = bloquesVivos(md);
   assert.equal(b.length, 1);
   assert.deepEqual(leerAtributos(b[0]!.atributos), { 'diagram-style': 'paradigm', tab: 'Uno dos' });
+});
+
+test('svgAlDia: un SVG del formato anterior (sin data-opt) o de otro json no está al día', () => {
+  assert.equal(svgAlDia('<svg data-fuente="abc" data-opt="2" x="1">', 'abc'), true);
+  assert.equal(svgAlDia('<svg data-fuente="abc" x="1">', 'abc'), false, 'sin data-opt: formato viejo, con @import y estilos repetidos');
+  assert.equal(svgAlDia('<svg data-fuente="zzz" data-opt="2">', 'abc'), false);
 });
 
 test('convierte, es idempotente y regenera solo el json que cambió', { timeout: 600_000 }, async () => {
@@ -42,7 +48,15 @@ test('convierte, es idempotente y regenera solo el json que cambió', { timeout:
     assert.match(md, /"atributos":"diagram-style=paradigm"/, 'los atributos del bloque se conservan');
     assert.doesNotMatch(md, /"atributos":"[^"]*tab=/, 'tab no viaja como atributo del componente');
     assert.equal(readdirSync(ADJ).length, 9, 'json, svg y png por cada diagrama');
-    for (const f of readdirSync(ADJ).filter((x) => x.endsWith('.svg'))) assert.match(readFileSync(join(ADJ, f), 'utf8'), /^<svg data-fuente="[0-9a-f]{64}"/);
+    for (const f of readdirSync(ADJ).filter((x) => x.endsWith('.svg'))) {
+      const svg = readFileSync(join(ADJ, f), 'utf8');
+      assert.match(svg, /^<svg data-fuente="[0-9a-f]{64}" data-opt="2"/);
+      assert.doesNotMatch(svg, /@import/, `${f}: sin @import de fuentes (como imagen no se cargan)`);
+      assert.ok((svg.match(/<style\b/g) ?? []).length <= 1, `${f}: un solo <style>, sin estilos repetidos`);
+      assert.doesNotMatch(svg, /\.dg-tooltip|\.dg-ficha|\.wrap\b/, `${f}: sin el CSS del componente vivo (tooltips, fichas)`);
+      assert.doesNotMatch(svg, /<text[^>]* font-family=/, `${f}: el font-family va una vez en el <style>, no en cada texto`);
+      assert.doesNotMatch(svg, / data-attr-/, `${f}: sin atributos data-* que ninguna regla usa`);
+    }
     for (const f of readdirSync(ADJ).filter((x) => x.endsWith('.png'))) assert.ok(statSync(join(ADJ, f)).size > 2000, `${f} con contenido`);
 
     const antes = huellas();
@@ -58,6 +72,12 @@ test('convierte, es idempotente y regenera solo el json que cambió', { timeout:
     for (const f of Object.keys(antes)) {
       assert.equal(despues[f] !== antes[f], f.startsWith('hoja-02.'), f);
     }
+
+    const viejo = readFileSync(join(ADJ, 'hoja-01.svg'), 'utf8').replace(' data-opt="2"', '');
+    writeFileSync(join(ADJ, 'hoja-01.svg'), viejo);
+    const r4 = await prerender(DIR);
+    assert.deepEqual([r4.convertidos, r4.regenerados, r4.intactos], [0, 1, 2], 'un SVG del formato anterior se regenera con el optimizado, solo ese');
+    assert.match(readFileSync(join(ADJ, 'hoja-01.svg'), 'utf8'), /data-opt="2"/);
   } finally {
     rmSync(DIR, { recursive: true, force: true });
   }
