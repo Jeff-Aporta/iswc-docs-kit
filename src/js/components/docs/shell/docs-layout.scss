@@ -6,13 +6,27 @@
    cómo se ve y el JS decide dónde vive cada nodo, y ninguno de los dos puede leer al otro.
    Si se cambia uno, hay que cambiar el otro — el test `minidoc` los vigila. */
 :host {
+  /* ── La página ─────────────────────────────────────────────
+     El armazón es la PÁGINA: su fondo y su texto son los del núcleo, y con Panda
+     los dos se invierten juntos (`--iswc-bg-page` / `--iswc-text-page`). El tema real
+     se queda para los papeles y los controles (cards, fuentes, botones), que no cambian.
+     Los dos `var()` de reserva son para las páginas que no pintan tema: entonces la
+     página es el tema y no hay nada que invertir. */
+  --iswc-docs-layout-bg: var(--iswc-bg-page, var(--iswc-bg));
+  --iswc-docs-layout-texto: var(--iswc-text-page, var(--iswc-text));
+  /* La línea que separa las zonas: del color del texto de la página, para que sepa
+     de qué lado está el papel claro y de cuál el oscuro. */
+  --iswc-docs-layout-linea: color-mix(in oklab, var(--iswc-docs-layout-texto) 16%, transparent);
+
   display: flex;
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: var(--iswc-bg);
-  color: var(--iswc-text);
+  /* El degradado del perfil de paleta (si lo hay) va con el fondo de página. */
+  background-color: var(--iswc-docs-layout-bg);
+  background-image: var(--iswc-bg-page-image, none);
+  color: var(--iswc-docs-layout-texto);
   /* Mismas variantes que el resto del kit: brand por defecto. */
   @include core.variantes('iswc-docs-layout');
 }
@@ -28,13 +42,14 @@
   min-block-size: 2.75em;
   box-sizing: border-box;
   padding: 0.25em t.esp(3);
-  /* Cristal sobrio (el del shell de demos): elevación por profundidad, no por color. */
-  background: color-mix(in srgb, var(--iswc-bg-elev) 88%, transparent);
+  /* Cristal sobrio (el del shell de demos): elevación por profundidad, no por color.
+     El cristal es de la familia de la página: con Panda la barra se invierte con ella. */
+  background: color-mix(in srgb, var(--iswc-docs-layout-bg) 88%, transparent);
   backdrop-filter: blur(0.875em) saturate(120%);
-  border-block-end: 1px solid var(--iswc-border);
+  border-block-end: 1px solid var(--iswc-docs-layout-linea);
   box-shadow:
-    0 1px 0 color-mix(in srgb, var(--iswc-text) 5%, transparent) inset,
-    0 0.375em 1.25em color-mix(in srgb, var(--iswc-shadow-color, var(--iswc-text)) 14%, transparent);
+    0 1px 0 color-mix(in srgb, var(--iswc-docs-layout-texto) 5%, transparent) inset,
+    0 0.375em 1.25em color-mix(in srgb, var(--iswc-shadow-color, var(--iswc-docs-layout-texto)) 14%, transparent);
 
   /* Hilo de marca al pie de la barra: firma discreta, no decoración. */
   &::after {
@@ -99,8 +114,8 @@
   padding-inline: t.esp(2);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--iswc-docs-layout-color) 5%, transparent) 0, transparent 7em),
-    var(--iswc-bg-elev);
-  border-inline-end: 1px solid var(--iswc-border);
+    var(--iswc-docs-layout-bg);
+  border-inline-end: 1px solid var(--iswc-docs-layout-linea);
 }
 
 .lateral {
@@ -108,8 +123,8 @@
     padding-inline: t.esp(3);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--iswc-docs-layout-color) 6%, transparent) 0%, transparent 7.5em),
-      var(--iswc-bg-soft);
-    border-inline-start: 1px solid color-mix(in srgb, var(--iswc-docs-layout-color) 45%, var(--iswc-border));
+      var(--iswc-docs-layout-bg);
+    border-inline-start: 1px solid color-mix(in srgb, var(--iswc-docs-layout-color) 45%, var(--iswc-docs-layout-linea));
     /* Doc scroll = `.centro`. Este panel se ancla al viewport del split. */
     overflow: auto;
     overscroll-behavior: contain;
@@ -122,12 +137,16 @@
 
 .centro {
   padding: t.esp(5) t.esp(6) t.esp(8);
-  background: var(--iswc-bg);
+  /* El fondo de página lo pinta el `:host` (con su degradado): la zona de contenido se
+     apoya en él en vez de taparlo. */
+  background: transparent;
 }
 
 /* ── Cajones ──────────────────────────────────────────────── */
 /* Dentro del cajón el lateral ya no compite por ancho: ocupa lo que le den. */
 iswc-drawer {
+  /* El cajón es una zona de la página, no un papel: su fondo es el de la página. */
+  --iswc-bg: var(--iswc-docs-layout-bg);
   .hueco {
     display: block;
     height: 100%;

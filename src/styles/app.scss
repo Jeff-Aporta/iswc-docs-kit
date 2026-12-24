@@ -19,8 +19,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--iswc-bg);
-  color: var(--iswc-text);
+  /* El canvas es la PÁGINA: con Panda el fondo se invierte y el texto viaja con él
+     (`--iswc-bg-page` / `--iswc-text-page`). El degradado del perfil de paleta, si lo hay,
+     se pinta encima. Los papeles (cards, código, controles) siguen el tema real. */
+  background-color: var(--iswc-bg-page, var(--iswc-bg));
+  background-image: var(--iswc-bg-page-image, none);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-family: var(--iswc-font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

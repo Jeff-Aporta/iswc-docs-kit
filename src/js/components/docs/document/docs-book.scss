@@ -13,10 +13,22 @@
   height: 100dvh;
   overflow: hidden;
   font-family: var(--iswc-sans);
-  color: var(--iswc-text);
+  /* La hoja es PÁGINA: con Panda el fondo se invierte y el texto va con él. */
+  color: var(--iswc-text-page, var(--iswc-text));
+  /* El tema real, guardado antes de remapear: el contenido de la hoja es página y sus
+     superficies (tablas, diagramas) tienen que ser de la familia de la página, no del
+     tema, o el texto de página acabaría sobre un papel del color contrario. */
+  --iswc-docs-book-bg-tema: var(--iswc-bg);
+  --iswc-docs-book-bg-pagina: var(--iswc-bg-page, var(--iswc-docs-book-bg-tema));
+  /* Un peldaño dentro de la página: un panel se separa del fondo sin salirse de su familia. */
+  --iswc-docs-book-panel: color-mix(in oklab, var(--iswc-docs-book-bg-pagina) 96%, var(--iswc-text-page, var(--iswc-text)));
   /* Variantes estándar: brand (por defecto) · neutral · success · warning ·
      danger · info · error. La paleta activa (data-palette) cambia el brand. */
   @include core.variantes('iswc-docs-book');
+  /* Elchip de la marca es un tinte SOBRE la página, no un papel del tema: el
+     `--iswc-brand-soft` del tema real es del color contrario al papel con Panda y
+     dejaría el texto de la página sin contraste. */
+  --iswc-docs-book-color-soft: color-mix(in oklab, var(--iswc-docs-book-color) 20%, transparent);
 }
 
 .armazon {
@@ -79,7 +91,7 @@
 .titulo {
   min-inline-size: 0;
   @include m.una-linea;
-  color: var(--iswc-text-soft);
+  color: var(--iswc-text-page-soft, var(--iswc-text-soft));
 }
 
 .hueco {
@@ -110,7 +122,7 @@
 
 .resumen {
   margin: 0;
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   font-size: 0.875em;
 }
 
@@ -129,7 +141,7 @@
   padding-block: 0.2em 0.5em;
   padding-inline: 0.5em;
   margin: t.esp(3) 0 0;
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   font-weight: 700;
   font-size: 0.78em;
   letter-spacing: 0.11em;
@@ -157,8 +169,8 @@
   min-inline-size: 1.5em;
   padding-inline: 0.375em;
   border-radius: 1em;
-  background: var(--iswc-bg-soft);
-  color: var(--iswc-text-dim);
+  background: var(--iswc-docs-book-panel);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   font-weight: 600;
   text-align: center;
   letter-spacing: 0;
@@ -185,7 +197,7 @@
   border: 1px solid transparent;
   border-radius: 0.35em;
   background: transparent;
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font: inherit;
   line-height: 1.22;
   text-align: start;
@@ -195,7 +207,9 @@
 
 .item:hover,
 .resultado:hover {
-  background: var(--iswc-control-bg-hover, color-mix(in srgb, var(--iswc-docs-book-color) 8%, transparent));
+  /* El resalte es de la familia de la página: el control del tema real se traería con
+     el color contrario al papel. */
+  background: color-mix(in oklab, var(--iswc-text-page, var(--iswc-text)) 10%, transparent);
   padding-inline-start: 1.15em;
 }
 
@@ -223,7 +237,7 @@
 }
 
 .resultado .ruta {
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   font-size: 0.8125em;
 }
 
@@ -236,6 +250,12 @@
 
 .hoja {
   display: block;
+  /* El contenido es página: su fondo y las superficies del kit que lo pintan (tablas,
+     diagramas) son de la familia de la página, para que el texto de página contraste
+     en los dos sentidos de Panda. */
+  --iswc-bg: var(--iswc-docs-book-bg-pagina);
+  --iswc-bg-soft: var(--iswc-docs-book-panel);
+  --iswc-bg-elev: var(--iswc-docs-book-panel);
 }
 
 /* Pie: dos tarjetas de paso a todo el ancho (anterior a la izquierda, siguiente a la derecha).
@@ -265,7 +285,7 @@
 }
 
 .paso .sentido {
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   font-size: 0.75em;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -359,7 +379,7 @@
   padding-block: 0.4375em;
   padding-inline: 0.875em 0.75em;
   border-radius: 0.35em;
-  color: var(--iswc-text-soft);
+  color: var(--iswc-text-page-soft, var(--iswc-text-soft));
   font-weight: 500;
   line-height: 1.35;
   text-decoration: none;
@@ -367,8 +387,8 @@
 }
 
 .toc .seccion:hover {
-  background: color-mix(in srgb, var(--iswc-bg-elev) 85%, transparent);
-  color: var(--iswc-text);
+  background: color-mix(in oklab, var(--iswc-text-page, var(--iswc-text)) 10%, transparent);
+  color: var(--iswc-text-page, var(--iswc-text));
   translate: 0.1875em 0;
 }
 

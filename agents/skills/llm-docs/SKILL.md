@@ -387,6 +387,36 @@ Dos reglas que salen de ahí:
 - `docs-layout` va en otro shadow root y no ve los atributos de quien lo usa: el visor (`docs-book`)
   le pasa la variante a mano (`#sincronizarColor()`).
 
+### Panda: la página se invierte, el papel no
+
+El modificador `data-panda` (junto a `data-theme` en `<html>`) invierte SOLO el fondo de la página y
+sus textos. El núcleo lo publica: `--iswc-bg-page`, `--iswc-text-page`, `--iswc-text-page-soft`,
+`--iswc-text-page-dim` y `--iswc-bg-page-image` (el degradado del perfil de paleta, si lo hay).
+Todo lo demás (`--iswc-bg`, los papeles, los controles, `--iswc-brand-text`) sigue el tema real.
+
+El visor pinta la PÁGINA, no el tema:
+
+| Zona | Fondo | Texto |
+|---|---|---|
+| `<body>` (el canvas) | `--iswc-bg-page` + `--iswc-bg-page-image` | `--iswc-text-page` |
+| `docs-layout` (el armazón) | `--iswc-bg-page` + `--iswc-bg-page-image` | `--iswc-text-page` |
+| `.centro` (el contenido) | el del armazón (transparente: no lo tapa) | `--iswc-text-page` |
+| `.hueco-inicio` / `.hueco-fin` (las barras) | `--iswc-bg-page` | `--iswc-text-page*` |
+| la hoja (`iswc-md-render`) | `--iswc-bg-page` (también sus tablas y diagramas) | `--iswc-text-page*` |
+
+Dos avisos, los que se llevó la primera vez:
+
+- El texto del `body` lo pone el núcleo (el mixin `superficie` sobre `--iswc-bg-page`), pero el de
+  las superficies del visor hay que pedirlo: con `--iswc-text` a secas el texto se queda con el
+  tema real y el contraste se cae en el modo Panda.
+- `--iswc-brand-soft` (el chip de la hoja activa) es del tema real: sobre la página invertida es
+  del color contrario. El chip se pinta como un tinte de la marca SOBRE la página
+  (`color-mix` con el texto de la página).
+
+Lo vigila `agents/tests/e2e/panda-pagina.test.ts`: en los cuatro casos (claro/oscuro × Panda) y con
+dos paletas, el armazón, el contenido y la barra lateral se pintan con `--iswc-bg-page` y el texto
+contrasta 4.5:1 o más.
+
 ## Catálogo `is-*` (qué usar en cada sitio)
 
 Regla: si el kit tiene el componente, se usa; si no, HTML nativo plano
