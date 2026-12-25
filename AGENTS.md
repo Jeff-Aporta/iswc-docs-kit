@@ -85,6 +85,7 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
 ## Runbooks
 
+- [codificacion-doble](agents/runbooks/codificacion-doble.md) — Qué pasa: un fichero escrito desde el shell en Windows (o con una herramienta que pasa el texto por
 - [contraste-visor](agents/runbooks/contraste-visor.md) — Cómo se mide que todo el texto de un visor (docs-book, docs-app, docs-minidoc) contrasta 4.5:1 con el
 - [prerender-diagramas](agents/runbooks/prerender-diagramas.md) — Convierte los bloques de diagrama vivos de una carpeta de `.md` en figuras estáticas (`json` + `svg` + `png` y un bloque
 
