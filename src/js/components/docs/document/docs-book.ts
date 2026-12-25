@@ -985,19 +985,26 @@ class DocsBook extends HTMLElement {
         this.#pintarSecciones();
         return;
       }
-      const observador = new MutationObserver(() => {
-        if (!this.#encabezados().length) return;
+      let temporizador: ReturnType<typeof setTimeout> | undefined;
+      const fin = (): void => {
+        if (temporizador !== undefined) clearTimeout(temporizador);
         observador.disconnect();
         this.#vigila = null;
+      };
+      const observador = new MutationObserver(() => {
+        if (!this.#encabezados().length) {
+          /* El render sigue cambiando (el markdown entra por partes): la ventana de
+             espera se rearma, para que un render lento no deje el indice vacio. */
+          if (temporizador !== undefined) clearTimeout(temporizador);
+          temporizador = setTimeout(fin, VIGILANCIA_RENDER_MS);
+          return;
+        }
+        fin();
         this.#pintarSecciones();
       });
       observador.observe(raiz, { childList: true, subtree: true });
       this.#vigila = observador;
-      setTimeout(() => {
-        if (this.#vigila !== observador) return;
-        observador.disconnect();
-        this.#vigila = null;
-      }, VIGILANCIA_RENDER_MS);
+      temporizador = setTimeout(fin, VIGILANCIA_RENDER_MS);
     };
     if (render.shadowRoot) {
       vigilar(render.shadowRoot);
@@ -1334,7 +1341,7 @@ class DocsBook extends HTMLElement {
   #prepararRender(render: RenderHoja): void {
     if (this.#renderListo) return;
     this.#renderListo = true;
-    const hooks = {
+    const hooks: NonNullable<RenderHoja['renderers']> = {
       code: (datos) => '<code class="md-iswc-code" data-mode="inline">' + escapar(datos.code ?? '') + '</code>',
       // El bloque de codigo lo pinta el kit; solo se le pasa el tema del comentario
       // (el que contrasta con su propia superficie). El HTML es el del nucleo: el hook

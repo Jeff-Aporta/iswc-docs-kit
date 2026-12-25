@@ -128,7 +128,8 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
   host, así que el visor le pasa la variante a mano.
 - **El índice de la hoja no se queda vacío.** El render del kit puede llegar tarde (el tag
   viene por CDN): el visor espera al tag, espera la pintura del markdown y, si los encabezados
-  llegan más tarde, repinta el índice en cuanto aparecen.
+  llegan más tarde, repinta el índice en cuanto aparecen. La ventana de espera se rearma
+  mientras el render siga cambiando: un render lento no deja el índice vacío.
 - **Figuras (`iswc-figura`).** Un bloque cercado ```` ```iswc-figura ```` con
   `{ "tipo": "iswc-er", "src": "adjuntos/id.json", "alt": "…", "ancho": 960, "alto": 540 }` se pinta como un
   `<img>` del `id.svg` (hermano del JSON) con `loading="lazy"`, `decoding="async"` y el tamaño reservado, más una
