@@ -83,12 +83,16 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 > **Diseño:** todo cambio visual cumple los lineamientos canónicos del kit: [agents/specs/diseno.md](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/main/agents/specs/diseno.md) (color solo derivado de la paleta, texto por superficie con `bg2font`, Panda, `prefers-reduced-motion`, `ratio` en imágenes, paletas como plugin, 375 px y OG).
 
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
+## Runbooks
+
+- [contraste-visor](agents/runbooks/contraste-visor.md) — Cómo se mide que todo el texto de un visor (docs-book, docs-app, docs-minidoc) contrasta 4.5:1 con el
+- [prerender-diagramas](agents/runbooks/prerender-diagramas.md) — Convierte los bloques de diagrama vivos de una carpeta de `.md` en figuras estáticas (`json` + `svg` + `png` y un bloque
+
 ## Especificaciones
 
+- [AUDITORIA-diagramas-estaticos](agents/specs/AUDITORIA-diagramas-estaticos.md) — Auditoría de solo lectura del encargo PLAN-diagramas-estaticos (22-dic-2026) sobre DER `main` b73ba323
+- [PLAN-diagramas-estaticos](agents/specs/PLAN-diagramas-estaticos.md) — Pedido del autor (22-dic-2026): los diagramas como web components (`iswc-flowchart`, `iswc-sequence`, `iswc-er`,
 - [plan](agents/specs/plan.md) — Auditoría, destilado y plan del refactor de isc-swagger a iswc-docs.
-- [plan de diagramas estáticos](agents/specs/PLAN-diagramas-estaticos.md) — los diagramas de los `.md` como SVG estático con botones SVG/PNG/Interactivo.
-- [auditoría de diagramas estáticos](agents/specs/AUDITORIA-diagramas-estaticos.md) — qué cumple y qué no el contrato en DER, con evidencia.
-- [runbook prerender-diagramas](agents/runbooks/prerender-diagramas.md) — convertir los bloques de diagrama vivos de una carpeta en figuras estáticas (PC y VPS).
 
 ## Skills
 
@@ -100,6 +104,10 @@ Ninguna. Lo de los agentes vive bajo `agents/`; el código del producto, en `src
 - [docs-site](agents/skills/llm-docs/references/docs-site.md) — Contexto del sitio documental en docs/: qué páginas hay y cómo se relacionan con el visor y con el CDN.
 - [js](agents/skills/llm-docs/references/js.md) — Contexto del dominio del visor: qué se prueba sin navegador y qué decide el qué se ve.
 - [src](agents/skills/llm-docs/references/src.md) — Índice de las fuentes del visor: qué hay en src/ y qué reglas rigen cada capa.
+
+## Herramientas y scripts
+
+- [hoja](agents/tests/fixtures/prerender/hoja.md) — Texto previo.
 
 ## Subproyectos
 
