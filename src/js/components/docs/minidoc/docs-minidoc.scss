@@ -90,7 +90,7 @@
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
 }
 
 .op {
@@ -101,7 +101,7 @@
   appearance: none;
   border: 0;
   background: transparent;
-  color: var(--iswc-text-soft);
+  color: var(--iswc-text-page-soft, var(--iswc-text-soft));
   font: inherit;
   font-size: .875rem;
   line-height: 1.35;
@@ -129,8 +129,9 @@
 
 .op {
   &:hover {
-    background: var(--iswc-bg-elev);
-    color: var(--iswc-text);
+    /* La fila activa es una superficie de la PÁGINA: con Panda se invierte con ella. */
+    @include m.panel-pagina;
+    color: var(--iswc-text-page, var(--iswc-text));
   }
   &:focus-visible {
     outline: 2px solid var(--iswc-color-brand);
@@ -140,8 +141,8 @@
    cambio de fondo solo se ve si ya estás mirando la fila. */
   &[data-activo] {
     position: relative;
-    background: var(--iswc-bg-elev);
-    color: var(--iswc-text);
+    @include m.panel-pagina;
+    color: var(--iswc-text-page, var(--iswc-text));
     font-weight: 600;
   }
   &[data-activo]::before {
@@ -179,7 +180,7 @@
   font-size: .6875rem;
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   opacity: .85;
 }
 
@@ -193,5 +194,5 @@
   margin: 0;
   padding-inline-start: t.esp(2);
   font-size: .875rem;
-  color: var(--iswc-text-dim);
+  color: var(--iswc-text-page-dim, var(--iswc-text-dim));
 }

@@ -32,3 +32,11 @@
   opacity: $opacidad;
   text-transform: uppercase;
 }
+
+/// Superficie de la PÁGINA: un peldaño dentro del fondo de la página, del color de su
+/// texto. El fondo de página es el del núcleo (`--iswc-bg-page`), que con Panda se
+/// invierte; la superficie se invierte con él y el texto de la página contrasta con
+/// ella en los dos sentidos. Los papeles (cards, código, controles) siguen el tema real.
+@mixin panel-pagina {
+  background: color-mix(in srgb, var(--iswc-bg-page, var(--iswc-bg)) 96%, var(--iswc-text-page, var(--iswc-text)));
+}

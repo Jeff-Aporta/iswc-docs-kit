@@ -58,7 +58,25 @@ type Seccion = { id: string; titulo: string; nivel: number; /** El encabezado en
 type BotonResultado = { boton: HTMLButtonElement; txt: HTMLElement; ruta: HTMLElement; }
 
 /** El render del kit con el valor de la hoja y sus hooks de markdown. */
-type RenderHoja = HTMLElement & { value: string; renderers?: { code?: (datos: { code?: string }) => string }; }
+type RenderHoja = HTMLElement & { value: string; renderers?: { code?: (datos: { code?: string }) => string; codeblock?: (datos: { code?: string; lang?: string }, porDefecto: () => string) => string; } }
+
+/** Cuánto se espera al render del kit (que llega por CDN) antes de seguir sin él. */
+const ESPERA_RENDER_MS = 2000;
+/** Cuánto se vigila el render para repintar el índice de la hoja si llega tarde. */
+const VIGILANCIA_RENDER_MS = 15000;
+
+/**
+ * El comentario del código, derivado de la SUPERFICIE del bloque.
+ *
+ * El preset claro del editor (el del ui-kit) deja el comentario en un gris que no
+ * llega a 4.5:1 sobre su propio fondo. Aquí el comentario y el meta salen del texto
+ * del bloque mezclado con su fondo: los dos tokens del propio `<iswc-code>`, sin
+ * colores fijos y sin CSS por paleta. La raíz del problema está en el ui-kit (ver el
+ * informe del encargo); aquí solo se le pasa el tema que el componente acepta.
+ */
+const COLOR_COMENTARIO = 'color-mix(in srgb, var(--iswc-code-fg) 72%, var(--iswc-code-bg))';
+/** El `theme-config` que el bloque de código recibe: solo cambia lo que no contrasta. */
+const TEMA_CODIGO = `theme-config='{"comment":"${COLOR_COMENTARIO}","meta":"${COLOR_COMENTARIO}"}'`;
 
 const sinAcentos = (t: string): string =>
   t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -132,6 +150,8 @@ class DocsBook extends HTMLElement {
   #consulta = '';
   #secciones: Seccion[] = [];
   #seccionActiva = '';
+  /** El observador que repinta el indice de la hoja si el render llega tarde. */
+  #vigila: MutationObserver | null = null;
   #scroller: HTMLElement | null = null;
   #desuscribir: (() => void) | null = null;
   #peticion = 0;
@@ -197,6 +217,8 @@ class DocsBook extends HTMLElement {
     window.removeEventListener('resize', this.#alRedimensionar);
     this.#desuscribir?.();
     this.#desuscribir = null;
+    this.#vigila?.disconnect();
+    this.#vigila = null;
   }
 
   /* ── Contrato público ─────────────────────────────────────── */
@@ -914,7 +936,16 @@ class DocsBook extends HTMLElement {
   async #esperarSecciones(): Promise<void> {
     if (this.#encabezados().length) return;
     const render = this.#root.querySelector('iswc-md-render');
-    const raiz = render?.shadowRoot;
+    if (!render) return;
+    // El tag puede llegar tarde (lo trae el loader por CDN): sin definir no hay
+    // sombra y, sin sombra, no hay encabezados. Primero se espera al tag.
+    if (!customElements.get('iswc-md-render')) {
+      await Promise.race([
+        customElements.whenDefined('iswc-md-render'),
+        new Promise<void>((resolver) => setTimeout(resolver, ESPERA_RENDER_MS)),
+      ]);
+    }
+    const raiz = render.shadowRoot;
     if (!raiz) return;
     await new Promise<void>((resolver) => {
       let terminado = false;
@@ -932,6 +963,58 @@ class DocsBook extends HTMLElement {
       observador.observe(raiz, { childList: true, subtree: true });
       temporizador = setTimeout(fin, 2000);
       if (this.#encabezados().length) fin();
+    });
+  }
+
+  /**
+   * Repinta el indice de la hoja en cuanto los encabezados aparecen.
+   *
+   * Es la red que cubre la carrera: si el render se define o pinta mas tarde que
+ * la apertura de la hoja, el indice se quedaba vacio para siempre. Aqui se vigila
+ * la sombra del render (o se espera al tag, si todavia no existe) y se repinta
+ * en cuanto hay encabezados.
+   */
+  #vigilarSecciones(): void {
+    if (this.#vigila) return;
+    const render = this.#root.querySelector('iswc-md-render');
+    if (!render) return;
+    const vigilar = (raiz: ShadowRoot): void => {
+      /* Si los encabezados ya estan pintados, el observador no va a ver ninguna
+         mutacion (la pintura fue antes): se repinta ahora mismo. */
+      if (this.#encabezados().length) {
+        this.#pintarSecciones();
+        return;
+      }
+      let temporizador: ReturnType<typeof setTimeout> | undefined;
+      const fin = (): void => {
+        if (temporizador !== undefined) clearTimeout(temporizador);
+        observador.disconnect();
+        this.#vigila = null;
+      };
+      const observador = new MutationObserver(() => {
+        if (!this.#encabezados().length) {
+          /* El render sigue cambiando (el markdown entra por partes): la ventana de
+             espera se rearma, para que un render lento no deje el indice vacio. */
+          if (temporizador !== undefined) clearTimeout(temporizador);
+          temporizador = setTimeout(fin, VIGILANCIA_RENDER_MS);
+          return;
+        }
+        fin();
+        this.#pintarSecciones();
+      });
+      observador.observe(raiz, { childList: true, subtree: true });
+      this.#vigila = observador;
+      temporizador = setTimeout(fin, VIGILANCIA_RENDER_MS);
+    };
+    if (render.shadowRoot) {
+      vigilar(render.shadowRoot);
+      return;
+    }
+    // El tag aun no esta definido: cuando lo este, el elemento sube y se pinta.
+    void customElements.whenDefined('iswc-md-render').then(() => {
+      if (this.#vigila) return;
+      const raiz = render.shadowRoot;
+      if (raiz) vigilar(raiz);
     });
   }
 
@@ -968,6 +1051,7 @@ class DocsBook extends HTMLElement {
     if (!toc) return;
     if (!this.#secciones.length) {
       toc.replaceChildren();
+      this.#vigilarSecciones();
       return;
     }
     toc.replaceChildren(
@@ -1249,13 +1333,28 @@ class DocsBook extends HTMLElement {
   /**
    * El render del kit con el codigo inline como chip plano: el iswc-code en
    * modo inline es una caja que parte el interlineado del parrafo.
+   *
+   * El render puede no estar definido todavia (el loader lo trae por CDN): si no lo
+   * esta, los hooks se aplican cuando llegue el tag (el re-render del kit los
+   * recoge). El markdown, en cambio, va en el atributo: sobrevive al upgrade.
    */
   #prepararRender(render: RenderHoja): void {
     if (this.#renderListo) return;
     this.#renderListo = true;
-    render.renderers = {
+    const hooks: NonNullable<RenderHoja['renderers']> = {
       code: (datos) => '<code class="md-iswc-code" data-mode="inline">' + escapar(datos.code ?? '') + '</code>',
+      // El bloque de codigo lo pinta el kit; solo se le pasa el tema del comentario
+      // (el que contrasta con su propia superficie). El HTML es el del nucleo: el hook
+      // lo llama y solo le anade el atributo.
+      codeblock: (_datos, porDefecto) => porDefecto().replace(/<iswc-code\b/, '<iswc-code ' + TEMA_CODIGO),
     };
+    if (customElements.get('iswc-md-render')) {
+      render.renderers = hooks;
+      return;
+    }
+    void customElements.whenDefined('iswc-md-render').then(() => {
+      render.renderers = hooks;
+    });
   }
 
   /** Pide al loader los tags del kit que el visor usa dentro de su shadow. */
