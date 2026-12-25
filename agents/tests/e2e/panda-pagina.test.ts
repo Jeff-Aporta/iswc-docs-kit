@@ -1,18 +1,18 @@
 /**
- * panda-pagina.test.ts — e2e en Chromium headless (Playwright, determinista): el visor
+ * panda-pagina.test.ts Ã¢â‚¬â€ e2e en Chromium headless (Playwright, determinista): el visor
  * respeta el modificador Panda y TODO su texto visible contrasta 4.5:1.
  *
- * QUÉ se prueba (caja negra): con el kit por CDN (pin del repo) y el visor local, en las cuatro
- * combinaciones de tema (claro/oscuro) y Panda (sí/no), y con tres paletas —delfin, olivino y
- * citrino (la amarilla)—:
- *   1. el armazón, el contenido y la barra lateral se pintan con el FONDO DE PÁGINA del núcleo
+ * QUÃƒâ€° se prueba (caja negra): con el kit por CDN (pin del repo) y el visor local, en las cuatro
+ * combinaciones de tema (claro/oscuro) y Panda (sÃƒÂ­/no), y con tres paletas Ã¢â‚¬â€delfin, olivino y
+ * citrino (la amarilla)Ã¢â‚¬â€:
+ *   1. el armazÃƒÂ³n, el contenido y la barra lateral se pintan con el FONDO DE PÃƒÂGINA del nÃƒÂºcleo
  *      (`--iswc-bg-page`), que con Panda se invierte respecto del tema;
- *   2. el índice de la hoja se pinta: el render del kit puede tardar y el índice no puede
- *      quedarse vacío;
- *   3. TODO el texto visible de la página —párrafos, títulos, entradas del índice, ENLACES,
- *      código y sus COMENTARIOS, listas— contrasta 4.5:1 o más con el fondo que tiene debajo.
+ *   2. el ÃƒÂ­ndice de la hoja se pinta: el render del kit puede tardar y el ÃƒÂ­ndice no puede
+ *      quedarse vacÃƒÂ­o;
+ *   3. TODO el texto visible de la pÃƒÂ¡gina Ã¢â‚¬â€pÃƒÂ¡rrafos, tÃƒÂ­tulos, entradas del ÃƒÂ­ndice, ENLACES,
+ *      cÃƒÂ³digo y sus COMENTARIOS, listasÃ¢â‚¬â€ contrasta 4.5:1 o mÃƒÂ¡s con el fondo que tiene debajo.
  *
- * El texto que solo existe para el lector de pantalla (`.btn__sr-status` y compañía) no se mide:
+ * El texto que solo existe para el lector de pantalla (`.btn__sr-status` y compaÃƒÂ±ÃƒÂ­a) no se mide:
  * no se ve.
  *
  * Sin IA: las comprobaciones son de DOM y de color medido en el navegador (el canvas del propio
@@ -30,19 +30,19 @@ const KIT = INDEX.match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webco
 /** Los plugins del repo (el ui-kit trae el `iswc-code`): el bloque sale del propio index.html. */
 const PLUGIN = INDEX.match(/<script type="application\/json" data-iswc-plugin>([\s\S]*?)<\/script>/)![1];
 
-/** La hoja de prueba: párrafo, enlace, título, código con comentario y lista. */
+/** La hoja de prueba: pÃƒÂ¡rrafo, enlace, tÃƒÂ­tulo, cÃƒÂ³digo con comentario y lista. */
 const SHEET = [
   '# El visor de hojas',
   '',
-  'Un párrafo de la hoja: tiene texto suficiente para que el contraste sea el del contenido,',
-  'no el de un titular suelto. Con un [enlace al núcleo](https://example.com) en medio.',
+  'Un pÃƒÂ¡rrafo de la hoja: tiene texto suficiente para que el contraste sea el del contenido,',
+  'no el de un titular suelto. Con un [enlace al nÃƒÂºcleo](https://example.com) en medio.',
   '',
   '## Como se navega',
   '',
-  'Otro párrafo, para que el índice de la hoja tenga una segunda entrada.',
+  'Otro pÃƒÂ¡rrafo, para que el ÃƒÂ­ndice de la hoja tenga una segunda entrada.',
   '',
   '```ts',
-  '// Un comentario del código: tiene que contrastar con su fondo.',
+  '// Un comentario del cÃƒÂ³digo: tiene que contrastar con su fondo.',
   'const visor = "contenido";',
   '```',
   '',
@@ -50,9 +50,9 @@ const SHEET = [
   '- Con dos entradas',
 ].join('\n');
 
-const OTHER = ['# Otra hoja', '', 'Una segunda hoja, para que el índice tenga más de una entrada.', ''].join('\n');
+const OTHER = ['# Otra hoja', '', 'Una segunda hoja, para que el ÃƒÂ­ndice tenga mÃƒÂ¡s de una entrada.', ''].join('\n');
 
-/** Las paletas: dos del verde/azul y la amarilla (citrino), que es la que más tensa el contraste. */
+/** Las paletas: dos del verde/azul y la amarilla (citrino), que es la que mÃƒÂ¡s tensa el contraste. */
 const PALETTES = ['delfin', 'olivino', 'citrino'];
 const CASES = [
   { theme: 'light', panda: false },
@@ -61,7 +61,7 @@ const CASES = [
   { theme: 'dark', panda: true },
 ];
 
-/** La página del visor con el tema, la paleta y Panda puestos en el `<html>`. */
+/** La pÃƒÂ¡gina del visor con el tema, la paleta y Panda puestos en el `<html>`. */
 function pageHtml(theme: string, palette: string, panda: boolean): string {
   return `<!doctype html>
 <html lang="es" data-theme="${theme}" data-palette="${palette}"${panda ? ' data-panda' : ''}>
@@ -104,7 +104,7 @@ const BASE = `http://127.0.0.1:${server.addr.port}`;
 
 /**
  * MEDIR en el navegador: el color de cada cosa y el fondo que tiene debajo (compuesto hacia
- * arriba por el árbol plano, cruzando shadow roots).
+ * arriba por el ÃƒÂ¡rbol plano, cruzando shadow roots).
  */
 const MEDIR = `(() => {
   const surface = document.createElement('canvas');
@@ -119,8 +119,8 @@ const MEDIR = `(() => {
     const d = ctx.getImageData(0, 0, 1, 1).data;
     return [d[0], d[1], d[2], d[3] / 255];
   };
-  /* El padre en el ÁRBLO PLANO: un elemento proyectado en una ranura cuelga del <slot>,
-     no de su padre en el DOM (si no, la barra lateral no se vería). */
+  /* El padre en el ÃƒÂRBLO PLANO: un elemento proyectado en una ranura cuelga del <slot>,
+     no de su padre en el DOM (si no, la barra lateral no se verÃƒÂ­a). */
   const parent = (el) => {
     if (el.assignedSlot) return el.assignedSlot;
     return el.parentElement ?? (el.getRootNode() instanceof ShadowRoot ? el.getRootNode().host : null);
@@ -160,7 +160,7 @@ const MEDIR = `(() => {
     return opacidad;
   };
   /** Texto que solo existe para el lector de pantalla: no se ve, no se mide. */
-  const soloLectores = (el) => {
+  const srOnly = (el) => {
     if (el.getAttribute('aria-hidden') === 'true') return true;
     const clases = typeof el.className === 'string' ? el.className : '';
     if (/sr-only|sr-status|visualmente|visually/.test(clases)) return true;
@@ -169,7 +169,7 @@ const MEDIR = `(() => {
     if (cs.clipPath && cs.clipPath.includes('inset(50%)')) return true;
     return false;
   };
-  const salida = [];
+  const found = [];
   const recorrer = (raiz) => {
     for (const nodo of raiz.childNodes) {
       if (nodo.nodeType !== 1) continue;
@@ -178,7 +178,7 @@ const MEDIR = `(() => {
       const visible = cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
       const propio = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent || '').join('').trim();
       const clases = typeof el.className === 'string' ? el.className : '';
-      if (propio && visible && !soloLectores(el)) {
+      if (propio && visible && !srOnly(el)) {
         const fondo = effectiveBg(el);
         const color = toRgba(cs.color);
         const opacidad = effectiveOpacity(el);
@@ -191,17 +191,17 @@ const MEDIR = `(() => {
           1,
         ];
         const etiqueta = el.tagName.toLowerCase() + (clases ? '.' + clases.trim().split(/\\s+/).join('.') : '');
-        salida.push({ etiqueta, texto: propio.slice(0, 80), color: efectivo, fondo });
+        found.push({ etiqueta, texto: propio.slice(0, 80), color: efectivo, fondo });
       }
       if (el.shadowRoot) recorrer(el.shadowRoot);
       recorrer(el);
     }
   };
   recorrer(document.body);
-  return salida;
+  return found;
 })()`;
 
-/** El armazón y el índice de la hoja: lo que se mira aparte de la tinta. */
+/** El armazÃƒÂ³n y el ÃƒÂ­ndice de la hoja: lo que se mira aparte de la tinta. */
 const ARMADON = `(() => {
   const surface = document.createElement('canvas');
   surface.width = surface.height = 1;
@@ -304,47 +304,47 @@ test('el visor respeta Panda y todo su texto visible contrasta 4.5:1', { timeout
         const label = `${palette} ${item.theme}${item.panda ? ' panda' : ''}`;
         const page = await browser.newPage();
         await page.goto(`${BASE}/pagina.html?theme=${item.theme}&palette=${palette}&panda=${item.panda ? '1' : '0'}`, { waitUntil: 'load' });
-        // La paleta, el contenido, el índice de la hoja y el bloque de código tienen que estar pintados.
+        // La paleta, el contenido, el ÃƒÂ­ndice de la hoja y el bloque de cÃƒÂ³digo tienen que estar pintados.
         await page.waitForFunction(
           `(${ARMADON}).paletaAplicada && (${ARMADON}).toc > 0 && (${ARMADON}).hayComentario`,
           null,
           { timeout: 180_000 },
         );
         const armazon = await page.evaluate(ARMADON) as Armazon;
-        const textos = await page.evaluate(MEDIR) as Lectura[];
+        const texts = await page.evaluate(MEDIR) as Lectura[];
         await page.close();
 
-        assert.equal(armazon.attrs.theme, item.theme, `${label}: el tema de la página`);
-        assert.equal(armazon.attrs.palette, palette, `${label}: la paleta de la página`);
+        assert.equal(armazon.attrs.theme, item.theme, `${label}: el tema de la pÃƒÂ¡gina`);
+        assert.equal(armazon.attrs.palette, palette, `${label}: la paleta de la pÃƒÂ¡gina`);
         assert.equal(armazon.attrs.panda, item.panda, `${label}: el modificador Panda`);
 
-        // El fondo de página del núcleo es el que se ve: el armazón, el contenido y el lateral.
+        // El fondo de pÃƒÂ¡gina del nÃƒÂºcleo es el que se ve: el armazÃƒÂ³n, el contenido y el lateral.
         assert.ok(armazon.center, `${label}: hay zona de contenido`);
         assert.ok(armazon.sidebar, `${label}: hay barra lateral`);
         assert.ok(same(armazon.center!, armazon.pageBg), `${label}: el contenido se pinta con --iswc-bg-page (${armazon.center} vs ${armazon.pageBg})`);
         assert.ok(same(armazon.sidebar!, armazon.pageBg), `${label}: la barra lateral se pinta con --iswc-bg-page (${armazon.sidebar} vs ${armazon.pageBg})`);
 
-        // El índice de la hoja se pinta: el render del kit puede tardar, pero el índice no se queda vacío.
-        assert.ok(armazon.toc > 0, `${label}: el índice de la hoja se pintó`);
-        assert.ok(armazon.paletaAplicada, `${label}: la paleta está aplicada (sin su bloque se miden los colores por defecto)`);
+        // El ÃƒÂ­ndice de la hoja se pinta: el render del kit puede tardar, pero el ÃƒÂ­ndice no se queda vacÃƒÂ­o.
+        assert.ok(armazon.toc > 0, `${label}: el ÃƒÂ­ndice de la hoja se pintÃƒÂ³`);
+        assert.ok(armazon.paletaAplicada, `${label}: la paleta estÃƒÂ¡ aplicada (sin su bloque se miden los colores por defecto)`);
 
         // TODO texto visible contrasta 4.5:1 con el fondo que tiene debajo.
-        assert.ok(textos.length > 0, `${label}: hay texto visible que medir`);
-        const malos: string[] = [];
-        for (const lectura of textos) {
+        assert.ok(texts.length > 0, `${label}: hay texto visible que medir`);
+        const failed: string[] = [];
+        for (const lectura of texts) {
           const ratio = contrast(lectura.color, lectura.fondo);
           if (ratio < 4.5) {
-            malos.push(`${lectura.etiqueta} "${lectura.texto}" contrasta ${ratio.toFixed(2)}:1 (color ${lectura.color.map((v) => Math.round(v)).join(',')} sobre ${lectura.fondo.map((v) => Math.round(v)).join(',')})`);
+            failed.push(`${lectura.etiqueta} "${lectura.texto}" contrasta ${ratio.toFixed(2)}:1 (color ${lectura.color.map((v) => Math.round(v)).join(',')} sobre ${lectura.fondo.map((v) => Math.round(v)).join(',')})`);
           }
         }
-        assert.deepEqual(malos, [], `${label}: textos que no llegan a 4.5:1\n  ${malos.join('\n  ')}`);
+        assert.deepEqual(failed, [], `${label}: textos que no llegan a 4.5:1\n  ${failed.join('\n  ')}`);
 
-        // Con Panda la página se invierte: el fondo de página no es el del tema sin Panda.
+        // Con Panda la pÃƒÂ¡gina se invierte: el fondo de pÃƒÂ¡gina no es el del tema sin Panda.
         const key = `${palette} ${item.theme}`;
         if (item.panda) {
           const plain = before[key];
-          assert.ok(plain, `${label}: hay la página sin Panda para comparar`);
-          assert.ok(!same(plain!, armazon.pageBg), `${label}: con Panda el fondo de página se invierte`);
+          assert.ok(plain, `${label}: hay la pÃƒÂ¡gina sin Panda para comparar`);
+          assert.ok(!same(plain!, armazon.pageBg), `${label}: con Panda el fondo de pÃƒÂ¡gina se invierte`);
         } else {
           before[key] = armazon.pageBg;
         }
