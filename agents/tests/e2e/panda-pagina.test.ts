@@ -293,7 +293,11 @@ const contrast = (a: Rgba, b: Rgba): number => {
 };
 
 /** El mismo color, para comparar (el navegador los da con decimales). */
-const same = (a: Rgba, b: Rgba): boolean => a.every((v, i) => Math.abs(v - b[i]) < 2);
+const same = (a: Rgba, b: Rgba): boolean =>
+  a.every((v, i) => {
+    const otro = b[i];
+    return otro !== undefined && Math.abs(v - otro) < 2;
+  });
 
 test('el visor respeta Panda y todo su texto visible contrasta 4.5:1', { timeout: 900_000 }, async () => {
   const browser = await chromium.launch({ headless: true });
