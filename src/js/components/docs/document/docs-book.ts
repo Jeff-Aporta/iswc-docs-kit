@@ -457,11 +457,7 @@ class DocsBook extends HTMLElement {
     const render = this.#root.querySelector('iswc-md-render') as RenderHoja | null;
     if (render) {
       this.#prepararRender(render);
-      /* El markdown va en el ATRIBUTO: si el render todavia no esta definido (lo trae
-         el loader por CDN), el atributo sobrevive al upgrade y la hoja se pinta igual.
-         Con la propiedad se perderia: un elemento sin definicion no tiene setter y el
-         valor se quedaria en una propiedad suelta que el kit nunca lee. */
-      render.setAttribute('value', md);
+      render.value = md;
     }
     this.#pintarCabecera(titulo);
     this.#pintarIndiceSiFalta();
