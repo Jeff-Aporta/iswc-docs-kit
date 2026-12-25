@@ -111,6 +111,12 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
   kit no sirve aquí porque no cruza shadow roots y los encabezados viven dentro del shadow del
   render.
 - Los bloques de código los pinta el kit: `<iswc-code>` con botón de copiar.
+- **Contraste 4.5:1.** Todo texto visible contrasta con el fondo que tiene debajo (el de la
+  página o el del papel, según dónde caiga). Por eso el enlace del markdown no es el color de
+  marca a secas sino `--iswc-brand-text` (el color de marca para texto, que el núcleo audita
+  contra el fondo de la página), y el comentario del código sale de su propia superficie: el
+  visor le pasa al bloque un `theme-config` con el comentario y el meta derivados de
+  `--iswc-code-fg` y `--iswc-code-bg`. Sin colores fijos y sin CSS por paleta.
 - **No pinta colores literales.** Pide tokens al kit y deja la paleta decidir:
   `data-palette` en `<html>` elige la paleta (el `brand` es su familia de color) y
   `data-theme` el tema claro/oscuro. El atributo `color` elige la familia
@@ -120,6 +126,9 @@ Si una hoja embebida no está en la lista JSON, se añade al final del índice.
   desde CSS.
 - El `<docs-layout>` de dentro va en otro shadow root: no ve los atributos del
   host, así que el visor le pasa la variante a mano.
+- **El índice de la hoja no se queda vacío.** El render del kit puede llegar tarde (el tag
+  viene por CDN): el visor espera al tag, espera la pintura del markdown y, si los encabezados
+  llegan más tarde, repinta el índice en cuanto aparecen.
 - **Figuras (`iswc-figura`).** Un bloque cercado ```` ```iswc-figura ```` con
   `{ "tipo": "iswc-er", "src": "adjuntos/id.json", "alt": "…", "ancho": 960, "alto": 540 }` se pinta como un
   `<img>` del `id.svg` (hermano del JSON) con `loading="lazy"`, `decoding="async"` y el tamaño reservado, más una

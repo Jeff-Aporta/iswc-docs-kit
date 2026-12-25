@@ -1,13 +1,19 @@
 /**
  * panda-pagina.test.ts — e2e en Chromium headless (Playwright, determinista): el visor
- * respeta el modificador Panda.
+ * respeta el modificador Panda y TODO su texto visible contrasta 4.5:1.
  *
  * QUÉ se prueba (caja negra): con el kit por CDN (pin del repo) y el visor local, en las cuatro
- * combinaciones de tema (claro/oscuro) y Panda (sí/no), y con dos paletas:
+ * combinaciones de tema (claro/oscuro) y Panda (sí/no), y con tres paletas —delfin, olivino y
+ * citrino (la amarilla)—:
  *   1. el armazón, el contenido y la barra lateral se pintan con el FONDO DE PÁGINA del núcleo
  *      (`--iswc-bg-page`), que con Panda se invierte respecto del tema;
- *   2. el texto de la página (el párrafo, el título, la entrada del índice y la entrada activa)
- *      contrasta 4.5:1 o más con el fondo que tiene debajo.
+ *   2. el índice de la hoja se pinta: el render del kit puede tardar y el índice no puede
+ *      quedarse vacío;
+ *   3. TODO el texto visible de la página —párrafos, títulos, entradas del índice, ENLACES,
+ *      código y sus COMENTARIOS, listas— contrasta 4.5:1 o más con el fondo que tiene debajo.
+ *
+ * El texto que solo existe para el lector de pantalla (`.btn__sr-status` y compañía) no se mide:
+ * no se ve.
  *
  * Sin IA: las comprobaciones son de DOM y de color medido en el navegador (el canvas del propio
  * navegador convierte cualquier sintaxis de color a sRGB).
@@ -19,22 +25,35 @@ import { extname, join } from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = join(import.meta.dirname!, '..', '..', '..');
-const KIT = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
+const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8');
+const KIT = INDEX.match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
+/** Los plugins del repo (el ui-kit trae el `iswc-code`): el bloque sale del propio index.html. */
+const PLUGIN = INDEX.match(/<script type="application\/json" data-iswc-plugin>([\s\S]*?)<\/script>/)![1];
 
+/** La hoja de prueba: párrafo, enlace, título, código con comentario y lista. */
 const SHEET = [
   '# El visor de hojas',
   '',
   'Un párrafo de la hoja: tiene texto suficiente para que el contraste sea el del contenido,',
-  'no el de un titular suelto.',
+  'no el de un titular suelto. Con un [enlace al núcleo](https://example.com) en medio.',
   '',
   '## Como se navega',
   '',
   'Otro párrafo, para que el índice de la hoja tenga una segunda entrada.',
+  '',
+  '```ts',
+  '// Un comentario del código: tiene que contrastar con su fondo.',
+  'const visor = "contenido";',
+  '```',
+  '',
+  '- Una lista',
+  '- Con dos entradas',
 ].join('\n');
 
 const OTHER = ['# Otra hoja', '', 'Una segunda hoja, para que el índice tenga más de una entrada.', ''].join('\n');
 
-const PALETTES = ['delfin', 'olivino'];
+/** Las paletas: dos del verde/azul y la amarilla (citrino), que es la que más tensa el contraste. */
+const PALETTES = ['delfin', 'olivino', 'citrino'];
 const CASES = [
   { theme: 'light', panda: false },
   { theme: 'light', panda: true },
@@ -47,10 +66,12 @@ function pageHtml(theme: string, palette: string, panda: boolean): string {
   return `<!doctype html>
 <html lang="es" data-theme="${theme}" data-palette="${palette}"${panda ? ' data-panda' : ''}>
 <head><meta charset="utf-8"><title>Panda</title>
+<script type="application/json" data-iswc-plugin>${PLUGIN}</script>
 <script type="module">
   const { iswcLoader: L } = await import('${KIT}/core/loader.min.js');
   const { DOCS_KIT_TAGS } = await import('/dist/cdn/js/kit-tags.js');
   await L.loadPageStyles(['iswc-palettes-default']);
+  await L.cargarDeclarativos();
   await L.load(...DOCS_KIT_TAGS);
 </script>
 <script type="module" src="/dist/cdn/all.min.js"></script>
@@ -85,7 +106,7 @@ const BASE = `http://127.0.0.1:${server.addr.port}`;
  * MEDIR en el navegador: el color de cada cosa y el fondo que tiene debajo (compuesto hacia
  * arriba por el árbol plano, cruzando shadow roots).
  */
-const MEASURE = `(() => {
+const MEDIR = `(() => {
   const surface = document.createElement('canvas');
   surface.width = surface.height = 1;
   const ctx = surface.getContext('2d');
@@ -128,26 +149,113 @@ const MEASURE = `(() => {
     }
     return bg;
   };
+  /** La opacidad acumulada: un texto con el padre al 60% se ve al 60%. */
+  const effectiveOpacity = (el) => {
+    let opacidad = 1;
+    let node = el;
+    while (node) {
+      opacidad *= Number(getComputedStyle(node).opacity);
+      node = parent(node);
+    }
+    return opacidad;
+  };
+  /** Texto que solo existe para el lector de pantalla: no se ve, no se mide. */
+  const soloLectores = (el) => {
+    if (el.getAttribute('aria-hidden') === 'true') return true;
+    const clases = typeof el.className === 'string' ? el.className : '';
+    if (/sr-only|sr-status|visualmente|visually/.test(clases)) return true;
+    const cs = getComputedStyle(el);
+    if (cs.clip && /^rect\\(0px, 0px, 0px, 0px\\)/.test(cs.clip)) return true;
+    if (cs.clipPath && cs.clipPath.includes('inset(50%)')) return true;
+    return false;
+  };
+  const salida = [];
+  const recorrer = (raiz) => {
+    for (const nodo of raiz.childNodes) {
+      if (nodo.nodeType !== 1) continue;
+      const el = nodo;
+      const cs = getComputedStyle(el);
+      const visible = cs.display !== 'none' && cs.visibility !== 'hidden' && el.getClientRects().length > 0;
+      const propio = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent || '').join('').trim();
+      const clases = typeof el.className === 'string' ? el.className : '';
+      if (propio && visible && !soloLectores(el)) {
+        const fondo = effectiveBg(el);
+        const color = toRgba(cs.color);
+        const opacidad = effectiveOpacity(el);
+        /* El color EFFECTIVO del texto: el que se ve, con la opacidad de sus ancestros. */
+        const alfa = opacidad * color[3];
+        const efectivo = [
+          (color[0] * alfa + fondo[0] * (1 - alfa)),
+          (color[1] * alfa + fondo[1] * (1 - alfa)),
+          (color[2] * alfa + fondo[2] * (1 - alfa)),
+          1,
+        ];
+        const etiqueta = el.tagName.toLowerCase() + (clases ? '.' + clases.trim().split(/\\s+/).join('.') : '');
+        salida.push({ etiqueta, texto: propio.slice(0, 80), color: efectivo, fondo });
+      }
+      if (el.shadowRoot) recorrer(el.shadowRoot);
+      recorrer(el);
+    }
+  };
+  recorrer(document.body);
+  return salida;
+})()`;
+
+/** El armazón y el índice de la hoja: lo que se mira aparte de la tinta. */
+const ARMADON = `(() => {
+  const surface = document.createElement('canvas');
+  surface.width = surface.height = 1;
+  const ctx = surface.getContext('2d');
+  const toRgba = (color) => {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = '#0000';
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 1, 1);
+    const d = ctx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  };
+  const parent = (el) => {
+    if (el.assignedSlot) return el.assignedSlot;
+    return el.parentElement ?? (el.getRootNode() instanceof ShadowRoot ? el.getRootNode().host : null);
+  };
+  const effectiveBg = (el) => {
+    const layers = [];
+    let node = el;
+    while (node) {
+      const cs = getComputedStyle(node);
+      const c = toRgba(cs.backgroundColor);
+      if (c[3] > 0) layers.push(c);
+      node = parent(node);
+    }
+    if (!layers.length) return toRgba('#ffffff');
+    let bg = layers[layers.length - 1];
+    for (let i = layers.length - 2; i >= 0; i--) {
+      const top = layers[i];
+      const alpha = top[3] + bg[3] * (1 - top[3]);
+      bg = [
+        (top[0] * top[3] + bg[0] * bg[3] * (1 - top[3])) / alpha,
+        (top[1] * top[3] + bg[1] * bg[3] * (1 - top[3])) / alpha,
+        (top[2] * top[3] + bg[2] * bg[3] * (1 - top[3])) / alpha,
+        alpha,
+      ];
+    }
+    return bg;
+  };
   const probe = document.createElement('span');
   probe.style.cssText = 'position:fixed;left:-9999px;background-color:var(--iswc-bg-page);color:var(--iswc-text-page)';
   document.body.append(probe);
   const probeStyle = getComputedStyle(probe);
   const pageBg = toRgba(probeStyle.backgroundColor);
-  const pageText = toRgba(probeStyle.color);
   probe.remove();
-
   const book = document.querySelector('docs-book');
   const layout = book?.shadowRoot?.querySelector('docs-layout');
   const center = layout?.shadowRoot?.querySelector('.centro');
   const sidebar = layout?.shadowRoot?.querySelector('.hueco-inicio');
-  const md = book?.shadowRoot?.querySelector('iswc-md-render');
-  const mdRoot = md?.shadowRoot;
-  const paragraph = mdRoot?.querySelector('.prompt-md-preview p');
-  const heading = mdRoot?.querySelector('.prompt-md-preview h1');
-  const entry = book?.shadowRoot?.querySelector('.lista .item:not([aria-current])');
-  const active = book?.shadowRoot?.querySelector('.lista .item[aria-current="page"]');
-  const section = book?.shadowRoot?.querySelector('.toc .seccion');
-  const colorOf = (el) => (el ? toRgba(getComputedStyle(el).color) : null);
+  const toc = book?.shadowRoot?.querySelector('.toc');
+  const codigo = book?.shadowRoot?.querySelector('iswc-md-render')?.shadowRoot?.querySelector('iswc-code');
+  /* La paleta aplica sus semillas con un bloque propio: sin ese bloque, la pagina
+     mediria los colores por defecto del kit y no los de la paleta. */
+  const paletaAplicada = getComputedStyle(document.documentElement).getPropertyValue('--iswc-brand-h').trim() !== '';
   return {
     attrs: {
       theme: document.documentElement.getAttribute('data-theme'),
@@ -155,20 +263,18 @@ const MEASURE = `(() => {
       panda: document.documentElement.hasAttribute('data-panda'),
     },
     pageBg,
-    pageText,
     center: center ? effectiveBg(center) : null,
     sidebar: sidebar ? effectiveBg(sidebar) : null,
-    paragraph: paragraph ? { text: colorOf(paragraph), bg: effectiveBg(paragraph) } : null,
-    heading: heading ? { text: colorOf(heading), bg: effectiveBg(heading) } : null,
-    entry: entry ? { text: colorOf(entry), bg: effectiveBg(entry) } : null,
-    active: active ? { text: colorOf(active), bg: effectiveBg(active) } : null,
-    section: section ? { text: colorOf(section), bg: effectiveBg(section) } : null,
+    toc: toc ? toc.children.length : 0,
+    hayCodigo: !!codigo,
+    hayComentario: !!codigo?.shadowRoot?.querySelector('.tok-comment'),
+    paletaAplicada,
   };
 })()`;
 
 type Rgba = [number, number, number, number];
-type Reading = { text: Rgba; bg: Rgba };
-type Measurement = { attrs: { theme: string | null; palette: string | null; panda: boolean }; pageBg: Rgba; pageText: Rgba; center: Rgba | null; sidebar: Rgba | null; paragraph: Reading | null; heading: Reading | null; entry: Reading | null; active: Reading | null; section: Reading | null };
+type Lectura = { etiqueta: string; texto: string; color: Rgba; fondo: Rgba };
+type Armazon = { attrs: { theme: string | null; palette: string | null; panda: boolean }; pageBg: Rgba; center: Rgba | null; sidebar: Rgba | null; toc: number; hayCodigo: boolean; hayComentario: boolean; paletaAplicada: boolean };
 
 /** Luminancia relativa (WCAG). */
 const luminance = ([r, g, b]: Rgba): number => {
@@ -189,7 +295,7 @@ const contrast = (a: Rgba, b: Rgba): number => {
 /** El mismo color, para comparar (el navegador los da con decimales). */
 const same = (a: Rgba, b: Rgba): boolean => a.every((v, i) => Math.abs(v - b[i]) < 2);
 
-test('el visor respeta Panda: el fondo es el de página y el texto contrasta 4.5:1', { timeout: 300_000 }, async () => {
+test('el visor respeta Panda y todo su texto visible contrasta 4.5:1', { timeout: 900_000 }, async () => {
   const browser = await chromium.launch({ headless: true });
   const before: Record<string, Rgba> = {};
   try {
@@ -197,41 +303,50 @@ test('el visor respeta Panda: el fondo es el de página y el texto contrasta 4.5
       for (const item of CASES) {
         const label = `${palette} ${item.theme}${item.panda ? ' panda' : ''}`;
         const page = await browser.newPage();
-        await page.goto(`${BASE}/pagina.html?theme=${item.theme}&palette=${palette}&panda=${item.panda ? '1' : '0'}`);
-        await page.waitForFunction(`(${MEASURE}).paragraph !== null && (${MEASURE}).entry !== null`, null, { timeout: 120_000 });
-        const m = await page.evaluate(MEASURE) as Measurement;
+        await page.goto(`${BASE}/pagina.html?theme=${item.theme}&palette=${palette}&panda=${item.panda ? '1' : '0'}`, { waitUntil: 'load' });
+        // La paleta, el contenido, el índice de la hoja y el bloque de código tienen que estar pintados.
+        await page.waitForFunction(
+          `(${ARMADON}).paletaAplicada && (${ARMADON}).toc > 0 && (${ARMADON}).hayComentario`,
+          null,
+          { timeout: 180_000 },
+        );
+        const armazon = await page.evaluate(ARMADON) as Armazon;
+        const textos = await page.evaluate(MEDIR) as Lectura[];
         await page.close();
 
-        assert.equal(m.attrs.theme, item.theme, `${label}: el tema de la página`);
-        assert.equal(m.attrs.palette, palette, `${label}: la paleta de la página`);
-        assert.equal(m.attrs.panda, item.panda, `${label}: el modificador Panda`);
+        assert.equal(armazon.attrs.theme, item.theme, `${label}: el tema de la página`);
+        assert.equal(armazon.attrs.palette, palette, `${label}: la paleta de la página`);
+        assert.equal(armazon.attrs.panda, item.panda, `${label}: el modificador Panda`);
 
         // El fondo de página del núcleo es el que se ve: el armazón, el contenido y el lateral.
-        assert.ok(m.center, `${label}: hay zona de contenido`);
-        assert.ok(m.sidebar, `${label}: hay barra lateral`);
-        assert.ok(same(m.center!, m.pageBg), `${label}: el contenido se pinta con --iswc-bg-page (${m.center} vs ${m.pageBg})`);
-        assert.ok(same(m.sidebar!, m.pageBg), `${label}: la barra lateral se pinta con --iswc-bg-page (${m.sidebar} vs ${m.pageBg})`);
+        assert.ok(armazon.center, `${label}: hay zona de contenido`);
+        assert.ok(armazon.sidebar, `${label}: hay barra lateral`);
+        assert.ok(same(armazon.center!, armazon.pageBg), `${label}: el contenido se pinta con --iswc-bg-page (${armazon.center} vs ${armazon.pageBg})`);
+        assert.ok(same(armazon.sidebar!, armazon.pageBg), `${label}: la barra lateral se pinta con --iswc-bg-page (${armazon.sidebar} vs ${armazon.pageBg})`);
 
-        // El texto contrasta con el fondo que tiene debajo.
-        for (const [what, reading] of [['parrafo', m.paragraph], ['titulo', m.heading], ['entrada del indice', m.entry], ['entrada activa', m.active]] as const) {
-          assert.ok(reading, `${label}: se mide el ${what}`);
-          const ratio = contrast(reading!.text, reading!.bg);
-          assert.ok(ratio >= 4.5, `${label}: el ${what} contrasta ${ratio.toFixed(2)}:1 (mínimo 4.5:1)`);
+        // El índice de la hoja se pinta: el render del kit puede tardar, pero el índice no se queda vacío.
+        assert.ok(armazon.toc > 0, `${label}: el índice de la hoja se pintó`);
+        assert.ok(armazon.paletaAplicada, `${label}: la paleta está aplicada (sin su bloque se miden los colores por defecto)`);
+
+        // TODO texto visible contrasta 4.5:1 con el fondo que tiene debajo.
+        assert.ok(textos.length > 0, `${label}: hay texto visible que medir`);
+        const malos: string[] = [];
+        for (const lectura of textos) {
+          const ratio = contrast(lectura.color, lectura.fondo);
+          if (ratio < 4.5) {
+            malos.push(`${lectura.etiqueta} "${lectura.texto}" contrasta ${ratio.toFixed(2)}:1 (color ${lectura.color.map((v) => Math.round(v)).join(',')} sobre ${lectura.fondo.map((v) => Math.round(v)).join(',')})`);
+          }
         }
-        // El índice de la hoja, si está pintado, también tiene que contrastar.
-        if (m.section) {
-          const ratio = contrast(m.section.text, m.section.bg);
-          assert.ok(ratio >= 4.5, `${label}: la sección del índice contrasta ${ratio.toFixed(2)}:1 (mínimo 4.5:1)`);
-        }
+        assert.deepEqual(malos, [], `${label}: textos que no llegan a 4.5:1\n  ${malos.join('\n  ')}`);
 
         // Con Panda la página se invierte: el fondo de página no es el del tema sin Panda.
         const key = `${palette} ${item.theme}`;
         if (item.panda) {
           const plain = before[key];
           assert.ok(plain, `${label}: hay la página sin Panda para comparar`);
-          assert.ok(!same(plain!, m.pageBg), `${label}: con Panda el fondo de página se invierte`);
+          assert.ok(!same(plain!, armazon.pageBg), `${label}: con Panda el fondo de página se invierte`);
         } else {
-          before[key] = m.pageBg;
+          before[key] = armazon.pageBg;
         }
       }
     }

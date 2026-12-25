@@ -6,10 +6,13 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--iswc-bg) 92%, transparent);
+  /* La barra es de la PÁGINA: con Panda su fondo se invierte con el de la página
+     (`--iswc-bg-page`), no con el del tema. */
+  background: color-mix(in srgb, var(--iswc-bg-page, var(--iswc-bg)) 92%, transparent);
   backdrop-filter: blur(0.625em);
   border-bottom: 1px solid var(--iswc-border-soft);
   font-family: var(--iswc-font-sans);
+  color: var(--iswc-text-page, var(--iswc-text));
   /* Variantes estándar del kit: el brand de la paleta activa por defecto. */
   @include core.variantes('iswc-docs-nav');
 }
@@ -67,7 +70,7 @@
 }
 
 .marca-sub {
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-size: 0.6875em;
   opacity: 0.5;
   @include m.una-linea;
@@ -111,7 +114,7 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   cursor: pointer;
   font-family: inherit;
   font-size: 0.8125em;
@@ -141,7 +144,7 @@
   margin: 0 auto;
   padding: 0.55em clamp(0.75em, 2vw, 1.5em) 0.65em;
   border-top: 1px solid var(--iswc-border-soft);
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-size: 0.875em;
   font-weight: 600;
   letter-spacing: -0.012em;
@@ -158,7 +161,7 @@
 
 .busqueda-titulo__meta {
   margin-left: auto;
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-size: 0.75em;
   font-weight: 500;
   opacity: 0.5;

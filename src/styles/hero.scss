@@ -8,8 +8,10 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--iswc-bg);
-  color: var(--iswc-text);
+  /* El hero es la PÁGINA entera: su fondo y su texto son los del núcleo, y con Panda
+     los dos se invierten juntos (`--iswc-bg-page` / `--iswc-text-page`). */
+  background: var(--iswc-bg-page, var(--iswc-bg));
+  color: var(--iswc-text-page, var(--iswc-text));
 }
 
 .hero[hidden] {

@@ -256,6 +256,11 @@
   --iswc-bg: var(--iswc-docs-book-bg-pagina);
   --iswc-bg-soft: var(--iswc-docs-book-panel);
   --iswc-bg-elev: var(--iswc-docs-book-panel);
+  /* El enlace del markdown no es el color de marca a secas: es el color de marca PARA
+     TEXTO, que el núcleo audita contra el fondo de la página (4.5:1 en las 25 paletas,
+     en claro y en oscuro). Como el token vive de la superficie, el enlace que cae en un
+     papel sale del papel y el que cae en la página sale de la página. */
+  --md-render-link: var(--iswc-brand-text);
 }
 
 /* Pie: dos tarjetas de paso a todo el ancho (anterior a la izquierda, siguiente a la derecha).

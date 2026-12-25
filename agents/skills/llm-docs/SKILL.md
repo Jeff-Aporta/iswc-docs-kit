@@ -403,6 +403,10 @@ El visor pinta la PÁGINA, no el tema:
 | `.centro` (el contenido) | el del armazón (transparente: no lo tapa) | `--iswc-text-page` |
 | `.hueco-inicio` / `.hueco-fin` (las barras) | `--iswc-bg-page` | `--iswc-text-page*` |
 | la hoja (`iswc-md-render`) | `--iswc-bg-page` (también sus tablas y diagramas) | `--iswc-text-page*` |
+| `docs-nav` (la barra de arriba) | `--iswc-bg-page` | `--iswc-text-page*` |
+| `docs-minidoc` (el índice de endpoints) | `--iswc-bg-page` (fila activa: panel de página) | `--iswc-text-page*` |
+| `docs-try` (el panel de probar) | `--iswc-bg-page` (la previsualización: panel de página) | `--iswc-text-page*` |
+| `hero.scss` (la portada) | `--iswc-bg-page` | `--iswc-text-page` |
 
 Dos avisos, los que se llevó la primera vez:
 
@@ -413,9 +417,23 @@ Dos avisos, los que se llevó la primera vez:
   del color contrario. El chip se pinta como un tinte de la marca SOBRE la página
   (`color-mix` con el texto de la página).
 
+### El contraste: 4.5:1 con el fondo EFECTIVO
+
+Todo texto visible contrasta 4.5:1 o más con el fondo que tiene DEBAJO (el efectivo: el de la
+página o el del papel, según dónde caiga). Dos reglas que salieron al medir:
+
+- **El enlace del markdown no es el color de marca a secas**: es `--iswc-brand-text` (el color de
+  marca PARA TEXTO, que el núcleo audita contra el fondo de la página en las 25 paletas). El
+  visor lo pasa con `--md-render-link` en la hoja (`.hoja`): el token vive de la superficie, así
+  que un enlace dentro de un papel sale del papel y el que está en la página sale de la página.
+- **El comentario del código sale de su propia superficie**: el visor le pasa al bloque un
+  `theme-config` con el comentario y el meta derivados de `--iswc-code-fg` y `--iswc-code-bg`
+  (los tokens del propio `<iswc-code>`). Sin colores fijos y sin CSS por paleta.
+
 Lo vigila `agents/tests/e2e/panda-pagina.test.ts`: en los cuatro casos (claro/oscuro × Panda) y con
-dos paletas, el armazón, el contenido y la barra lateral se pintan con `--iswc-bg-page` y el texto
-contrasta 4.5:1 o más.
+tres paletas (delfin, olivino y citrino —la amarilla—), el armazón, el contenido y la barra
+lateral se pintan con `--iswc-bg-page`, el índice de la hoja se pinta y TODO el texto visible
+(párrafos, títulos, entradas, enlaces, código y sus comentarios) contrasta 4.5:1 o más.
 
 ## Catálogo `is-*` (qué usar en cada sitio)
 

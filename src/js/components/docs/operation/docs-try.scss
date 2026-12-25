@@ -31,7 +31,7 @@ docs-json {
 
 .adjuntos-titulo {
   margin: 0;
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-family: var(--iswc-font-sans);
   font-size: 0.6875rem;
   @include m.rotulo;
@@ -46,7 +46,9 @@ docs-json {
   padding: 0.5rem 0.45rem 0.5rem 0.7rem;
   border: 1px solid var(--iswc-border-soft);
   border-radius: var(--docs-radius, 0.625rem);
-  background: var(--iswc-bg-soft);
+  /* La previsualización es una superficie de la PÁGINA (no del tema): con Panda se
+     invierte con ella y su texto contrasta en los dos sentidos. */
+  @include m.panel-pagina;
 }
 
 .preview-metodo {
@@ -62,7 +64,7 @@ docs-json {
   flex: 1;
   min-width: 0;
   overflow-x: auto;
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-family: var(--iswc-font-mono);
   font-size: 0.75rem;
   opacity: 0.85;
@@ -125,7 +127,7 @@ docs-json {
 }
 
 .resultado-dato {
-  color: var(--iswc-text);
+  color: var(--iswc-text-page, var(--iswc-text));
   font-size: 0.75rem;
   opacity: 0.55;
 }
