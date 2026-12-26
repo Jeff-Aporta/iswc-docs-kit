@@ -732,11 +732,13 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `runtime/html-sin-comentarios.test.ts` | Ningún HTML fuente lleva comentarios `<!-- -->` ni comentarios CSS en su `<style>` |
 | `quality/styles.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `quality/color-standard.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
+| `quality/superficies.test.ts` | Quien pinta un fondo del tema dice el contexto de su letra (`superficie`/`papel`) y los radios salen de los tokens; las excepciones van con motivo |
 | `quality/pie-palette.test.ts` | El markup es el mismo en todas las páginas (W-PIE-01) y la paleta la fija el kit |
 | `quality/no-skips.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
 | `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-parts.ts`, convertidor `.min.js` |
 | `sheets.test.ts` | El parche de `js/sheets.js` sobre los shadow roots del kit y el caché compartido |
 | `e2e/embedded-viewer.test.ts` | El visor embebido en un host real (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
+| `e2e/contraste-minidoc.test.ts` | El minidoc se lee en claro, oscuro y Panda: texto 4.5 o más e iconos 3 o más (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `e2e/demo-playground.test.ts` | El playground (`view/demo/`) abre el demo de un `docs-*`: título = tag, formulario de props, SKILL con el md real y el ojito en modal (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `e2e/figura.test.ts` | Un bloque `iswc-figura` en `<docs-book>`: img perezosa con tamaño reservado y tres enlaces en pestaña nueva (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
 | `e2e/prerender-diagramas.test.ts` | El script `prerender-diagramas`: convierte una hoja de tres tipos, es idempotente y regenera solo el json que cambió (Playwright en Chromium headless; corre aparte: `deno task test:e2e`) |
