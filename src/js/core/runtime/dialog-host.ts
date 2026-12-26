@@ -17,7 +17,7 @@ const CSS = /* css */ `
     margin: 0 0 0.25rem;
     padding: 0.65rem 0.75rem;
     border: 1px solid var(--iswc-border-soft);
-    border-radius: 0.5rem;
+    border-radius: var(--iswc-radius, .25em);
     background: var(--iswc-code-bg);
     color: var(--iswc-text);
     font-family: var(--iswc-font-mono);
