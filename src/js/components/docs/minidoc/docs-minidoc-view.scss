@@ -137,7 +137,7 @@
   font-size: .6875rem;
   font-weight: 600;
   letter-spacing: .02em;
-  color: color-mix(in oklab, var(--iswc-color-danger) 45%, var(--iswc-surface-text, var(--iswc-text)));
+  color: core.tinta(var(--iswc-color-danger));
   border: 1px solid currentColor;
   border-radius: var(--iswc-radius-sm);
   padding: .05rem .35rem;

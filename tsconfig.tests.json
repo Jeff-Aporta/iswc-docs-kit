@@ -13,6 +13,7 @@
     "agents/tests/e2e/embedded-viewer.test.ts",
     "agents/tests/e2e/demo-playground.test.ts",
     "agents/tests/e2e/figura.test.ts",
+    "agents/tests/e2e/contraste-minidoc.test.ts",
     "agents/tests/e2e/panda-pagina.test.ts",
     "agents/tests/e2e/prerender-diagramas.test.ts"
   ],

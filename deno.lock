@@ -565,6 +565,7 @@
   },
   "remote": {
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@9b7f6c988e422efb3c0c38a2b68333f1043c4571/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs": "d64901f87a7082b73553a6dcd82a9107ba2dcde1fcf821d23512193a8a3f7b54",
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs": "d64901f87a7082b73553a6dcd82a9107ba2dcde1fcf821d23512193a8a3f7b54",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@fe87c2665bda03376f7b57d7dc3f34ae403aaaf4/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs": "d64901f87a7082b73553a6dcd82a9107ba2dcde1fcf821d23512193a8a3f7b54"
   },
   "workspace": {

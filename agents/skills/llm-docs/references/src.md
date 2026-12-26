@@ -43,7 +43,7 @@ Este proyecto consume [is-webcomponents](https://github.com/Jeff-Aporta/is-webco
 por CDN. Antes de escribir HTML/CSS/JS propio para un botón, un diálogo, una
 tabla, un toast, un icono, un formato de fecha o de bytes:
 
-1. Buscar la intención en el [catálogo del kit](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/skills/is-webcomponents/catalog.md).
+1. Buscar la intención en el [catálogo del kit](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/skills/is-webcomponents/catalog.md).
 2. Abrir el documento de la categoría y el `.md` del módulo.
 3. Confirmar props y eventos **en el MD**. No inferir la API desde el nombre.
 4. Usar el tag `is-*`. Los `docs-*` solo **traducen datos** del documento al kit.
@@ -124,6 +124,6 @@ sí vienen del kit. Todo el detalle en [components.md](components.md).
 ## Navegación
 
 - Leyes, historia de errores y testing: [`../SKILL.md`](../SKILL.md)
-- Kit: [SKILL.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/skills/is-webcomponents/SKILL.md)
-  · [catalog.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/skills/is-webcomponents/catalog.md)
-  · [índice de componentes](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/specs/componentes.md)
+- Kit: [SKILL.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/skills/is-webcomponents/SKILL.md)
+  · [catalog.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/skills/is-webcomponents/catalog.md)
+  · [índice de componentes](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/specs/componentes.md)

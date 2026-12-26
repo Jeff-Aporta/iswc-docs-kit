@@ -2,6 +2,7 @@
 @use "mixins" as m;
 /* Driver de vistas. El armazón de tres zonas lo pone `docs-layout`; aquí solo van la cabecera
    y el índice, que son lo propio de este driver. */
+@use "iswc-mixins" as core;
 :host {
   display: block;
 }
@@ -48,7 +49,7 @@
    la vista sin competir con los chips de método, que sí codifican información. */
 .marca-logo {
   font-size: 1.375rem;
-  color: var(--iswc-color-brand);
+  color: core.tinta(var(--iswc-color-brand));
 }
 
 .buscar {
@@ -118,7 +119,7 @@
   height: 1rem;
   font-size: .875rem;
   line-height: 1;
-  color: var(--iswc-color-warning);
+  color: core.tinta(var(--iswc-color-warning));
   opacity: .95;
 }
 

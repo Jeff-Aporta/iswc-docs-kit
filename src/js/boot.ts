@@ -4,9 +4,9 @@
  * Uno de los dos scripts planos del proyecto (con `hojas.ts`): el build lo
  * transpila a un script clásico, no a un módulo, porque corre síncrono en
  * <head> antes de que exista ningún módulo. Diferirlo haría que la página
- * parpadeara en claro antes de aplicar el tema.
+ * parpadeara antes de aplicar el tema.
  *
- * Precedencia: `?s=` (enlace compartido) → localStorage → dark.
+ * Precedencia: `?s=` (enlace compartido) → localStorage → light.
  * `prefers-color-scheme` NO participa: el tema es explícito, igual que en el
  * kit is-*, para que un enlace compartido se vea igual en cualquier equipo.
  */
@@ -38,7 +38,7 @@
     }
   }
 
-  tema = tema || 'dark';
+  tema = tema || 'light';
 
   raiz.classList.toggle('theme-dark', tema === 'dark');
   raiz.classList.toggle('theme-light', tema === 'light');
@@ -48,7 +48,7 @@
   // <iswc-theme-toggle> escribe sobre <html>; se persiste para la próxima visita.
   new MutationObserver(function () {
     try {
-      localStorage.setItem('is-theme', raiz.dataset.theme || 'dark');
+      localStorage.setItem('is-theme', raiz.dataset.theme || 'light');
     } catch (e) {
       /* almacenamiento bloqueado */
     }

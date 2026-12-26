@@ -9,7 +9,7 @@ _(Diagrama: ver el visor HTML.)_
 
 `).trim()+`
 `}function C(e){const t=g(e.title||"API \xB7 LLM.md"),i=g(e.llmMdHref||"LLM.md"),c=String(e.kitCdn||"").replace(/\/+$/,""),d=r(e.kitPin),s=g(e.palette||"contapyme"),m=e.visorHref?`El visor interactivo es <a href="${g(e.visorHref)}">${g(e.visorHref)}</a>.`:"",u=d&&d!=="main"?`L.pin('${g(d)}');`:"";return`<!DOCTYPE html>
-<html lang="es" data-theme="dark" data-palette="${s}">
+<html lang="es" data-theme="light" data-palette="${s}">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>

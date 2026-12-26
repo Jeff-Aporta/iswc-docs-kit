@@ -26,7 +26,7 @@ concepto del documento (una operación, un parámetro, una respuesta) a esos
 tags. Si el componente nuevo no traduce nada del dominio, no debería existir.
 
 Catálogo del kit:
-[catalog.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/skills/is-webcomponents/catalog.md).
+[catalog.md](https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/skills/is-webcomponents/catalog.md).
 Confirmar props y eventos en el `.md` del módulo, nunca por el nombre del tag.
 
 ## Anatomía de un `docs-*`

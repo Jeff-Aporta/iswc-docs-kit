@@ -86,13 +86,13 @@
 .estado {
   font-variant-numeric: tabular-nums;
   &[data-tono='success'][data-activo] {
-    color: var(--iswc-color-success);
+    color: core.tinta(var(--iswc-color-success));
   }
   &[data-tono='warning'][data-activo] {
-    color: var(--iswc-color-warning);
+    color: core.tinta(var(--iswc-color-warning));
   }
   &[data-tono='danger'][data-activo] {
-    color: var(--iswc-color-danger);
+    color: core.tinta(var(--iswc-color-danger));
   }
 }
 

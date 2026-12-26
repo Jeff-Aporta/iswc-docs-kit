@@ -1,5 +1,6 @@
 @use "mixins" as m;
 /* docs-operation — tarjeta de operación. */
+@use "iswc-mixins" as core;
 :host {
   display: block;
   min-width: 0;
@@ -48,7 +49,7 @@
 .candado {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--iswc-color-warning-strong);
+  color: core.tinta(var(--iswc-color-warning-strong));
   opacity: 0.85;
 }
 

@@ -1,4 +1,4 @@
-// @vendor 2026-12-26T09:06:54.543Z Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085 src/styles/_mixins.scss
+// @vendor 2026-12-26T11:56:29.088Z Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa src/styles/_mixins.scss
 // No editar: se cambia en el kit y se descarga con `deno task vendor:scss`.
 // _mixins.scss — mixins compartidos para componentes iswc-*
 //
@@ -45,13 +45,32 @@
   --iswc-surface-text: #{bg2font(var(--iswc-surface-bg))};
   --iswc-text: var(--iswc-surface-text);
   --iswc-text-soft: color-mix(in oklab, var(--iswc-surface-text) 72%, var(--iswc-surface-bg));
-  --iswc-text-dim: color-mix(in oklab, var(--iswc-surface-text) 64%, var(--iswc-surface-bg));
+  --iswc-text-dim: color-mix(in oklab, var(--iswc-surface-text) 68%, var(--iswc-surface-bg));
   --iswc-text-page: var(--iswc-text);
   --iswc-text-page-soft: var(--iswc-text-soft);
   --iswc-text-page-dim: var(--iswc-text-dim);
   --iswc-control-text: #{bg2font(var(--iswc-control-bg))};
-  --iswc-brand-text: color-mix(in oklab, var(--iswc-color-brand) 55%, var(--iswc-surface-text));
+  --iswc-brand-text: color-mix(in oklab, var(--iswc-color-brand) 45%, var(--iswc-surface-text));
+  @each $family in (success, warning, danger, info) {
+    --iswc-#{$family}-text: color-mix(in oklab, var(--iswc-color-#{$family}) 50%, var(--iswc-surface-text));
+  }
   color: var(--iswc-surface-text);
+}
+
+// ─── tinta y relleno ──────────────────────────────────────────────────────
+//   Para un color propio del componente (su acento, el estado de una fila). Un color de marca o de familia no
+//   se escribe tal cual como letra ni se tapa con una letra fija: no contrasta en todas las paletas.
+//   · `tinta($color)`: ese color como LETRA o icono sobre la superficie donde está.
+//   · `@include relleno($color)`: ese color como FONDO sólido con su letra. Si la letra sale blanca, el fondo baja
+//     su luminosidad hasta contrastar. Espejo JS: `SURFACE_MIX.brand` y `solidFill` (palette-build.ts).
+@function tinta($color) {
+  @return #{'color-mix(in oklab, #{$color} 45%, var(--iswc-surface-text, var(--iswc-text)))'};
+}
+
+@mixin relleno($color) {
+  --_relleno: #{'oklch(from #{$color} calc(l * (1 - 0.25 * clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1))) c h)'};
+  background: var(--_relleno);
+  color: #{bg2font($color)};
 }
 
 // ─── papel ────────────────────────────────────────────────────────────────
@@ -79,13 +98,9 @@
   --iswc-brand-text: var(--iswc-paper-brand-text);
   --iswc-brand-soft: var(--iswc-paper-brand-soft);
   --iswc-brand-soft-active: var(--iswc-paper-brand-soft-active);
-  --iswc-success-text: var(--iswc-paper-success-text);
   --iswc-success-soft: var(--iswc-paper-success-soft);
-  --iswc-warning-text: var(--iswc-paper-warning-text);
   --iswc-warning-soft: var(--iswc-paper-warning-soft);
-  --iswc-danger-text: var(--iswc-paper-danger-text);
   --iswc-danger-soft: var(--iswc-paper-danger-soft);
-  --iswc-info-text: var(--iswc-paper-info-text);
   --iswc-info-soft: var(--iswc-paper-info-soft);
   @include superficie(var(--iswc-paper-bg));
 }

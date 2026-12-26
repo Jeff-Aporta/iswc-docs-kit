@@ -26,7 +26,7 @@
   }
 
   function aplicar(tema: string | undefined, paleta: string | undefined): void {
-    tema = tema && TEMAS[tema] ? tema : 'dark';
+    tema = tema && TEMAS[tema] ? tema : 'light';
     raiz.classList.toggle('theme-dark', tema === 'dark');
     raiz.classList.toggle('theme-light', tema === 'light');
     raiz.dataset.theme = tema;

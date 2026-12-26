@@ -22,14 +22,14 @@
       } catch (e) {
       }
     }
-    tema = tema || "dark";
+    tema = tema || "light";
     raiz.classList.toggle("theme-dark", tema === "dark");
     raiz.classList.toggle("theme-light", tema === "light");
     raiz.dataset.theme = tema;
     raiz.dataset.palette = paleta;
     new MutationObserver(function() {
       try {
-        localStorage.setItem("is-theme", raiz.dataset.theme || "dark");
+        localStorage.setItem("is-theme", raiz.dataset.theme || "light");
       } catch (e) {
       }
     }).observe(raiz, { attributes: true, attributeFilter: ["data-theme"] });

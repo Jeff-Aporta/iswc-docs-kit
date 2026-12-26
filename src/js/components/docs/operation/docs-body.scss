@@ -1,5 +1,6 @@
 @use "mixins" as m;
 /* docs-body — editor del cuerpo JSON. */
+@use "iswc-mixins" as core;
 :host {
   display: block;
   min-width: 0;
@@ -27,7 +28,7 @@
 }
 
 .requerido {
-  color: var(--iswc-color-danger-strong);
+  color: core.tinta(var(--iswc-color-danger-strong));
   opacity: 1;
 }
 

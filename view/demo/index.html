@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="es" data-theme="dark" data-palette="delfin">
+<html lang="es" data-theme="light" data-palette="delfin">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playground · ISWC Docs</title>
 <meta name="description" content="Playground de los componentes del visor de documentación (docs-*) y de sus vistas.">
 <meta name="robots" content="index, follow">
-<link rel="icon" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/dist/cdn/../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/dist/cdn/../assets/favicon.svg" type="image/svg+xml">
 <script type="application/json" data-iswc-plugin>
   [
-    {"usuario":"Jeff-Aporta","repo":"iswc-ui-kit","sha":"e6675216e95fb15659ff5ddabe00284bf4d56ecf","tipo":"componentes","tags":["iswc-button","iswc-button-group","iswc-callout","iswc-checkbox","iswc-code","iswc-copy-button","iswc-details","iswc-dialog","iswc-divider","iswc-doc-demo","iswc-drawer","iswc-dropdown","iswc-dropdown-item","iswc-file-input","iswc-input","iswc-option","iswc-palette-selector","iswc-select","iswc-spinner","iswc-split-panel","iswc-tag","iswc-textarea","iswc-theme-toggle","iswc-toast"]},
-    {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"bec352d600e376a9cb9a2188cc4e6f8c4b215f05","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
+    {"usuario":"Jeff-Aporta","repo":"iswc-ui-kit","sha":"35e024ba238a1ca9ca9359d914eebf89d54ea581","tipo":"componentes","tags":["iswc-button","iswc-button-group","iswc-callout","iswc-checkbox","iswc-code","iswc-copy-button","iswc-details","iswc-dialog","iswc-divider","iswc-doc-demo","iswc-drawer","iswc-dropdown","iswc-dropdown-item","iswc-file-input","iswc-input","iswc-option","iswc-palette-selector","iswc-select","iswc-spinner","iswc-split-panel","iswc-tag","iswc-textarea","iswc-theme-toggle","iswc-toast"]},
+    {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
   ]
 </script>
 <script type="module">
-  const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/dist/cdn/';
+  const kit = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/dist/cdn/';
   const { iswcLoader: L } = await import(kit + 'core/loader.min.mjs');
   const { DOCS_KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.js');
   await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);

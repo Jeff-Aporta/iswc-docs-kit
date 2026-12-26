@@ -167,7 +167,7 @@ export function buildIssDocsLlmViewHtml(opts: IssDocsLlmViewOpts): string {
   const visor = opts.visorHref ? `El visor interactivo es <a href="${esc(opts.visorHref)}">${esc(opts.visorHref)}</a>.` : '';
   const pinLine = pin && pin !== 'main' ? `L.pin('${esc(pin)}');` : '';
   return `<!DOCTYPE html>
-<html lang="es" data-theme="dark" data-palette="${palette}">
+<html lang="es" data-theme="light" data-palette="${palette}">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>

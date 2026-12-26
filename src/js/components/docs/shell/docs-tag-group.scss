@@ -1,5 +1,6 @@
 @use "mixins" as m;
 /* docs-tag-group — un tag con sus operaciones. */
+@use "iswc-mixins" as core;
 :host {
   @include m.host-bloque;
 }
@@ -77,7 +78,7 @@
   opacity: 0.72;
   text-transform: uppercase;
   iswc-icon {
-    color: var(--iswc-accent);
+    color: core.tinta(var(--iswc-accent));
     opacity: 0.85;
   }
 }

@@ -1,6 +1,7 @@
 @use "tokens" as t;
 @use "mixins" as m;
 /* docs-try — panel «Probar». */
+@use "iswc-mixins" as core;
 :host {
   @include m.host-bloque;
 }
@@ -92,7 +93,7 @@ docs-json {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: var(--iswc-color-warning-strong);
+  color: core.tinta(var(--iswc-color-warning-strong));
   font-size: 0.75rem;
   opacity: 0.9;
 }
