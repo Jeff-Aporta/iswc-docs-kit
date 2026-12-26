@@ -2,7 +2,7 @@
 // Baja a src/assets/iconify/<set>/<nombre>.svg los íconos que usa el plugin, poda los que ya nadie usa y escribe
 // `src/assets/iconify/icons.json` (el índice de ids que lee el icon-loader: pide cada ícono a la base que lo lista, sin sondear).
 // Herramienta ONLINE del kit, fijada por SHA (un pin inmutable: Deno la cachea sin --reload).
-import { descargarIconos } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@b1157468355750c3d5896cb75fcc7359c8ae6caa/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs';
+import { descargarIconos } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@2e31faec7ff4d7e1bc6ae01107628af6ee9a22b1/dist/cdn/vendor-distributions/client/tools/download-iconify.mjs';
 
 await descargarIconos({
   // La raíz del repo: el fichero vive en `src/assets/` (los assets van dentro de `src/`).

@@ -91,6 +91,7 @@ body {
   cursor: pointer;
   transition: background 120ms, border-color 120ms;
   &:hover {
+    @include core.superficie(var(--iswc-control-bg-hover));
     background: var(--iswc-control-bg-hover);
     border-color: var(--iswc-border);
   }

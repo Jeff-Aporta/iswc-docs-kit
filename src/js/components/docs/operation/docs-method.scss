@@ -1,3 +1,4 @@
+@use "iswc-mixins" as core;
 /* docs-method — chip de método HTTP. */
 :host {
   display: inline-flex;
@@ -37,7 +38,6 @@
 }
 
 .metodo[data-method="query"]::part(tag) {
-  background: var(--docs-method-query);
-  color: var(--iswc-on-accent);
+  @include core.relleno(var(--docs-method-query));
   border-color: transparent;
 }
