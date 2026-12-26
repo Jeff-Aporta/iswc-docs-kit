@@ -180,7 +180,7 @@ export function buildIssDocsLlmViewHtml(opts: IssDocsLlmViewOpts): string {
   .llm-view{max-width:52rem;margin:0 auto;padding:1.25rem 1.5rem 3rem}
   .llm-view__hdr{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
   .llm-view__hdr h1{margin:0;font-size:1.15rem;font-weight:650}
-  .llm-view a{color:var(--iswc-accent)}
+  .llm-view a{color:var(--iswc-brand-text)}
 </style>
 </head>
 <body>

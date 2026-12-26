@@ -52,7 +52,7 @@
 }
 
 .marca-icono {
-  color: var(--iswc-docs-nav-color);
+  color: core.tinta(var(--iswc-docs-nav-color));
   font-size: 1.35em;
 }
 

@@ -64,7 +64,7 @@
 
 .logo-icono {
   font-size: 1.5em;
-  color: var(--iswc-docs-book-color);
+  color: core.tinta(var(--iswc-docs-book-color));
 }
 
 .logo-icono[hidden] {
