@@ -1,3 +1,4 @@
+@use "iswc-mixins" as core;
 /**
  * app.css — canvas de la aplicación y light DOM.
  *
@@ -24,7 +25,7 @@ body {
      se pinta encima. Los papeles (cards, código, controles) siguen el tema real. */
   background-color: var(--iswc-bg-page, var(--iswc-bg));
   background-image: var(--iswc-bg-page-image, none);
-  color: var(--iswc-text-page, var(--iswc-text));
+  @include core.superficie(var(--iswc-bg-page, var(--iswc-bg)));
   font-family: var(--iswc-font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -34,7 +35,6 @@ body {
 :root {
   --docs-ancho: 110rem;
   --docs-measure: 72ch;
-  --docs-radius: 0.625rem;
 }
 
 docs-app,
@@ -66,8 +66,8 @@ body > * {
   margin-top: auto;
   padding: 0.625rem 1.25rem;
   border-top: 0.0625em solid var(--iswc-border-soft);
-  background: var(--iswc-bg-elev);
-  color: var(--iswc-text);
+  @include core.superficie(var(--iswc-bg-elev));
+  background: var(--iswc-surface-bg);
 }
 
 .docs-pie iswc-palette-selector,
@@ -93,8 +93,9 @@ iswc-toast {
 .docs-confirmar-url {
   display: block;
   padding: 0.5rem 0.65rem;
-  border-radius: 0.4rem;
-  background: var(--iswc-code-bg);
+  border-radius: var(--iswc-radius);
+  @include core.superficie(var(--iswc-code-bg));
+  background: var(--iswc-surface-bg);
   font-family: var(--iswc-font-mono);
   font-size: 0.75rem;
   overflow-wrap: anywhere;
@@ -112,7 +113,8 @@ iswc-toast {
   margin: 4rem auto;
   padding: 1.25rem;
   border: 0.0625em solid var(--iswc-border-soft);
-  border-radius: var(--docs-radius);
-  background: var(--iswc-bg-soft);
+  border-radius: var(--iswc-radius);
+  @include core.superficie(var(--iswc-bg-soft));
+  background: var(--iswc-surface-bg);
   line-height: 1.6;
 }

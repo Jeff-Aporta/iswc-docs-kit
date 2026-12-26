@@ -1,3 +1,4 @@
+@use "iswc-mixins" as core;
 /* docs-json — envoltorio de <iswc-code> sin copy interno. */
 :host {
   display: block;
@@ -10,8 +11,9 @@
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--iswc-border-soft);
-  border-radius: var(--docs-radius, 0.625rem);
-  background: var(--iswc-code-bg);
+  border-radius: var(--iswc-radius);
+  @include core.superficie(var(--iswc-code-bg));
+  background: var(--iswc-surface-bg);
 }
 
 .codigo,
@@ -19,8 +21,6 @@ iswc-code {
   display: block;
   width: 100%;
   min-width: 0;
-  --iswc-code-bg: transparent;
   --iswc-code-radius: 0;
   border: 0 !important;
-  background: transparent !important;
 }

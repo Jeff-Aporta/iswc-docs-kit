@@ -151,7 +151,7 @@
     inset-block: .25rem;
     inset-inline-start: 0;
     width: 0.1875em;
-    border-radius: 0 0.1875em 0.1875em 0;
+    border-radius: 0 var(--iswc-radius-sm) var(--iswc-radius-sm) 0;
     background: var(--iswc-color-brand);
   }
   docs-method {

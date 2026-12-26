@@ -13,7 +13,7 @@
     ]
   </script>
   <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@fe87c2665bda03376f7b57d7dc3f34ae403aaaf4/dist/cdn/core/loader.min.mjs');
+    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@e0c959e219d9537a88a1e781ee5810442c65b085/dist/cdn/core/loader.min.mjs');
     const { DOCS_KIT_TAGS } = await import('../../dist/cdn/js/kit-tags.js');
     await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
     await L.load(...DOCS_KIT_TAGS);

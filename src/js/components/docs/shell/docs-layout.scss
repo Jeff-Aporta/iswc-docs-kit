@@ -13,7 +13,7 @@
      Los dos `var()` de reserva son para las páginas que no pintan tema: entonces la
      página es el tema y no hay nada que invertir. */
   --iswc-docs-layout-bg: var(--iswc-bg-page, var(--iswc-bg));
-  --iswc-docs-layout-texto: var(--iswc-text-page, var(--iswc-text));
+  --iswc-docs-layout-texto: var(--iswc-surface-text);
   /* La línea que separa las zonas: del color del texto de la página, para que sepa
      de qué lado está el papel claro y de cuál el oscuro. */
   --iswc-docs-layout-linea: color-mix(in oklab, var(--iswc-docs-layout-texto) 16%, transparent);
@@ -26,7 +26,7 @@
   /* El degradado del perfil de paleta (si lo hay) va con el fondo de página. */
   background-color: var(--iswc-docs-layout-bg);
   background-image: var(--iswc-bg-page-image, none);
-  color: var(--iswc-docs-layout-texto);
+  @include core.superficie(var(--iswc-docs-layout-bg));
   /* Mismas variantes que el resto del kit: brand por defecto. */
   @include core.variantes('iswc-docs-layout');
 }
@@ -79,8 +79,8 @@
 .split-externo {
   flex: 1 1 auto;
   min-height: 0;
-  /* El componente del kit expone estas variables para el divisor. Un divisor visible y con
-     zona de agarre generosa: 1 px se ve fino pero es imposible de coger con el ratón. */
+  /* La única línea entre zonas es la del divisor del kit (1 px, más gruesa al señalarla): los
+     laterales no llevan borde. La zona de agarre es más ancha que lo que se ve. */
   --divider-width: 0.375em;
   --divider-hit-area: 0.875em;
 }
@@ -115,7 +115,6 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--iswc-docs-layout-color) 5%, transparent) 0, transparent 7em),
     var(--iswc-docs-layout-bg);
-  border-inline-end: 1px solid var(--iswc-docs-layout-linea);
 }
 
 .lateral {
@@ -124,7 +123,6 @@
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--iswc-docs-layout-color) 6%, transparent) 0%, transparent 7.5em),
       var(--iswc-docs-layout-bg);
-    border-inline-start: 1px solid color-mix(in srgb, var(--iswc-docs-layout-color) 45%, var(--iswc-docs-layout-linea));
     /* Doc scroll = `.centro`. Este panel se ancla al viewport del split. */
     overflow: auto;
     overscroll-behavior: contain;

@@ -1,3 +1,4 @@
+@use "iswc-mixins" as core;
 /**
  * hero.css — portada del root index.html cuando no llega ?conn=/?spec=/?api=.
  *
@@ -10,8 +11,8 @@ body {
   margin: 0;
   /* El hero es la PÁGINA entera: su fondo y su texto son los del núcleo, y con Panda
      los dos se invierten juntos (`--iswc-bg-page` / `--iswc-text-page`). */
-  background: var(--iswc-bg-page, var(--iswc-bg));
-  color: var(--iswc-text-page, var(--iswc-text));
+  @include core.superficie(var(--iswc-bg-page, var(--iswc-bg)));
+  background: var(--iswc-surface-bg);
 }
 
 .hero[hidden] {
@@ -82,7 +83,7 @@ body {
   gap: 0.5rem;
   padding: 0.7rem 1.1rem;
   border: 0.0625em solid var(--iswc-border-soft);
-  border-radius: 0.65rem;
+  border-radius: var(--iswc-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -118,8 +119,9 @@ body {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0.0625em solid var(--iswc-border-soft);
-  border-radius: 0.85rem;
-  background: var(--iswc-code-bg);
+  border-radius: var(--iswc-radius);
+  @include core.superficie(var(--iswc-code-bg));
+  background: var(--iswc-surface-bg);
 }
 
 .hero__video figcaption {

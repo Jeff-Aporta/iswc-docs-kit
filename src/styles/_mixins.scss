@@ -11,6 +11,8 @@
 //   :host { @include m.host-bloque; }
 //   .titulo { @include m.una-linea; }
 
+@use "iswc-mixins" as core;
+
 /// Host de un componente de bloque: ocupa su línea, puede encogerse en un grid y hereda la fuente del kit.
 @mixin host-bloque {
   display: block;
@@ -38,5 +40,6 @@
 /// invierte; la superficie se invierte con él y el texto de la página contrasta con
 /// ella en los dos sentidos. Los papeles (cards, código, controles) siguen el tema real.
 @mixin panel-pagina {
-  background: color-mix(in srgb, var(--iswc-bg-page, var(--iswc-bg)) 96%, var(--iswc-text-page, var(--iswc-text)));
+  @include core.superficie(color-mix(in srgb, var(--iswc-bg-page, var(--iswc-bg)) 96%, var(--iswc-color-neutral)));
+  background: var(--iswc-surface-bg);
 }

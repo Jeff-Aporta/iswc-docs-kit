@@ -1,4 +1,5 @@
 @use "tokens" as t;
+@use "iswc-mixins" as core;
 /* Columna central del driver docs-minidoc: ocupa el ancho del slot centro. */
 :host {
   display: block;
@@ -55,8 +56,9 @@
   flex-wrap: wrap;
   padding: t.esp(3) t.esp(4);
   border: 1px solid var(--iswc-border);
-  border-radius: t.radio(lg);
-  background: var(--iswc-bg-soft);
+  border-radius: var(--iswc-radius);
+  @include core.superficie(var(--iswc-bg-soft));
+  background: var(--iswc-surface-bg);
   margin-bottom: t.esp(8);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--iswc-text) 4%, transparent);
   docs-path {
@@ -81,8 +83,9 @@
   &:has(docs-doc) {
     padding: t.esp(5);
     border: 1px solid var(--iswc-border);
-    border-radius: t.radio(lg);
-    background: color-mix(in srgb, var(--iswc-bg-soft) 88%, transparent);
+    border-radius: var(--iswc-radius);
+    @include core.superficie(var(--iswc-bg-soft));
+    background: var(--iswc-surface-bg);
   }
   &:has(docs-doc) .bloque-titulo {
     border-bottom-color: color-mix(in srgb, var(--iswc-border) 80%, transparent);
@@ -134,7 +137,7 @@
   font-size: .6875rem;
   font-weight: 600;
   letter-spacing: .02em;
-  color: var(--iswc-color-danger);
+  color: color-mix(in oklab, var(--iswc-color-danger) 45%, var(--iswc-surface-text, var(--iswc-text)));
   border: 1px solid currentColor;
   border-radius: var(--iswc-radius-sm);
   padding: .05rem .35rem;
@@ -163,8 +166,8 @@
   font-size: .875em;
   padding: .05rem .3rem;
   border-radius: var(--iswc-radius-sm);
-  background: var(--iswc-bg-elev);
-  color: var(--iswc-text);
+  @include core.superficie(var(--iswc-bg-elev));
+  background: var(--iswc-surface-bg);
 }
 
 .param-enum code {

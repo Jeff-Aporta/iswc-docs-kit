@@ -83,7 +83,7 @@
   opacity: 0.75;
   code {
     padding: 0.05em 0.3em;
-    border-radius: 0.25em;
+    border-radius: var(--iswc-radius);
     background: color-mix(in srgb, currentColor 12%, transparent);
     font-family: var(--iswc-font-mono);
     font-size: 0.9em;

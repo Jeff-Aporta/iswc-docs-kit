@@ -168,7 +168,7 @@
   order: 2;
   min-inline-size: 1.5em;
   padding-inline: 0.375em;
-  border-radius: 1em;
+  border-radius: var(--iswc-radius);
   background: var(--iswc-docs-book-panel);
   color: var(--iswc-text-page-dim, var(--iswc-text-dim));
   font-weight: 600;
@@ -195,7 +195,7 @@
   padding-block: 0.28em;
   padding-inline: 0.95em 0.5em;
   border: 1px solid transparent;
-  border-radius: 0.35em;
+  border-radius: var(--iswc-radius);
   background: transparent;
   color: var(--iswc-text-page, var(--iswc-text));
   font: inherit;
@@ -383,7 +383,7 @@
   display: block;
   padding-block: 0.4375em;
   padding-inline: 0.875em 0.75em;
-  border-radius: 0.35em;
+  border-radius: var(--iswc-radius);
   color: var(--iswc-text-page-soft, var(--iswc-text-soft));
   font-weight: 500;
   line-height: 1.35;
