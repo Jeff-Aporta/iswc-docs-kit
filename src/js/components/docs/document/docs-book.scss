@@ -37,8 +37,8 @@
 
 /* ── Cabecera ─────────────────────────────────────────────── */
 /* Compacta: una sola línea, el aire mínimo. Los controles que el consumidor mete por
-   slot="cabecera" (tema, paleta, caché…) bajan de tamaño por font-size: todo el kit
-   mide en em, así que encogen enteros sin tocar sus estilos. */
+   slot="cabecera" (tema, paleta, caché…) van al tamaño base de la página, el mismo que
+   en las apps: el selector de paleta se ve igual en los docs que en ellas. */
 .cabecera {
   display: flex;
   align-items: center;
@@ -48,7 +48,7 @@
 }
 
 .cabecera ::slotted(*) {
-  font-size: 0.8125em;
+  font-size: 1rem;
 }
 
 .logo {
@@ -332,6 +332,10 @@
 }
 
 @media (max-width: 40rem) {
+  /* Con un nombre de paleta largo la cabecera no cabe en una línea al tamaño base. */
+  .cabecera ::slotted(*) {
+    font-size: 0.8125em;
+  }
   .pie {
     grid-template-columns: 1fr;
   }
