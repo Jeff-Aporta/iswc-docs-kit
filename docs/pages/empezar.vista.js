@@ -114,9 +114,9 @@ const b64url = (obj) =&gt; btoa(
         el tag.
       </p>
       <pre><code>&lt;!-- Tokens del kit is-* --&gt;
-&lt;link rel="stylesheet" href="…/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/is-base.min.css"&gt;
-&lt;link rel="stylesheet" href="…/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/palettes.min.css"&gt;
-&lt;script type="module" src="…/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/all.min.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="…/is-webcomponents@138f216ce3079b78a85dbf301aca584deeebc341/dist/cdn/is-base.min.css"&gt;
+&lt;link rel="stylesheet" href="…/is-webcomponents@138f216ce3079b78a85dbf301aca584deeebc341/dist/cdn/palettes.min.css"&gt;
+&lt;script type="module" src="…/is-webcomponents@138f216ce3079b78a85dbf301aca584deeebc341/dist/cdn/all.min.js"&gt;&lt;/script&gt;
 
 &lt;!-- Tema antes del primer pintado --&gt;
 &lt;script src="…/iswc-docs-kit/dist/cdn/boot.js"&gt;&lt;/script&gt;
