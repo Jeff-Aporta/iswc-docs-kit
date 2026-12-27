@@ -111,11 +111,10 @@ window.__pagina = true;
 
 const KIT_RE = /https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/;
 
-/** El kit núcleo: `--kit=<url de dist/cdn>` o, sin él, el pin del index.html de iswc-docs-kit (solo corriendo desde su checkout). */
+/** El kit núcleo: `--kit=<url de dist/cdn>` o, sin él, el pin de `src/js/page-boot.ts` de iswc-docs-kit (solo corriendo desde su checkout). */
 export function kitDelRepo(kit?: string): string {
   if (kit) return kit.replace(/\/$/, '');
-  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-  return html.match(KIT_RE)![0];
+  return readFileSync(new URL('../../src/js/page-boot.ts', import.meta.url), 'utf8').match(KIT_RE)![0];
 }
 
 function listarMd(carpeta: string): string[] {
