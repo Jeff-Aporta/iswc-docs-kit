@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-driver-switch.js';
-import { caso, montar } from '../../preview-kit.js';
+import { section, montar } from '../../preview-kit.js';
 import { DRIVERS } from '../../../dist/cdn/js/core/driver.js';
 
 const eco = document.createElement('p');

@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-minidoc-view.js';
-import { crear, caso, montar } from '../../preview-kit.js';
+import { create, section, montar } from '../../preview-kit.js';
 
 const spec = {
   info: { title: 'Demo API', version: '1.0.0' },

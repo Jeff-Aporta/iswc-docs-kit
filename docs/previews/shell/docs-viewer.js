@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-viewer.js';
-import { caso, montar } from '../../preview-kit.js';
+import { section, montar } from '../../preview-kit.js';
 import { DRIVERS, readDriver } from '../../../dist/cdn/js/core/driver.js';
 
 const visor = document.createElement('docs-viewer');

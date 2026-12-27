@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-minidoc.js';
-import { caso, montar } from '../../preview-kit.js';
+import { section, montar } from '../../preview-kit.js';
 
 const visor = document.createElement('docs-minidoc');
 visor.conn = null;

@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-doc-reload.js';
-import { caso, montar } from '../../preview-kit.js';
+import { section, montar } from '../../preview-kit.js';
 
 const eco = document.getElementById('eco');
 const btn = document.createElement('docs-doc-reload');

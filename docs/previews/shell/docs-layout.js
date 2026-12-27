@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-layout.js';
-import { caso, montar } from '../../preview-kit.js';
+import { section, montar } from '../../preview-kit.js';
 
 const zona = (texto, fondo) => {
   const d = document.createElement('div');

@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-doc-actions.js';
-import { crear, caso, montar } from '../../preview-kit.js';
+import { create, section, montar } from '../../preview-kit.js';
 
 const spec = {
   openapi: '3.0.3',

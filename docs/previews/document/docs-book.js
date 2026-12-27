@@ -1,5 +1,5 @@
 import '../../../dist/cdn/js/components/docs/docs-book.js';
-import { caso, montar } from '../../preview-kit.js';
+import { section, montar } from '../../preview-kit.js';
 
 const HOJAS = [
   { ruta: 'inicio.md', titulo: 'Punto de entrada', texto: [
