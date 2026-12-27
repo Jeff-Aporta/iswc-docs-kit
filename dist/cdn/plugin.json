@@ -8,7 +8,7 @@
   "loader": "docsLoader.min.mjs",
   "kit": {
     "repo": "Jeff-Aporta/is-webcomponents",
-    "sha": "89d097f1f3a326c3be5185c4f0fea00ad486df90"
+    "sha": "05eda8e3f00f94c94798c449da2f6b82c59a2c6b"
   },
   "tags": {
     "docs-method": "js/components/docs/docs-method.js",
@@ -164,5 +164,5 @@
     "/docs": "app",
     "/docs/minidoc": "minidoc"
   },
-  "build": "2026-12-26T16:28:16Z"
+  "build": "2026-12-27T02:11:56Z"
 }
