@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DOCS_KIT_TAGS } from '../../../src/js/kit-tags.ts';
+import { readPage } from '../read-page.ts';
 
 const ROOT = new URL('../../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/\/$/, '');
 
@@ -30,14 +31,16 @@ const paginas = (): string[] => {
 };
 
 const leer = (rel: string): string => readFileSync(join(ROOT, rel), 'utf8');
+/** La página con su marcado (`index.vista.js`). */
+const leerPagina = (rel: string): string => readPage(join(ROOT, rel));
 
 test('W-PIE-01 el pie es el mismo markup en todas las páginas', () => {
   const lista = paginas();
   assert.ok(lista.length > 0, 'no hay páginas en view/');
   const piezas = lista.map((p) => {
-    const m = leer(p).match(/<footer[\s\S]*?<\/footer>/);
+    const m = leerPagina(p).match(/<footer[\s\S]*?<\/footer>/);
     assert.ok(m, `${p} no tiene <footer>`);
-    return m[0];
+    return m[0].replace(/\n\s*/g, '\n'); // el sangrado no es marcado
   });
   const unico = [...new Set(piezas)];
   assert.equal(unico.length, 1, `el pie no es el mismo en todas las páginas: ${unico.join(' || ')}`);
@@ -45,7 +48,7 @@ test('W-PIE-01 el pie es el mismo markup en todas las páginas', () => {
 
 test('W-PIE-02 el pie trae los controles del kit (paleta y modo)', () => {
   for (const p of paginas()) {
-    const pie = leer(p).match(/<footer[\s\S]*?<\/footer>/)![0];
+    const pie = leerPagina(p).match(/<footer[\s\S]*?<\/footer>/)![0];
     assert.match(pie, /<iswc-palette-selector>/, `${p}: el pie no trae el selector de paleta`);
     assert.match(pie, /<iswc-theme-toggle>/, `${p}: el pie no trae el interruptor de modo`);
     assert.doesNotMatch(pie, /<select|<button/, `${p}: el pie no debe rehacer los controles`);

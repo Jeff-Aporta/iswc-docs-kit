@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>docs-app Â· preview</title>
+  <title>docs-app · preview</title>
   <script src="../../preview-boot.js"></script>
   <script type="application/json" data-iswc-plugin>
     [
@@ -11,36 +11,13 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
-
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../../dist/cdn/styles/app.css">
-
-  <script type="application/json" id="docs-config">
-  {
-    "ns": "ISA",
-    "specUrl": "../../../view/demo/openapi.sample.json",
-    "brand": { "title": "ISWC Docs", "subtitle": "preview", "icon": "mdi:api" },
-    "auth": { "enabled": false },
-    "nav": [
-      { "id": "todo", "label": "Todo", "icon": "mdi:format-list-bulleted" },
-      { "id": "terceros", "label": "Terceros", "icon": "mdi:account-group-outline", "tags": ["Terceros"] },
-      { "id": "sistema", "label": "Sistema", "icon": "mdi:heart-pulse", "tags": ["Sistema"] }
-    ]
-  }
-  </script>
+  <script type="application/json" id="docs-config">{"ns": "ISA", "specUrl": "../../../view/demo/openapi.sample.json", "brand": {"title": "ISWC Docs", "subtitle": "preview", "icon": "mdi:api"}, "auth": {"enabled": false}, "nav": [{"id": "todo", "label": "Todo", "icon": "mdi:format-list-bulleted"}, {"id": "terceros", "label": "Terceros", "icon": "mdi:account-group-outline", "tags": ["Terceros"]}, {"id": "sistema", "label": "Sistema", "icon": "mdi:heart-pulse", "tags": ["Sistema"]}]}</script>
 </head>
 <body>
   <docs-app></docs-app>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/all.min.js';
-  </script>
+  <script type="module" src="../../../dist/cdn/all.min.js"></script>
 </body>
 </html>

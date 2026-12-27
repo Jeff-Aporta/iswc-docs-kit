@@ -1,4 +1,4 @@
-// @vendor 2026-12-26T11:56:29.088Z Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90 src/styles/_mixins.scss
+// @vendor 2026-12-27T02:07:22.134Z Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b src/styles/_mixins.scss
 // No editar: se cambia en el kit y se descarga con `deno task vendor:scss`.
 // _mixins.scss — mixins compartidos para componentes iswc-*
 //
@@ -50,9 +50,9 @@
   --iswc-text-page-soft: var(--iswc-text-soft);
   --iswc-text-page-dim: var(--iswc-text-dim);
   --iswc-control-text: #{bg2font(var(--iswc-control-bg))};
-  --iswc-brand-text: color-mix(in oklab, var(--iswc-color-brand) 45%, var(--iswc-surface-text));
+  --iswc-brand-text: color-mix(in oklab, var(--iswc-color-brand) 40%, var(--iswc-surface-text));
   @each $family in (success, warning, danger, info) {
-    --iswc-#{$family}-text: color-mix(in oklab, var(--iswc-color-#{$family}) 50%, var(--iswc-surface-text));
+    --iswc-#{$family}-text: color-mix(in oklab, var(--iswc-color-#{$family}) 42%, var(--iswc-surface-text));
   }
   color: var(--iswc-surface-text);
 }
@@ -64,11 +64,16 @@
 //   · `@include relleno($color)`: ese color como FONDO sólido con su letra. Si la letra sale blanca, el fondo baja
 //     su luminosidad hasta contrastar. Espejo JS: `SURFACE_MIX.brand` y `solidFill` (palette-build.ts).
 @function tinta($color) {
-  @return #{'color-mix(in oklab, #{$color} 45%, var(--iswc-surface-text, var(--iswc-text)))'};
+  @return #{'color-mix(in oklab, #{$color} 40%, var(--iswc-surface-text, var(--iswc-text)))'};
+}
+
+/// El fondo sólido de un color: baja su luminosidad cuando su letra es blanca.
+@function fondo-solido($color) {
+  @return #{'oklch(from #{$color} calc(l * (1 - 0.25 * clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1))) c h)'};
 }
 
 @mixin relleno($color) {
-  --_relleno: #{'oklch(from #{$color} calc(l * (1 - 0.25 * clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1))) c h)'};
+  --_relleno: #{fondo-solido($color)};
   background: var(--_relleno);
   color: #{bg2font($color)};
 }
@@ -122,46 +127,41 @@
 //   fondo saturado. Se usa dentro de `:host([color="X"])`.
 @mixin tones($family) {
   --_tone: var(--iswc-color-#{$family});
-  --_tone-strong: var(--iswc-color-#{$family}-strong);
-  --_tone-stronger: var(--iswc-color-#{$family}-stronger);
-  --_tone-strongest: var(--iswc-color-#{$family}-stronger);
+  --_tone-strong: #{fondo-solido(var(--_tone))};
+  --_tone-stronger: color-mix(in oklab, var(--_tone-strong) 90%, oklch(from var(--iswc-color-neutral) 0 0 0));
+  --_tone-strongest: color-mix(in oklab, var(--_tone-strong) 82%, oklch(from var(--iswc-color-neutral) 0 0 0));
   --_tone-paler: var(--iswc-color-#{$family}-paler);
   --_tone-pale: var(--iswc-color-#{$family}-pale);
   --_tone-text: var(--iswc-#{$family}-text, var(--_tone-stronger));
   --_tone-soft: color-mix(in srgb, var(--_tone) 18%, transparent);
   --_tone-soft-active: color-mix(in srgb, var(--_tone) 28%, transparent);
-  --_tone-on: #{bg2font(var(--_tone-strong))};
+  --_tone-on: #{bg2font(var(--_tone))};
 }
 
-// brand: `_tone-stronger` y `_tone-strongest` llevan fallback a dodgerblue
-// por si la paleta se desactiva (palettes.css ausente) y no se pueden
-// derivar las rampa de hsl(from ...). W24 phase.
 @mixin brand-tones {
   --_tone: var(--iswc-color-brand);
-  --_tone-strong: var(--iswc-color-brand-strong);
-  --_tone-stronger: var(--iswc-color-brand-stronger, color-mix(in srgb, dodgerblue 86%, oklch(from var(--iswc-color-neutral) 0 0 0)));
-  --_tone-strongest: var(--iswc-color-brand-strongest, color-mix(in srgb, dodgerblue 74%, oklch(from var(--iswc-color-neutral) 0 0 0)));
+  --_tone-strong: #{fondo-solido(var(--_tone))};
+  --_tone-stronger: color-mix(in oklab, var(--_tone-strong) 90%, oklch(from var(--iswc-color-neutral) 0 0 0));
+  --_tone-strongest: color-mix(in oklab, var(--_tone-strong) 82%, oklch(from var(--iswc-color-neutral) 0 0 0));
   --_tone-paler: var(--iswc-color-brand-paler);
   --_tone-pale: var(--iswc-color-brand-pale);
   --_tone-text: var(--iswc-brand-text, var(--_tone-stronger));
   --_tone-soft: color-mix(in srgb, var(--_tone) 18%, transparent);
   --_tone-soft-active: color-mix(in srgb, var(--_tone) 28%, transparent);
-  --_tone-on: #{bg2font(var(--_tone-strong))};
+  --_tone-on: #{bg2font(var(--_tone))};
 }
 
-// info: `_tone-strongest` cae a `stronger` (la rampa info solo tiene 4
-// escalones canonicos + paler/pale, no deepest).
 @mixin info-tones {
   --_tone: var(--iswc-color-info);
-  --_tone-strong: var(--iswc-color-info-strong);
-  --_tone-stronger: var(--iswc-color-info-stronger);
-  --_tone-strongest: var(--iswc-color-info-strongest, var(--iswc-color-info-stronger));
+  --_tone-strong: #{fondo-solido(var(--_tone))};
+  --_tone-stronger: color-mix(in oklab, var(--_tone-strong) 90%, oklch(from var(--iswc-color-neutral) 0 0 0));
+  --_tone-strongest: color-mix(in oklab, var(--_tone-strong) 82%, oklch(from var(--iswc-color-neutral) 0 0 0));
   --_tone-paler: var(--iswc-color-info-paler);
   --_tone-pale: var(--iswc-color-info-pale);
   --_tone-text: var(--iswc-info-text, var(--_tone-stronger));
   --_tone-soft: color-mix(in srgb, var(--_tone) 18%, transparent);
   --_tone-soft-active: color-mix(in srgb, var(--_tone) 28%, transparent);
-  --_tone-on: #{bg2font(var(--_tone-strong))};
+  --_tone-on: #{bg2font(var(--_tone))};
 }
 
 // neutral: `_tone-text` es el propio tono (no control-text) para que el
@@ -173,7 +173,7 @@
   --_tone-strongest: var(--iswc-color-neutral-strongest);
   --_tone-paler: var(--iswc-color-neutral-paler);
   --_tone-pale: var(--iswc-color-neutral-pale);
-  --_tone-text: var(--_tone);
+  --_tone-text: var(--iswc-text-soft);
   --_tone-soft: color-mix(in srgb, var(--_tone) 18%, transparent);
   --_tone-soft-active: color-mix(in srgb, var(--_tone) 28%, transparent);
   --_tone-on: #{bg2font(var(--_tone-strong))};
@@ -209,13 +209,14 @@
 // Tonos mezclados con el FONDO y el TEXTO del tema (10-dic-2026): pastel en claro y profundos en oscuro.
 //
 // El `_text` es texto sobre un fondo teñido con el color de familia: al 72% se quedaba
-// en 3.2:1 sobre el fondo claro (axe color-contrast). Al 45% el color de familia deja de
+// en 3.2:1 sobre el fondo claro (axe color-contrast). Al 40% el color de familia deja de
 // mandar y el texto del tema (oscuro en claro, claro en oscuro) lleva el contraste: >=4.5:1
-// en los dos temas.
+// en los dos temas. El texto se calcula sobre el propio fondo de la pieza, no sobre el del sitio:
+// en Panda la página y el papel tienen temas opuestos.
 @mixin tag-roles($family) {
   --_bg: color-mix(in srgb, var(--iswc-color-#{$family}) 16%, var(--iswc-bg, Canvas));
   --_border: color-mix(in srgb, var(--iswc-color-#{$family}) 55%, var(--iswc-bg, Canvas));
-  --_text: color-mix(in srgb, var(--iswc-color-#{$family}) 45%, var(--iswc-text, CanvasText));
+  --_text: color-mix(in oklab, var(--iswc-color-#{$family}) 40%, #{bg2font(var(--_bg))});
 }
 
 // Toast-item: `_bg` = `-paler` (mas suave que `-pale`), mismo `_text` que
@@ -223,7 +224,7 @@
 @mixin toast-roles($family) {
   --_bg: color-mix(in srgb, var(--iswc-color-#{$family}) 12%, var(--iswc-bg-elev, var(--iswc-bg, Canvas)));
   --_border: color-mix(in srgb, var(--iswc-color-#{$family}) 55%, var(--iswc-bg, Canvas));
-  --_text: color-mix(in srgb, var(--iswc-color-#{$family}) 45%, var(--iswc-text, CanvasText));
+  --_text: color-mix(in oklab, var(--iswc-color-#{$family}) 40%, #{bg2font(var(--_bg))});
   --_accent: var(--iswc-color-#{$family});
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>docs-body Â· preview</title>
+  <title>docs-body · preview</title>
   <script src="../../preview-boot.js"></script>
   <script type="application/json" data-iswc-plugin>
     [
@@ -11,54 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-body.js';
-    import { create, section, montar, registrarEventos } from '../../preview-kit.js';
-
-    const op = {
-      path: '/tercero', method: 'post', operationId: 'crearTercero',
-      requestBody: {
-        required: true,
-        content: {
-          'application/json': {
-            schema: { type: 'object', properties: { itercero: { type: 'integer' }, nombre: { type: 'string' } } },
-            examples: {
-              juridica: { summary: 'Persona jurÃ­dica', value: { itercero: 810000630, nombre: 'InSoft S.A.S.', tipo: 'juridica' } },
-              natural: { summary: 'Persona natural', value: { itercero: 1020304050, nombre: 'Ana RÃ­os', tipo: 'natural' } },
-            },
-          },
-        },
-      },
-    };
-
-    const conLog = (props) => {
-      const nodo = create('docs-body', props);
-      const log = registrarEventos(nodo, ['docs-body-change']);
-      const wrap = document.createElement('div');
-      wrap.style.cssText = 'display:grid;gap:.6rem';
-      wrap.append(nodo, log);
-      return wrap;
-    };
-
-    montar('docs-body', 'Editor del cuerpo JSON. La validaciÃ³n es en vivo pero no bloquea: a veces se quiere ver justo quÃ© contesta la API ante un cuerpo mal formado.', [
-      section('Con ejemplos con nombre', 'Los botones cargan cada ejemplo declarado en la spec.',
-        conLog({ op, value: JSON.stringify({ itercero: 810000630, nombre: 'InSoft S.A.S.' }, null, 2) })),
-      section('JSON invÃ¡lido', 'El error se muestra bajo el campo; el botÃ³n Ejecutar de docs-try sÃ­ se deshabilita.',
-        create('docs-body', { op, value: '{ "nombre": "sin cerrar' })),
-    ]);
-  </script>
+  <script type="module" src="./docs-body.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>docs-auth Â· preview</title>
+  <title>docs-auth · preview</title>
   <script src="../../preview-boot.js"></script>
   <script type="application/json" data-iswc-plugin>
     [
@@ -11,42 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-auth.js';
-    import { create, section, montar, registrarEventos } from '../../preview-kit.js';
-
-    const auth = { enabled: true, loginUrl: 'https://main-orchestrator.example/api', loginPath: '/auth/login', loginKind: 'portal', app: 'swagger' };
-
-    const conLog = (props) => {
-      const nodo = create('docs-auth', props);
-      const log = registrarEventos(nodo, ['docs-session-change']);
-      const wrap = document.createElement('div');
-      wrap.style.cssText = 'display:grid;gap:.6rem;justify-items:start';
-      wrap.append(nodo, log);
-      return wrap;
-    };
-
-    montar('docs-auth', 'SesiÃ³n JWT: chip de estado, diÃ¡logo de login y pegado de token. Pegar un JWT estÃ¡ al mismo nivel que iniciar sesiÃ³n, no escondido.', [
-      section('Sin sesiÃ³n', 'Abre el diÃ¡logo: el login fallarÃ¡ (el host es ficticio), y asÃ­ se ve cÃ³mo se presenta el error.',
-        conLog({ authEnabled: true, auth, session: null })),
-      section('Con sesiÃ³n', 'El chip muestra el primer nombre, sin mayÃºsculas sostenidas de la BD.',
-        conLog({ authEnabled: true, auth, session: { token: 'eyJhbGciOi...', nombre: 'JUAN CARLOS PEREZ' } })),
-      section('AutenticaciÃ³n deshabilitada', 'No pinta nada: sin loginUrl no hay dÃ³nde iniciar sesiÃ³n.',
-        create('docs-auth', { authEnabled: false, auth: {}, session: null })),
-    ]);
-  </script>
+  <script type="module" src="./docs-auth.js"></script>
 </body>
 </html>

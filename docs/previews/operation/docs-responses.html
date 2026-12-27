@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>docs-responses Â· preview</title>
+  <title>docs-responses · preview</title>
   <script src="../../preview-boot.js"></script>
   <script type="application/json" data-iswc-plugin>
     [
@@ -11,37 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-responses.js';
-    import { create, section, montar, registrarEventos } from '../../preview-kit.js';
-
-    const responses = {
-      200: { description: 'PÃ¡gina de resultados.', content: { 'application/json': { example: { encabezado: { resultado: true }, datos: [], total: 0 } } } },
-      201: { description: 'Creado.' },
-      400: { description: 'ParÃ¡metros invÃ¡lidos.', content: { 'application/json': { example: { error: 'limit debe ser un entero' } } } },
-      401: { description: 'Falta el JWT.' },
-      404: { description: 'No existe.' },
-      500: { description: 'Error interno.', content: { 'application/json': { schema: { type: 'object', properties: { error: { type: 'string' } } } } } },
-    };
-
-    montar('docs-responses', 'Respuestas declaradas en la spec (documentaciÃ³n, no resultado). 401 y 403 se separan del resto de 4xx porque significan otra cosa para quien prueba.', [
-      section('Toda la escala de tonos', 'Despliega cada cÃ³digo para ver su ejemplo o su schema.',
-        create('docs-responses', { responses })),
-      section('Sin respuestas declaradas', null, create('docs-responses', { responses: {} })),
-    ]);
-  </script>
+  <script type="module" src="./docs-responses.js"></script>
 </body>
 </html>

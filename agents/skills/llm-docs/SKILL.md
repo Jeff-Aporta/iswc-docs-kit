@@ -227,7 +227,7 @@ declarado **una sola vez** en `src/js/kit-tags.ts` (`DOCS_KIT_TAGS`) y publicado
 ```html
 <script type="module">
   import { iswcLoader as L } from
-    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs';
+    'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@05eda8e3f00f94c94798c449da2f6b82c59a2c6b/dist/cdn/core/loader.min.mjs';
   import { DOCS_KIT_TAGS } from
     'https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@63e6c48454e9cb758167ec887b75c1bdc5a28dfc/dist/cdn/js/kit-tags.js';
   await L.load(...DOCS_KIT_TAGS);
@@ -238,6 +238,10 @@ El loader se importa como `loader.min.mjs` (el kit publica esa ruta; `loader.min
 y los pines son **SHA de 40 hex**: `@main` es un puntero mutable y rompe la reproducibilidad.
 
 ### Inventario: los tags que usa el visor
+
+Las páginas del repo no repiten el arranque: cargan `dist/cdn/js/page-boot.js` (`src/js/page-boot.ts`), que trae el
+cargador del kit al pin, los plugins declarados en la página y `DOCS_KIT_TAGS`. El marcado largo va al lado, en
+`<página>.vista.js`; lo propio de la página, en `<página>.js`.
 
 Si un `docs-*` empieza a usar otro tag del kit, añadirlo **en `src/js/kit-tags.ts`** (y
 actualizar esta tabla). El host ISS **no** mantiene `isDocsKitTags`: sin el tag el
@@ -729,6 +733,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `runtime/invariants.test.ts` | Regresiones de bugs ya vistos (OpenAPI, flicker, auth, conn, spec por defecto) |
 | `runtime/plugin.test.ts` | El contrato `iswc-plugin/v1`: manifiesto, vistas y carga del plugin |
 | `runtime/pines.test.ts` | Pines congelados: un solo SHA del kit, ninguna ref mutable de CDN, tools vendorizadas al mismo SHA |
+| `runtime/html-corto.test.ts` | Las páginas son cortas (≤ 40 líneas), arrancan con `page-boot`, lo que cargan está en git y sin tildes rotas |
 | `runtime/html-sin-comentarios.test.ts` | Ningún HTML fuente lleva comentarios `<!-- -->` ni comentarios CSS en su `<style>` |
 | `quality/styles.test.ts` | Hojas `.scss` sin colores literales ni tokens `--is-*`; escala y patrones desde `_tokens`/`_mixins` |
 | `quality/color-standard.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |

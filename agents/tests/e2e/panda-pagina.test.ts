@@ -27,7 +27,7 @@ import { MEDIR, contrast, type Lectura, type Rgba } from './contraste.ts';
 
 const ROOT = join(import.meta.dirname!, '..', '..', '..');
 const INDEX = readFileSync(join(ROOT, 'index.html'), 'utf8');
-const KIT = INDEX.match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
+const KIT = readFileSync(join(ROOT, 'src', 'js', 'page-boot.ts'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
 /** Los plugins del repo (el ui-kit trae el `iswc-code`): el bloque sale del propio index.html. */
 const PLUGIN = INDEX.match(/<script type="application\/json" data-iswc-plugin>([\s\S]*?)<\/script>/)![1];
 

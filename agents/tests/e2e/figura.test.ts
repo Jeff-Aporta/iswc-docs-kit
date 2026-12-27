@@ -13,7 +13,7 @@ import { extname, join } from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = join(import.meta.dirname!, '..', '..', '..');
-const KIT = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
+const KIT = readFileSync(join(ROOT, 'src', 'js', 'page-boot.ts'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
 const CARPETA = '/agents/tests/fixtures/figura';
 
 const HOJA = [

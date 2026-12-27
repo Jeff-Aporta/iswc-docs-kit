@@ -11,31 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-minidoc.js';
-    import { caso, montar } from '../../preview-kit.js';
-
-    const visor = document.createElement('docs-minidoc');
-    visor.conn = null;
-    visor.style.cssText = 'display:block;min-height:70vh;border:1px solid var(--iswc-border);border-radius:12px;overflow:hidden';
-    visor.setAttribute('conn', JSON.stringify({ apiBase: location.origin + '/api' }));
-
-    montar('docs-minidoc', 'Driver 2 del visor: índice a la izquierda, la operación elegida ocupando la página y la petición fija a la derecha. Alternativa completa a docs-app, no un modo suyo — leen el mismo documento y no comparten estado.', [
-      section('Shell completo', 'Sin un servidor detrás enseña su estado de error, que es justo lo que debe hacer: decir qué URL falló en vez de quedarse en blanco.', visor),
-    ]);
-  </script>
+  <script type="module" src="./docs-minidoc.js"></script>
 </body>
 </html>

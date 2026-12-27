@@ -11,37 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-home.js';
-    import { crear, caso, montar } from '../../preview-kit.js';
-
-    const spec = {
-      openapi: '3.0.3',
-      info: {
-        title: 'ISS PatyIA',
-        version: '1.0.0',
-        description: '## Bienvenido\n\nPortada del visor: `info.description` en Markdown con HTML embebido (`iswc-callout`, `iswc-flowchart`, …).',
-      },
-    };
-
-    montar('docs-home', 'Home del visor. Se abre al entrar sin operación en la URL o al pulsar el logo.', [
-      section('Con descripción', null, create('docs-home', { spec })),
-      section('Sin descripción', null, create('docs-home', { spec: { info: { title: 'API mínima', version: '0.1.0' } } })),
-      section('Sin info', 'Invita a elegir un endpoint.', create('docs-home', { spec: {} })),
-    ]);
-  </script>
+  <script type="module" src="./docs-home.js"></script>
 </body>
 </html>

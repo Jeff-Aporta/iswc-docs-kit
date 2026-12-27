@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, basename, dirname, relative, resolve } from 'node:path';
 import { BARRIL, BASE_COMPONENT, COMPONENTS, fuente, publicado } from '../routes.ts';
+import { readPage } from '../read-page.ts';
 
 const ROOT = new URL('../../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const DIST = join(ROOT, 'dist', 'cdn');
@@ -91,7 +92,7 @@ test('todo import relativo de dist/cdn resuelve a un archivo real', () => {
 
 test('la portada y el playground cargan el bundle que trae todos los componentes', () => {
   // La raíz es la portada (hero + visor) y `view/demo/` es el playground: las dos cargan el bundle.
-  const html = readFileSync(join(ROOT, 'view', 'demo', 'index.html'), 'utf8');
+  const html = readPage(join(ROOT, 'view', 'demo', 'index.html'));
   // Un custom element que no se importa no hace upgrade: el tag queda en el DOM sin shadow y
   // la vista sale vacía, sin ningún error en consola. Antes se listaban los 16 módulos aquí;
   // ahora entra el bundle, y de que el bundle los traiga todos se encarga el test del barril.
@@ -102,7 +103,7 @@ test('la portada y el playground cargan el bundle que trae todos los componentes
   );
 
   // La portada carga el mismo bundle: el visor entero cabe en un módulo.
-  const portada = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const portada = readPage(join(ROOT, 'index.html'));
   assert.ok(portada.includes('dist/cdn/all.min.js'), 'index.html no carga dist/cdn/all.min.js');
 });
 

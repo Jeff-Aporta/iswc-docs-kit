@@ -1,0 +1,6 @@
+:root {
+  --iswc-font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --iswc-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --iswc-font-family: var(--iswc-font-sans);
+}
+html, body { font-family: var(--iswc-font-sans); }

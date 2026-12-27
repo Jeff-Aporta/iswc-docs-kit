@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
+import { readPage } from '../read-page.ts';
 
 const ROOT = new URL('../../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const spec = JSON.parse(readFileSync(join(ROOT, 'view', 'demo', 'openapi.sample.json'), 'utf8'));
@@ -169,7 +170,7 @@ test('la portada y el playground referencian solo assets que el build produce', 
   // La raíz es la portada del sitio (hero + visor) y `view/demo/` es el playground: las dos
   // cargan assets de `dist/cdn/`, y los dos tienen que existir después del build.
   for (const pagina of ['index.html', 'view/demo/index.html']) {
-    const html = readFileSync(join(ROOT, pagina), 'utf8');
+    const html = readPage(join(ROOT, pagina));
     // Solo las rutas LOCALES: las del kit llegan por CDN y no las produce este build.
     for (const m of html.matchAll(/(?:\.\.\/|\.\/)dist\/cdn\/([\w./-]+)/g)) {
       assert.ok(
@@ -182,10 +183,11 @@ test('la portada y el playground referencian solo assets que el build produce', 
 
 test('la portada y el playground cargan el kit vía DOCS_KIT_TAGS (kit-tags.js)', () => {
   for (const pagina of ['index.html', 'view/demo/index.html']) {
-    const html = readFileSync(join(ROOT, pagina), 'utf8');
-    assert.match(html, /DOCS_KIT_TAGS/, `${pagina} debe usar DOCS_KIT_TAGS del CDN`);
-    assert.match(html, /kit-tags\.js/, `${pagina} debe importar dist/cdn/js/kit-tags.js`);
+    assert.match(readPage(join(ROOT, pagina)), /dist\/cdn\/js\/page-boot\.js/, `${pagina} debe arrancar con page-boot`);
   }
+  const boot = readFileSync(join(ROOT, 'src', 'js', 'page-boot.ts'), 'utf8');
+  assert.match(boot, /load\(\.\.\.DOCS_KIT_TAGS\)/, 'page-boot debe cargar DOCS_KIT_TAGS');
+  assert.match(boot, /\.\/kit-tags\.js/, 'page-boot debe importar kit-tags');
   const kit = readFileSync(join(ROOT, 'src', 'js', 'kit-tags.ts'), 'utf8');
   for (const tag of ['iswc-code', 'iswc-md-render', 'iswd-flowchart', 'iswd-sequence-diagram', 'iswd-er-diagram', 'iswd-diagram-lightbox']) {
     assert.match(kit, new RegExp(`['"]${tag}['"]`), `falta ${tag} en src/js/kit-tags.ts`);

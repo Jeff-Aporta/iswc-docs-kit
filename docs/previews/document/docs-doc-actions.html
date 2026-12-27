@@ -11,44 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-doc-actions.js';
-    import { crear, caso, montar } from '../../preview-kit.js';
-
-    const spec = {
-      openapi: '3.0.3',
-      info: { title: 'API de ejemplo', version: '1.4.0' },
-      servers: [{ url: 'https://httpbin.org' }],
-      tags: [{ name: 'Terceros' }],
-      paths: {
-        '/get': { get: { tags: ['Terceros'], summary: 'Listar', responses: { 200: { description: 'OK.' } } } },
-      },
-    };
-
-    const conSpec = create('docs-doc-actions', { spec, config: { ns: 'ISA', brand: { title: 'ISWC Docs' } } });
-    conSpec.addEventListener('docs-doc-reload', () => {
-      document.querySelector('iswc-toast')?.toast?.({ message: 'docs-doc-reload', variant: 'brand' })
-        ?? console.log('docs-doc-reload');
-    });
-
-    montar('docs-doc-actions', 'Descarga y recarga juntas en <iswc-button-group pill>.', [
-      section('Con documento', 'Pastilla: menú de descarga + icono de actualizar.', conSpec),
-      section('Sin spec', 'Solo el botón de recarga (sin menú de descarga).',
-        create('docs-doc-actions', { spec: null, config: {} })),
-    ]);
-  </script>
+  <script type="module" src="./docs-doc-actions.js"></script>
 </body>
 </html>

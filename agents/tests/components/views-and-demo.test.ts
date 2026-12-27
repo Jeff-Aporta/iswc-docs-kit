@@ -5,7 +5,7 @@
  *
  *   W-VD-01  toda carpeta de `view/` tiene su `index.html`
  *   W-VD-02  en `view/` no se define ningún componente (ni `.ts`/`.scss`); el único código
- *             es el motor del playground (`view/demo/playground.js`)
+ *             es el motor del playground (`view/demo/playground.js`) y lo propio de cada página
  *   W-VD-03  `view/demo/` existe, con `index.html` y `manifest.json`
  *   W-VD-04  el catálogo de `view/demo/` lista TODOS los tags registrados (APP_TAGS + VIEW_TAGS)
  *   W-VD-05  el playground presenta las vistas (una entrada por vista, con su página aislada)
@@ -18,6 +18,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { APP_TAGS, ROUTES, VIEW_TAGS } from '../../../src/js/kit-tags.ts';
 import { fuente } from '../routes.ts';
+import { readPage } from '../read-page.ts';
 
 const ROOT = new URL('../../..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
@@ -66,9 +67,11 @@ test('W-VD-02 en view/ no hay componentes (ni .ts/.scss ni components/)', () => 
     for (const f of ficheros(join(ROOT, 'view', vista))) {
       const rel = relative(ROOT, f).replace(/\\/g, '/');
       assert.ok(!/\.(ts|scss)$/.test(f), `${rel}: en view/ solo hay vistas (páginas), ningún componente`);
-      // El único código permitido en view/ es el motor del playground.
+      // El único código permitido en view/: el motor del playground y lo propio de cada página (su marcado y su arranque).
       if (/\.(js|mjs)$/.test(f)) {
-        assert.equal(rel, 'view/demo/playground.js', `${rel}: el único código de view/ es el motor del playground`);
+        const own = /\/index(-\d+)?(\.vista)?\.js$/.test(rel);
+        assert.ok(own || rel === 'view/demo/playground.js', `${rel}: en view/ solo va el motor del playground y lo propio de cada página (index.js, index.vista.js)`);
+        assert.doesNotMatch(readFileSync(f, 'utf8'), /customElements\.define|extends \w*(HTMLElement|Iswc)/, `${rel}: un guion de página no define componentes`);
       }
     }
   }
@@ -97,7 +100,7 @@ test('W-VD-04 el catálogo de view/demo/ lista todos los tags registrados', () =
 });
 
 test('W-VD-05 el playground presenta las vistas (con su página aislada)', () => {
-  const playground = leer(`${PLAYGROUND}/index.html`);
+  const playground = readPage(join(ROOT, PLAYGROUND, 'index.html'));
   for (const vista of Object.keys(VIEW_TAGS)) {
     assert.ok(
       existsSync(join(ROOT, PLAYGROUND, vista, 'index.html')),

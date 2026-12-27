@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>docs-method Â· preview</title>
+  <title>docs-method · preview</title>
   <script src="../../preview-boot.js"></script>
   <script type="application/json" data-iswc-plugin>
     [
@@ -11,36 +11,12 @@
       {"usuario":"Jeff-Aporta","repo":"iswc-data-kit","sha":"1688ffe037fe363a2d74f90743f4110877963e02","tipo":"componentes","tags":["iswd-diagram-lightbox","iswd-er-diagram","iswd-sequence-diagram"]}
     ]
   </script>
-  <script type="module">
-    const { iswcLoader: L } = await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@89d097f1f3a326c3be5185c4f0fea00ad486df90/dist/cdn/core/loader.min.mjs');
-    const { DOCS_KIT_TAGS } = await import('../../../dist/cdn/js/kit-tags.js');
-    await Promise.all([L.loadPageStyles(['iswc-palettes-default']), L.cargarDeclarativos()]);
-    await L.load(...DOCS_KIT_TAGS);
-    await L.observar();
-  </script>
+  <script type="module" src="../../../dist/cdn/js/page-boot.js"></script>
   <link rel="stylesheet" href="../../styles/preview.css">
 </head>
 <body>
   <main class="preview"></main>
   <iswc-toast placement="bottom-end"></iswc-toast>
-
-  <script type="module">
-    import '../../../dist/cdn/js/components/docs/docs-method.js';
-    import { create, section, montar, registrarEventos } from '../../preview-kit.js';
-
-    const METODOS = ['get', 'post', 'put', 'patch', 'delete', 'options', 'head'];
-
-    const fila = (metodos) => {
-      const div = document.createElement('div');
-      div.style.cssText = 'display:flex;flex-wrap:wrap;gap:.5rem;align-items:center';
-      div.append(...metodos.map((m) => create('docs-method', { method: m })));
-      return div;
-    };
-
-    montar('docs-method', 'Chip del mÃ©todo HTTP. El ancho es fijo para que las rutas de una lista queden alineadas.', [
-      section('Todos los mÃ©todos', 'Cada uno toma su color de METHOD_COLOR, la Ãºnica tabla del proyecto.', fila(METODOS)),
-      section('MÃ©todo desconocido', 'Un verbo fuera de la tabla cae a neutral en vez de quedarse sin estilo.', fila(['trace'])),
-    ]);
-  </script>
+  <script type="module" src="./docs-method.js"></script>
 </body>
 </html>

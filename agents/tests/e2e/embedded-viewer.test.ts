@@ -17,7 +17,7 @@ import { chromium } from 'playwright';
 
 const ROOT = join(import.meta.dirname!, '..', '..', '..');
 const DOC = JSON.parse(readFileSync(join(ROOT, 'agents', 'tests', 'insoft-config.sample.json'), 'utf8'));
-const KIT = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
+const KIT = readFileSync(join(ROOT, 'src', 'js', 'page-boot.ts'), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/gh\/Jeff-Aporta\/is-webcomponents@[0-9a-f]{40}\/dist\/cdn/)![0];
 
 /** La misma plantilla que debe servir un host (contrato `agents/skills/llm-docs/README.md`), con el visor local. */
 function paginaHost(docs: string, doc: unknown): string {
