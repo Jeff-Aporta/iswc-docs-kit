@@ -739,6 +739,7 @@ colgarse en JSDOM/`search-state`: un hang no cuenta como verde; corre el archivo
 | `quality/color-standard.test.ts` | El color es un contrato: el mixin `variantes()` del núcleo, un token por componente y ninguna lista de familias propia |
 | `quality/superficies.test.ts` | Quien pinta un fondo del tema dice el contexto de su letra (`superficie`/`papel`) y los radios salen de los tokens; las excepciones van con motivo |
 | `quality/pie-palette.test.ts` | El markup es el mismo en todas las páginas (W-PIE-01) y la paleta la fija el kit |
+| `quality/reparar-texto.test.ts` | El guion que arregla la codificación doble deshace una y dos vueltas y deja igual el texto sano |
 | `quality/no-skips.test.ts` | Un salto es rojo: ninguna prueba del repo usa `t.skip`, `test.skip`, `skip:`, `ignore:` ni `.only` |
 | `cdn.test.ts` | Artefactos públicos: `LLM.md`, `.d.ts`, `iss-docs-parts.ts`, convertidor `.min.js` |
 | `sheets.test.ts` | El parche de `js/sheets.js` sobre los shadow roots del kit y el caché compartido |
