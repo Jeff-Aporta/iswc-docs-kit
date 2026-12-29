@@ -1,76 +1,51 @@
-# Runbook: texto doble codificado (mojibake) en un fichero
+# Runbook: texto doble codificado en un archivo
 
-Qué pasa: un fichero escrito desde el shell en Windows (o con una herramienta que pasa el texto por
-cp1252) sale con el texto **doble codificado**: cada vocal acentuada se ve como `Ã¡`, la enye como
-`Ã±`, la em dash como `â€”`. El fichero sigue siendo **UTF-8 válido** (no es binario), así que la
-herramienta que repara los trozos UTF-16 (`herramientas/reparar-codificacion.mjs` de dsh-agentes) **no lo
-ve**: es otro fallo distinto.
+Un archivo escrito desde una consola de Windows, o con una herramienta que lee el UTF-8 como cp1252, sale con cada vocal
+acentuada convertida en dos caracteres (el primero, U+00C3) y la raya convertida en tres (U+00E2, el signo del euro y otro).
+Sigue siendo UTF-8 válido, así que `reparar-codificacion.mjs` de dsh-agentes, que repara UTF-16, no lo ve.
 
-Síntoma: el `git diff` enseña `pÃ¡rrafo` donde debería decir `párrafo`, y el `read` del fichero sale
-con el texto roto. En los commits de este repo pasó con
-`agents/tests/e2e/panda-pagina.test.ts` (24-dic-2026): el fichero estaba **doble** codificado (dos
-vueltas de cp1252) y se deshizo con dos vueltas.
+Guion: [`reparar-texto.mjs`](../scripts/runbooks/reparar-texto.mjs) · prueba: `agents/tests/quality/reparar-texto.test.ts`.
 
 ## Cuándo correrlo
 
-- El `git diff` o el `read` enseñan `Ã¡`, `Ã­`, `Ã±`, `â€”`, `Â¿`…
-- Un fichero que se acaba de escribir tiene acentos rotos y nadie los escribió así.
+- `git diff` enseña acentos rotos que nadie escribió así.
 
-## Pasos (PC o VPS, idénticos)
+## Rutas
 
-1. **Ver si hay texto roto** (Node está en los dos nodos; el script va en una línea):
-   ```bash
-   node -e "
-   const fs=require('fs'),path=require('path');
-   const raiz=process.argv[1];
-   const ext=/\.(ts|md|scss|html|json|mjs)$/;
-   const rotos=[];
-   const pasea=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){if(['node_modules','.git','dist'].includes(e.name))continue;const p=path.join(d,e.name);if(e.isDirectory())pasea(p);else if(ext.test(e.name)){const t=fs.readFileSync(p,'utf8');if(/[\u00c3][\u0080-\u00bf]|\u00e2\u20ac/.test(t))rotos.push(p);}}};
-   pasea(raiz);
-   console.log(rotos.join('\n')||'sin texto roto');
-   " <carpeta>
-   ```
-   Verificación: la lista de ficheros con texto roto. Si sale `sin texto roto`, no hay nada que
-   arreglar. (Con GNU grep: `grep -rlP '\xc3[\x80-\xbf]|\xe2\x80\xac' <carpeta>`.)
-2. **Reparar** (el script deshace UNA vuelta de cp1252 por pasada; el fichero puede estar doble o triple
-   codificado, así que se repite hasta que no queden marcas):
-   ```bash
-   node -e "
-   const fs=require('fs');
-   const ESPECIALES={'\u20ac':0x80,'\u201a':0x82,'\u0192':0x83,'\u201e':0x84,'\u2026':0x85,'\u2020':0x86,'\u2021':0x87,'\u02c6':0x88,'\u2030':0x89,'\u0160':0x8a,'\u2039':0x8b,'\u0152':0x8c,'\u017d':0x8e,'\u2018':0x91,'\u2019':0x92,'\u201c':0x93,'\u201d':0x94,'\u2022':0x95,'\u2013':0x96,'\u2014':0x97,'\u02dc':0x98,'\u2122':0x99,'\u0161':0x9a,'\u203a':0x9b,'\u0153':0x9c,'\u017e':0x9e,'\u0178':0x9f};
-   const aBytes=(s)=>Buffer.from([...s].map(c=>{const code=c.codePointAt(0);return code<256?code:(ESPECIALES[c]??code&0xff);}));
-   const p=process.argv[1];
-   let t=fs.readFileSync(p,'utf8');
-   for(let i=0;i<5 && /[\u00c3][\u0080-\u00bf]|\u00e2\u20ac/.test(t);i++){t=Buffer.from(aBytes(t)).toString('utf8');}
-   fs.writeFileSync(p,t,'utf8');
-   " <fichero>
-   ```
-   Verificación: el paso 1 ya no lista el fichero y el `git diff` solo enseña las líneas de texto
-   (nada de bytes raros).
-3. **Mirar el diff**: si el fichero mezclaba texto ya correcto con texto roto, el round trip global
-   **daña** el correcto (ver «Errores»). En ese caso se reescribe el fichero entero con el texto
-   bueno (el `write`/`edit` escriben UTF-8 bien).
+`<BAUL>` es la carpeta de trabajo del PC (la carpeta `VPS` del disco `D:`).
 
-## Errores
+| PC | VPS |
+| --- | --- |
+| `<BAUL>/transversales/iswc-full/base/iswc-docs-kit` | `/root/work/transversales/iswc-full/base/iswc-docs-kit` |
 
-| Salida | Causa | Qué hacer |
-| --- | --- | --- |
-| El fichero sale con `ÃƒÂ` todavía | Estaba triple codificado | Repetir el paso 2 (el script ya da hasta 5 vueltas) |
-| El texto correcto aparece roto después de reparar | El fichero mezclaba texto bueno y roto | Rehacer el fichero entero con el texto bueno (no el round trip) |
-| El grep no lista nada y el `read` sigue roto | Es otro fallo (UTF-16, no doble cp1252) | Usar `reparar-codificacion.mjs` de dsh-agentes (repara UTF-16) |
-| La lista del paso 1 incluye este mismo runbook | Trae los ejemplos del síntoma written a propósito | Dejarlo: es lo esperado |
+Los pasos se corren desde esa carpeta. Repara en el equipo donde está el archivo: el trabajo viaja por git, no se copia.
+
+## Pasos
+
+1. Ejecuta: `node agents/scripts/runbooks/reparar-texto.mjs <carpeta>`
+   - Verifica: dice `sin texto roto` (código 0: no hay nada que hacer) o lista los archivos (código 1).
+   - Si falla: con código 2 la ruta no existe: corrígela y repite una vez.
+2. Ejecuta: abre cada archivo de la lista y separa los que solo CITAN el síntoma, como ejemplo
+   - Verifica: cada archivo que vas a reparar tiene texto roto de verdad.
+   - Si falla: si no lo sabes, déjalo fuera: repararlo cambiaría el ejemplo.
+3. Ejecuta: `node agents/scripts/runbooks/reparar-texto.mjs --aplicar <archivo>`, uno por uno; nunca sobre una carpeta entera
+   - Verifica: dice `reparado <archivo>`.
+   - Si falla: `a mano, líneas …` marca líneas que mezclan texto bueno y roto: reescríbelas con el texto correcto.
+4. Ejecuta: `git diff <archivo>`
+   - Verifica: solo cambian las líneas que estaban rotas.
+   - Si falla: `git diff` manda sobre lo que enseñe la consola. Si cambió algo más, vuelve atrás con `git checkout -- <archivo>`, PARA y repórtalo.
 
 ## Lo que NO es este fallo
 
-- **UTF-16 con BOM o con NUL entre letras**: lo repara `herramientas/reparar-codificacion.mjs`
-  (dsh-agentes). El fichero es binario y el `read` enseña `E<NUL>l<NUL>`.
-- **El texto con acentos que se ve bien**: no hay nada que reparar (a veces el `read` de la herramienta
-  enseña el UTF-8 como si fuera latin1; se comprueba con `git diff`, que es la verdad).
+- UTF-16, con marca de orden o con un NUL entre letras: git lo trata como binario. Lo repara `reparar-codificacion.mjs`.
+- Texto que solo se ve mal en la consola: `git diff` lo enseña bien.
 
-## PC y VPS
+## Informe
 
-El mismo comando en los dos nodos (Node está en los dos). El fichero se repara **en el nodo donde está
-el worktree**; no se copia al otro nodo (el trabajo viaja por git).
-
-Encargo: 9d789e9058ec
-Plan: D:/VPS/transversales/iswc-full/base/is-webcomponents/agents/specs/PLAN-paletas-declarativas.md#fase-11
+```
+RUNBOOK: codificacion-doble
+NODO: <PC|VPS>
+PASOS: <n ok>/4
+RESULTADO: <OK|FALLO>
+DETALLE: <revisados> · <reparados> · <citas que no se tocan> · <a mano>
+```

@@ -10,21 +10,39 @@ prueba es `agents/tests/e2e/panda-pagina.test.ts`.
 - Se añade un componente nuevo al visor (una barra, un panel, un pie): su texto entra en la medida.
 - Antes de publicar un cambio de estilos: la puerta se pone roja sola si algo se cae de 4.5:1.
 
-## Pasos (PC o VPS, idénticos)
+## Rutas
 
-1. Tener el repo al día y sus dependencias (`deno` y Chromium de Playwright). En el VPS, el e2e va con el
-   cerrojo de siempre (`flock /root/relevo-claude/e2e.lock timeout 1800 …`).
-2. Escribir la hoja de prueba con TODO lo que hay que medir: párrafo, **enlace**, título de segundo nivel
-   (para el índice de la hoja), bloque de código con un **comentario** y una lista.
-3. Poner la página del visor con el tema, la paleta y Panda en el `<html>` (`data-theme`, `data-palette`,
-   `data-panda`), con el kit por CDN al pin del `index.html` y el bloque `data-iswc-plugin` (sin él no llega
-   el `iswc-code` del ui-kit y no hay bloque de código que medir).
-4. Esperar a que la página esté lista **antes de medir**: la paleta aplicada (`--iswc-brand-h` del `<html>`),
-   el párrafo pintado, el índice de la hoja con entradas y el bloque de código con su `.tok-comment`. Sin
-   esa espera se miden los colores por defecto del kit y sale un falso rojo.
-5. Medir: `deno test -A --no-check agents/tests/e2e/panda-pagina.test.ts` (o `deno task test:e2e`).
-   Verificación: la prueba pasa en los 12 casos (3 paletas × 4 combinaciones) y no hay ningún texto por
-   debajo de 4.5:1.
+`<BAUL>` es la carpeta de trabajo del PC (la carpeta `VPS` del disco `D:`).
+
+| PC | VPS |
+| --- | --- |
+| `<BAUL>/transversales/iswc-full/base/iswc-docs-kit` | `/root/work/transversales/iswc-full/base/iswc-docs-kit` |
+
+Los pasos se corren desde esa carpeta.
+
+## Pasos
+
+1. Ejecuta: si el cambio trae texto nuevo, añádelo a la hoja de prueba de `agents/tests/e2e/panda-pagina.test.ts`: párrafo, enlace, título de segundo nivel, código con un comentario y lista
+   - Verifica: la hoja tiene todo lo que cambiaste.
+   - Si falla: PARA: sin el texto en la hoja, la prueba no lo mide.
+2. Ejecuta: `deno task build`
+   - Verifica: sale con código 0.
+   - Si falla: corrige el error de compilación que señale.
+3. Ejecuta: `deno test -A --no-check agents/tests/e2e/panda-pagina.test.ts` (en el VPS, con `turno-pesado` delante)
+   - Verifica: `0 failed`: ningún texto por debajo de 4.5:1 en las 3 paletas y las 4 combinaciones de tema y Panda.
+   - Si falla: el mensaje dice el texto y su contraste: búscalo en «Errores». No bajes el 4.5.
+4. Ejecuta: `deno test -A --no-check agents/tests/e2e/contraste-minidoc.test.ts`
+   - Verifica: `0 failed`.
+   - Si falla: igual que en el paso 3.
+5. Ejecuta: `deno task test:all` (en el VPS, `turno-pesado deno task test:all`)
+   - Verifica: `0 failed` y sin pruebas saltadas.
+   - Si falla: corrige el código que señale, no la prueba.
+
+## Lo que la prueba espera antes de medir
+
+La paleta aplicada (`--iswc-brand-h` en el `<html>`), el párrafo pintado, el índice con entradas y el código con su
+`.tok-comment`. Sin esa espera se miden los colores por defecto del kit y sale un falso rojo. La página lleva
+`data-theme`, `data-palette`, `data-panda` y el bloque `data-iswc-plugin` (sin él no llega el `iswc-code`).
 
 ## Cómo se mide (las cuatro trampas)
 
@@ -66,6 +84,16 @@ hoja. Tres cosas hay que hacer por eso (están en `docs-book.ts`):
 
 | Salida | Causa | Qué hacer |
 |---|---|---|
-| Falla con los colores por defecto del kit | Se midió antes de que cargara la hoja de estilos de la paleta | Espera a `--iswc-brand-h` (paso 4) |
+| Falla con los colores por defecto del kit | Se midió antes de que cargara la hoja de estilos de la paleta | Espera a `--iswc-brand-h` (ver arriba) |
 | Falla solo el comentario del código | El preset claro del ui-kit (`iswc-ui-kit/src/js/components/iswu/code/utils/code-theme.ts`, `light.comment`) no llega a 4.5:1 sobre su fondo | El visor le pasa su propio `theme-config` (arriba); el ui-kit debe arreglar su preset |
 | El índice de la hoja sale vacío | La carrera del render (arriba) | Los tres puntos de `docs-book.ts` |
+
+## Informe
+
+```
+RUNBOOK: contraste-visor
+NODO: <PC|VPS>
+PASOS: <n ok>/5
+RESULTADO: <OK|FALLO>
+DETALLE: <casos> · <textos por debajo de 4.5:1> · <peor contraste>
+```
