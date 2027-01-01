@@ -265,7 +265,8 @@ E2E previstos (reales, sin verdes vacíos):
 | demo | cada preview de la galería monta sin errores de consola |
 
 Gate `deno task test:all` (como ISW): guardian (pines) → build (cooldown por huella) → test:health (cooldown por test)
-→ test:e2e (cooldown por archivo), x360 vendorizado; `--halt` corta en el primer rojo; `TEST_COOLDOWN=0` solo diagnóstico.
+→ test:e2e (cooldown por archivo), x1440 vendorizado; `--halt` corta en el primer rojo; `TEST_COOLDOWN=0` y `--sin-cooldown`
+paran la corrida: el cooldown no se salta jamás (ni a mano ni un agente).
 
 ---
 
