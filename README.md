@@ -37,7 +37,7 @@ deno task build     # src/**.ts -> dist/cdn/*.js (+ *.css copiados)
 deno task serve     # http://localhost:4190
 ```
 
-`deno task dev` deja el build en watch. `deno task test` compila y corre `deno test`.
+`deno task dev` deja el build en watch. `deno task test` compila y corre la salud con cooldown por archivo (sin e2e); `deno task test:all` es el gate completo (formato, pines, build, check, test:health y e2e) con la puerta de cooldown del repo.
 
 CDN (cuando `dist/` está en GitHub): `https://cdn.jsdelivr.net/gh/Jeff-Aporta/iswc-docs-kit@main/dist/cdn/`.
 Agentes: [`dist/cdn/LLM.md`](agents/skills/llm-docs/README.md). Tests Deno de piezas JSON: `dist/cdn/js/iss-docs-piezas.ts`.
