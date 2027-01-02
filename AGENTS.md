@@ -65,18 +65,12 @@ capa; [`agents/skills/llm-docs/README.md`](agents/skills/llm-docs/README.md) es 
 ```bash
 deno task build        # build del visor a dist/cdn
 deno task check        # deno check + tsc --noEmit (src y tests)
-deno task test         # gate: build + test:health (sin e2e)
-deno task test:health  # agents/tests sin e2e, cooldown por archivo
-deno task test:e2e     # agents/tests/e2e, cooldown por archivo
-deno task test:all     # gate completo: formato + pines + build + check + test:health + e2e
+deno task test         # build + deno test (sin e2e)
+deno task test:all     # gate completo: formato + pines + test + e2e
 deno task format      # las tres reglas de formato del autor (falla solo si alguien las rompe)
 ```
 
-**Gate del repo**: `deno task test:all` (pesado: se lanza con `turno-pesado`). Los pasos viven en
-`agents/scripts/gate/` y pasan por el cooldown x1440 del repo (un verde reciente no se repite; un rojo
-corre siempre). La puerta `cooldown-puerta.mjs` se importa la primera y rechaza con salida 2
-`--sin-cooldown`, `TEST_COOLDOWN=0` y `COOLDOWN_SUELTA`: el cooldown no se salta jamás.
-`--solo=<paso>` corre un subconjunto con la misma puerta; `--halt` corta en el primer rojo.
+**Gate del repo**: `deno task test:all` (pesado: se lanza con `turno-pesado`).
 Como gate mínimo de documentación, el índice maestro también se verifica con
 `migrar-agents.mjs <repo> --verificar-indice` (cero `.md` huérfanos).
 
